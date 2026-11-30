@@ -18,12 +18,12 @@
   }
 
   /* ---------- PRECIOS (subidos el 10/11, opción B del usuario): se cambian solo acá y en las promos de Tienda Nube ----------
-     1 par $34.900 · 2do par al 50% (2 pares, 25% OFF en Tienda Nube) con envío gratis
+     1 par $34.900 · 2do par al 30% (2 pares, 15% OFF en Tienda Nube) con envío gratis (opción A del usuario, 30/11)
      Equipo: desde 5 pares, 40% OFF en cada par, con envío gratis y 3 cuotas sin interés */
   var PRECIO_PAR = CONF.precio || 34900;
   var precioFicha = variantes[0] ? numero(variantes[0].price_number) : 0;
   if (precioFicha && precioFicha > PRECIO_PAR / 3 && precioFicha < PRECIO_PAR * 3) PRECIO_PAR = precioFicha;
-  var PACKS = { 1: PRECIO_PAR, 2: Math.round(PRECIO_PAR * 2 * 0.75) };   // 2 pares: 25% OFF en Tienda Nube (2do al 50%)
+  var PACKS = { 1: PRECIO_PAR, 2: Math.round(PRECIO_PAR * 2 * 0.85) };   // 2 pares: 15% OFF en Tienda Nube (2do al 30%)
   var PAR_EQUIPO = Math.round(PRECIO_PAR * 0.6);                        // equipo: 40% OFF en Tienda Nube
   var MINIMO_EQUIPO = 5;                                    // el 40% OFF va desde 5 pares
   var CUOTAS_EQUIPO = 3;
@@ -173,10 +173,10 @@
     var importe = PACKS[pedido.cantidad];
     var lista = PRECIO_PAR * pedido.cantidad;
     document.querySelectorAll("[data-lk-total]").forEach(function (el) { el.textContent = plata(importe); });
-    var detalle = pedido.cantidad === 1 ? "1 par" : "2 pares: el segundo, al 50%";
+    var detalle = pedido.cantidad === 1 ? "1 par" : "2 pares: el segundo, al 30%";
     document.querySelectorAll("[data-lk-detalle]").forEach(function (el) { el.textContent = detalle; });
     /* 11/11 (Fran, Vértice: "cuando elijo el descuento progresivo, el número por par de arriba no se modifica"):
-       con 2 pares, arriba dice $26.175 el par, con $34.900 tachado y "2 pares $52.350" */
+       con 2 pares, arriba dice $29.665 el par, con $34.900 tachado y "2 pares $59.330" */
     var conDescuento = importe < lista;
     document.querySelectorAll("[data-lk-par]").forEach(function (el) { el.textContent = plata(Math.round(importe / pedido.cantidad)); });
     document.querySelectorAll("[data-lk-lista]").forEach(function (el) { el.textContent = plata(PRECIO_PAR); el.hidden = !conDescuento; });
