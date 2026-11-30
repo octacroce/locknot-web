@@ -50,8 +50,29 @@
   function color(id) { return COLORES.filter(function (c) { return c.id === id; })[0]; }
   function foto(botin, banda) { return BASE + "img/p/" + botin + "_" + banda + ".webp"; }
 
-  function fichas(grupo, elegido) {
-    return COLORES.map(function (c) {
+  /* 30/11: con el control de stock de Tienda Nube, cada talle ofrece solo los colores que hay. Lee las variantes de la
+     ficha nativa (option0 = talle, option1 = color, available). Sin datos, se ofrecen todos. Cuando haya todos los
+     colores en los dos talles, aparecen solos. (Parche directo sobre este archivo: sumarlo también a
+     preview-html/locknot.js y a armar_js_tn.py antes de volver a generarlo.) */
+  var SINONIMO_STOCK = { negra: "negro", roja: "rojo" };
+  function claveStock(t) { var s = String(t || "").trim().toLowerCase(); return SINONIMO_STOCK[s] || s; }
+  function hayStock(talle, id) {
+    var c = color(id);
+    if (!c) return false;
+    if (!variantes.length) return true;
+    return variantes.some(function (v) {
+      return claveStock(v.option0) === claveStock(talle) && claveStock(v.option1) === claveStock(c.nombre) &&
+        v.available !== false && v.is_visible !== false;
+    });
+  }
+  function coloresConStock(talle) {
+    var lista = COLORES.filter(function (c) { return hayStock(talle, c.id); });
+    return lista.length ? lista : COLORES;
+  }
+  function colorConStock(talle, id) { return hayStock(talle, id) ? id : coloresConStock(talle)[0].id; }
+
+  function fichas(grupo, elegido, talle) {
+    return (talle ? coloresConStock(talle) : COLORES).map(function (c) {
       return '<label class="lk-ficha" style="--c:' + c.hex + '" title="' + c.nombre + '"><input type="radio" name="' + grupo + '" value="' + c.id + '" aria-label="' + c.nombre + '"' + (c.id === elegido ? " checked" : "") + '><span></span></label>';
     }).join("");
   }
@@ -139,10 +160,11 @@
     var filas = "";
     for (var i = 0; i < pedido.cantidad; i++) {
       var p = pedido.pares[i];
+      p.color = colorConStock(p.talle, p.color);
       filas += '<div class="lk-par" data-par="' + i + '">' +
         '<div class="lk-par-cabeza"><p><strong>Par ' + (i + 1) + "</strong> <span data-nombre>" + color(p.color).nombre + "</span></p>" +
         '<div class="lk-seg" role="group" aria-label="Talle del par ' + (i + 1) + '">' + talles("talle-" + i, p.talle) + "</div></div>" +
-        '<div class="lk-fichas">' + fichas("color-" + i, p.color) + "</div></div>";
+        '<div class="lk-fichas">' + fichas("color-" + i, p.color, p.talle) + "</div></div>";
     }
     cajaPares.innerHTML = filas;
   }
@@ -188,7 +210,12 @@
       var fila = ev.target.closest("[data-par]");
       if (!fila) return;
       var par = pedido.pares[Number(fila.dataset.par)];
-      if (nombreInput.indexOf("talle-") === 0) par.talle = ev.target.value;
+      if (nombreInput.indexOf("talle-") === 0) {
+        par.talle = ev.target.value;
+        par.color = colorConStock(par.talle, par.color);   // si el color no viene en este talle, pasa al primero que hay
+        fila.querySelector(".lk-fichas").innerHTML = fichas("color-" + fila.dataset.par, par.color, par.talle);
+        fila.querySelector("[data-nombre]").textContent = color(par.color).nombre;
+      }
       if (nombreInput.indexOf("color-") === 0) {
         par.color = ev.target.value;
         fila.querySelector("[data-nombre]").textContent = color(par.color).nombre;
@@ -314,6 +341,7 @@
     var jugadores = COLORES.map(function (c) { return { color: c.id, talle: "Chico" }; });
     var desdeLink = leerLinkEquipo(new URLSearchParams(location.search).get("equipo"));
     if (desdeLink) jugadores = desdeLink;
+    jugadores.forEach(function (j) { j.color = colorConStock(j.talle, j.color); });
 
     function totalPares() { return jugadores.length; }
     function paresEquipo() { return jugadores.slice(); }
@@ -332,8 +360,8 @@
       var piezas = agrupado().map(function (x) { return x.color + "-" + (x.talle === "Chico" ? "c" : "g") + x.n; });
       return location.origin + location.pathname + "?equipo=" + piezas.join(",") + "#equipo";
     }
-    function opcionesColor(elegido, conVacio) {
-      return (conVacio ? '<option value="">' + conVacio + "</option>" : "") + COLORES.map(function (c) {
+    function opcionesColor(elegido, conVacio, talle) {
+      return (conVacio ? '<option value="">' + conVacio + "</option>" : "") + (talle ? coloresConStock(talle) : COLORES).map(function (c) {
         return '<option value="' + c.id + '"' + (c.id === elegido ? " selected" : "") + ">" + c.nombre + "</option>";
       }).join("");
     }
@@ -404,7 +432,7 @@
       $("[data-filas]").innerHTML = jugadores.map(function (j, i) {
         return '<li class="lk-jug-fila" data-i="' + i + '">' +
           '<span class="lk-jug-num" style="--c:' + color(j.color).hex + '" aria-hidden="true">' + (i + 1) + "</span>" +
-          '<label class="lk-select"><span class="lk-oculto">Color del jugador ' + (i + 1) + '</span><select data-color>' + opcionesColor(j.color) + "</select></label>" +
+          '<label class="lk-select"><span class="lk-oculto">Color del jugador ' + (i + 1) + '</span><select data-color>' + opcionesColor(j.color, null, j.talle) + "</select></label>" +
           '<label class="lk-select"><span class="lk-oculto">Talle del jugador ' + (i + 1) + '</span><select data-talle>' + opcionesTalle(j.talle) + "</select></label>" +
           "</li>";
       }).join("");
@@ -441,7 +469,8 @@
       var mismos = jugadores.every(function (j) { return j.color === jugadores[0].color; });
       while (jugadores.length < n) {
         var ultimo = jugadores[jugadores.length - 1] || { color: COLORES[0].id, talle: "Chico" };
-        jugadores.push({ color: mismos ? ultimo.color : COLORES[jugadores.length % COLORES.length].id, talle: ultimo.talle });
+        var hayEnTalle = coloresConStock(ultimo.talle);
+        jugadores.push({ color: mismos ? ultimo.color : hayEnTalle[jugadores.length % hayEnTalle.length].id, talle: ultimo.talle });
       }
       jugadores.length = n;
       pintarFilas();
@@ -454,7 +483,7 @@
       var mas = ev.target.closest("[data-mas]"), menos = ev.target.closest("[data-menos]");
       if (mas || menos) { cambiarCantidad(totalPares() + (mas ? 1 : -1)); return; }
       if (ev.target.closest("[data-mezclar]")) {
-        jugadores.forEach(function (j, i) { j.color = COLORES[i % COLORES.length].id; });
+        jugadores.forEach(function (j, i) { var l = coloresConStock(j.talle); j.color = l[i % l.length].id; });
         pintarFilas();
         pintar();
         return;
@@ -486,14 +515,14 @@
     caja.addEventListener("change", function (ev) {
       var s = ev.target;
       if (s.matches("[data-todos-color]") && s.value) {
-        jugadores.forEach(function (j) { j.color = s.value; });
+        jugadores.forEach(function (j) { j.color = colorConStock(j.talle, s.value); });
         s.value = "";
         pintarFilas();
         pintar();
         return;
       }
       if (s.matches("[data-todos-talle]") && s.value) {
-        jugadores.forEach(function (j) { j.talle = s.value; });
+        jugadores.forEach(function (j) { j.talle = s.value; j.color = colorConStock(j.talle, j.color); });
         s.value = "";
         pintarFilas();
         pintar();
@@ -506,7 +535,12 @@
         j.color = s.value;
         fila.querySelector(".lk-jug-num").style.setProperty("--c", color(j.color).hex);
       }
-      if (s.matches("[data-talle]")) j.talle = s.value;
+      if (s.matches("[data-talle]")) {
+        j.talle = s.value;
+        j.color = colorConStock(j.talle, j.color);
+        fila.querySelector("[data-color]").innerHTML = opcionesColor(j.color, null, j.talle);
+        fila.querySelector(".lk-jug-num").style.setProperty("--c", color(j.color).hex);
+      }
       pintar();
     });
 
