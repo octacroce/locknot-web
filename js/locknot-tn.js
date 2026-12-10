@@ -184,10 +184,14 @@
       el.textContent = conDescuento ? pedido.cantidad + " pares " + plata(importe) : "";
       el.hidden = !conDescuento;
     });
+    /* 10/12 (usuario): "un par nada de nada; 2 pares y para arriba, envío gratis y 3 cuotas sin interés, y que la página
+       lo comunique bien". Con 1 par se muestra lo que gana sumando el 2do. */
     var ahorro = document.querySelector("[data-lk-ahorro]");
     if (ahorro) {
-      ahorro.textContent = lista > importe ? "Ahorrás " + plata(lista - importe) + " y el envío es gratis" : "";
-      ahorro.hidden = !(lista > importe);
+      ahorro.textContent = pedido.cantidad >= 2
+        ? "Ahorrás " + plata(lista - importe) + ", envío gratis y 3 cuotas sin interés de " + plata(Math.round(importe / 3))
+        : "Con 2 pares: el 2do al 30%, envío gratis y 3 cuotas sin interés";
+      ahorro.hidden = false;
     }
   }
 
