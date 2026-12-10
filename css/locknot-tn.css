@@ -68,7 +68,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* ---------- portada ---------- */
 .lk-hero { display: grid; background: var(--lk-verde); color: var(--lk-blanco); overflow: clip; }
 .lk-hero-foto { position: relative; }
-.lk-hero-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 30%; } /* 11/11 (Fran): más baja en el celu; se ven la cara y los botines con la banda */
+.lk-hero-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 62%; } /* 10/12: el nene sentado en la pelota entra entero, de la cabeza a los botines con la banda */
 .lk-hero-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 8%; background: linear-gradient(to bottom, rgba(11, 43, 33, 0), var(--lk-verde)); }
 /* 7/11: lupa con los botines de cerca, para que se vea la banda con el logo (el aro repite los del logo) */
 .lk-hero-zoom { position: absolute; right: 12px; top: 12px; z-index: 2; width: min(38%, 230px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; }
@@ -409,10 +409,10 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-nav-logo img { width: 168px; }
   .lk-nav-links { display: flex; }
   .lk-subnav { display: none; }
-  .lk-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(86vh, 820px); }
+  .lk-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); min-height: min(86vh, 820px); } /* 10/12: foto vertical; más angosta para que entre el nene entero */
   .lk-hero-foto { order: 2; }
-  .lk-hero-foto img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 72% 25%; } /* 7/11: en la compu va la versión ancha (foto 21), con el nene entero */
-  .lk-hero-zoom { left: 5%; right: auto; top: auto; bottom: 32px; width: 180px; }
+  .lk-hero-foto img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 45%; }
+  .lk-hero-zoom { left: auto; right: 6%; top: 36px; bottom: auto; width: 170px; } /* 10/12: arriba a la derecha, sobre la tribuna (abajo tapaba un botín) */
   .lk-hero-foto::after { inset: 0 auto 0 0; width: 26%; height: auto; background: linear-gradient(to right, var(--lk-verde), rgba(11, 43, 33, 0)); }
   .lk-hero-texto { align-content: center; justify-items: start; gap: 20px; margin: 0; padding: 56px 0 56px var(--lk-margen); z-index: 1; }
   .lk-hero-titulo { font-size: clamp(120px, 13.5vw, 196px); margin-right: -90px; }
@@ -479,6 +479,8 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-atan-sec .lk-atan { max-width: calc(1200px + 2 * var(--lk-margen)); margin: 0 auto; padding: 0 var(--lk-margen); }
   .lk-atan.lk-atan-en-sec { max-width: 1200px; margin: 64px auto 0; padding: 0; }
   .lk-atan .lk-combo figcaption { font-size: 14px; }
+  /* 10/12: "Va con cualquier botín" en la compu: las 6 en una fila centrada (antes se cortaba contra el borde derecho) */
+  .lk-combos-sec .lk-combos { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-columns: auto; gap: 14px; overflow: visible; max-width: calc(1200px + 2 * var(--lk-margen)); margin: 0 auto; padding: 0 var(--lk-margen); }
   .lk-miniaturas { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; } /* 11/11: 9 fotos (las 4 con datos) */
   .lk-miniaturas img.lk-foto-arriba { object-position: center 30%; }
   .lk-cierre-abajo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 720px; }

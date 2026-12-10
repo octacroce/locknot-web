@@ -49,6 +49,15 @@
   function plata(n) { return "$" + Number(n).toLocaleString("es-AR"); }
   function color(id) { return COLORES.filter(function (c) { return c.id === id; })[0]; }
   function foto(botin, banda) { return BASE + "img/p/" + botin + "_" + banda + ".webp"; }
+  /* 10/12 (usuario: "el botín negro es feo"; "esta marca es premium"): fotos de Flow en la cancha, una por color, cada una
+     en su botín, con la banda igual en todas y el logo real. Las usan el probador del home y la foto del color en la ficha. */
+  var CANCHA = {
+    naranja: ["naranja_negro", "negro"], negra: ["negra_fluor", "flúor"], azul: ["azul_blanco", "blanco"],
+    verde: ["verde_blanco", "blanco"], fucsia: ["fucsia_negro", "negro"], celeste: ["celeste_negro", "negro"],
+    roja: ["roja_blanco", "blanco"]
+  };
+  function fotoCancha(banda) { return BASE + "img/cancha/" + CANCHA[banda][0] + "-760.webp"; }
+  function altCancha(banda) { return "Banda LOCKNOT " + color(banda).nombre.toLowerCase() + " sobre el nudo de un botín " + CANCHA[banda][1] + ", en la cancha"; }
 
   /* 30/11: con el control de stock de Tienda Nube, cada talle ofrece solo los colores que hay. Lee las variantes de la
      ficha nativa (option0 = talle, option1 = color, available). Sin datos, se ofrecen todos. Cuando haya todos los
@@ -111,21 +120,23 @@
     var img = caja.querySelector("[data-foto]");
     var nombre = caja.querySelector("[data-nombre]");
     var botin = "negro", banda = "naranja", grupo = "probador";
-    caja.querySelector("[data-botines]").innerHTML = BOTINES.map(function (b) {
+    var pills = caja.querySelector("[data-botines]");   // 10/12: sin selector de botín, el probador usa las fotos de la cancha
+    if (pills) pills.innerHTML = BOTINES.map(function (b) {
       return '<label class="lk-pill"><input type="radio" name="' + grupo + '-botin" value="' + b.id + '"' + (b.id === botin ? " checked" : "") + "><span>" + b.nombre + "</span></label>";
     }).join("");
     caja.querySelector("[data-colores]").innerHTML = fichas(grupo + "-banda", banda);
+    function fotoProbador(id) { return pills ? foto(botin, id) : fotoCancha(id); }
     var cargadas = {};
     function precargar() {
       if (cargadas[botin]) return;
       cargadas[botin] = true;
-      COLORES.forEach(function (c) { new Image().src = foto(botin, c.id); });
+      COLORES.forEach(function (c) { new Image().src = fotoProbador(c.id); });
     }
     caja.addEventListener("change", function (ev) {
       if (ev.target.name === grupo + "-botin") botin = ev.target.value;
       if (ev.target.name === grupo + "-banda") { banda = ev.target.value; nombre.textContent = color(banda).nombre; }
-      ponerFoto(img, foto(botin, banda));
-      img.alt = "Botín " + botin + " con la banda LOCKNOT color " + color(banda).nombre.toLowerCase();
+      ponerFoto(img, fotoProbador(banda));
+      img.alt = pills ? "Botín " + botin + " con la banda LOCKNOT color " + color(banda).nombre.toLowerCase() : altCancha(banda);
       precargar();
     });
   });
@@ -223,14 +234,15 @@
       if (nombreInput.indexOf("color-") === 0) {
         par.color = ev.target.value;
         fila.querySelector("[data-nombre]").textContent = color(par.color).nombre;
-        var src = foto("estudio", par.color);
+        var src = fotoCancha(par.color);   // 10/12: antes foto("estudio", ...), la banda recoloreada
         ponerFoto(fotoColor, src);
+        fotoColor.alt = altCancha(par.color);
         if (miniColor) miniColor.src = src;
         if (fotos) fotos.scrollTo({ left: lugarColor * fotos.clientWidth, behavior: "smooth" });
       }
     });
     window.addEventListener("load", function () {
-      COLORES.forEach(function (c) { new Image().src = foto("estudio", c.id); });
+      COLORES.forEach(function (c) { new Image().src = fotoCancha(c.id); });
     });
   }
 
