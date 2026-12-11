@@ -197,6 +197,12 @@
     });
     /* 10/12 (usuario): "un par nada de nada; 2 pares y para arriba, envío gratis y 3 cuotas sin interés, y que la página
        lo comunique bien". Con 1 par se muestra lo que gana sumando el 2do. */
+    /* 11/12 (usuario: "sí, hacelo todo"): el 10% por transferencia de Pago Nube, sobre el total elegido (el carrito lo
+       descuenta del precio de los pares: 1 par $35.910, 2 pares $61.047) */
+    document.querySelectorAll("[data-lk-transf]").forEach(function (el) {
+      el.textContent = "o " + plata(Math.round(importe * 0.9)) + " con transferencia (10% OFF)";
+      el.hidden = false;
+    });
     var ahorro = document.querySelector("[data-lk-ahorro]");
     if (ahorro) {
       ahorro.textContent = pedido.cantidad >= 2

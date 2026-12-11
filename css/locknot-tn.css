@@ -274,6 +274,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-total p { font-size: 14px; line-height: 1.35; text-align: left; color: var(--lk-claro); }
 @media (min-width: 600px) { .lk-total p { text-align: right; } }
 .lk-total p strong { color: var(--lk-naranja); font-weight: 600; }
+.lk-transf { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--lk-claro); } /* 11/12: precio con transferencia (10% OFF) */
 .lk-tranqui { display: grid; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--lk-claro); }
 .lk-tranqui li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .lk-tranqui .lk-icono { width: 20px; height: 20px; color: var(--lk-naranja); }
