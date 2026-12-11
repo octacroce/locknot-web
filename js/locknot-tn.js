@@ -204,8 +204,13 @@
   var pedido = { cantidad: 2, pares: [
     { color: "naranja", talle: "Chico" },
     { color: "celeste", talle: "Chico" },
-    { color: "fucsia", talle: "Chico" }
+    { color: "fucsia", talle: "Chico" },
+    { color: "azul", talle: "Chico" }
   ] };
+  /* 11/12 (usuario: "¿y si quiere comprar 3 de distintos colores, o 4?"): en la ficha se puede llevar de 1 a 4 pares,
+     cada uno con su color y talle. Desde 2, Tienda Nube hace 15% OFF en cada par; desde 5 es el equipo (40% OFF) */
+  var MAX_PARES = 4;
+  function importePack(n) { return n <= 1 ? PRECIO_PAR : Math.round(PRECIO_PAR * n * 0.85); }
 
   function pintarPares() {
     var filas = "";
@@ -217,14 +222,42 @@
         '<div class="lk-seg" role="group" aria-label="Talle del par ' + (i + 1) + '">' + talles("talle-" + i, p.talle) + "</div></div>" +
         '<div class="lk-fichas">' + fichas("color-" + i, p.color, p.talle) + "</div></div>";
     }
-    cajaPares.innerHTML = filas;
+    var botones = "";
+    if (pedido.cantidad < MAX_PARES) {
+      botones += '<button type="button" class="lk-mas-par" data-lk-sumar>+ Sumar otro par <span>' +
+        (pedido.cantidad === 1 ? "(el 2do al 30%)" : "(15% OFF cada uno)") + "</span></button>";
+    }
+    if (pedido.cantidad > 2) {
+      botones += '<button type="button" class="lk-menos-par" data-lk-quitar>Sacar el par ' + pedido.cantidad + "</button>";
+    }
+    var mas = '<div class="lk-pares-mas">' + botones + "</div>";
+    if (pedido.cantidad >= MAX_PARES) {
+      mas += '<a class="lk-a-equipo" href="#equipo">¿Son 5 o más? Desde 5 pares, 40% OFF: <strong>armá el equipo</strong></a>';
+    }
+    cajaPares.innerHTML = filas + mas;
+  }
+
+  /* la tarjeta del pack de 2 sigue a la cantidad elegida: "3 pares $101.745" */
+  function pintarPacks() {
+    var uno = document.querySelector('.lk-pack input[name="pack"][value="1"]');
+    var dos = document.querySelector('.lk-pack input[name="pack"][value="2"]');
+    if (uno) uno.checked = pedido.cantidad === 1;
+    if (!dos) return;
+    dos.checked = pedido.cantidad >= 2;
+    var n = Math.max(2, pedido.cantidad);
+    var tarjeta = dos.closest(".lk-pack");
+    var titulo = tarjeta.querySelector("strong"), precio = tarjeta.querySelector(".lk-pack-precio"), sello = tarjeta.querySelector(".lk-pack-sello");
+    if (titulo) titulo.textContent = n + " pares";
+    if (precio) precio.textContent = plata(importePack(n));
+    if (sello) sello.textContent = n === 2 ? "2do al 30%" : "15% OFF c/u";
   }
 
   function pintarTotal() {
-    var importe = PACKS[pedido.cantidad];
+    pintarPacks();
+    var importe = importePack(pedido.cantidad);
     var lista = PRECIO_PAR * pedido.cantidad;
     document.querySelectorAll("[data-lk-total]").forEach(function (el) { el.textContent = plata(importe); });
-    var detalle = pedido.cantidad === 1 ? "1 par" : "2 pares: el segundo, al 30%";
+    var detalle = pedido.cantidad === 1 ? "1 par" : pedido.cantidad === 2 ? "2 pares: el segundo, al 30%" : pedido.cantidad + " pares: 15% OFF en cada uno";
     document.querySelectorAll("[data-lk-detalle]").forEach(function (el) { el.textContent = detalle; });
     /* 11/11 (Fran, Vértice: "cuando elijo el descuento progresivo, el número por par de arriba no se modifica"):
        con 2 pares, arriba dice $29.665 el par, con $34.900 tachado y "2 pares $59.330" */
@@ -263,6 +296,15 @@
     var lugarColor = fotoColor ? Array.prototype.indexOf.call(fotoColor.parentNode.children, fotoColor) : 0;
     var miniColor = document.querySelectorAll(".lk-miniaturas button img")[lugarColor];
     var cajaCompra = document.querySelector(".lk-compra");
+    cajaPares.addEventListener("click", function (ev) {
+      var sumar = ev.target.closest("[data-lk-sumar]"), quitar = ev.target.closest("[data-lk-quitar]");
+      if (!sumar && !quitar) return;
+      pedido.cantidad = Math.max(1, Math.min(MAX_PARES, pedido.cantidad + (sumar ? 1 : -1)));
+      pintarPares();
+      pintarTotal();
+      var foco = cajaPares.querySelector(sumar ? "[data-lk-sumar], [data-lk-quitar]" : "[data-lk-quitar], [data-lk-sumar]");
+      if (foco) foco.focus({ preventScroll: true });
+    });
     cajaCompra.addEventListener("change", function (ev) {
       var nombreInput = ev.target.name || "";
       if (nombreInput === "pack") {

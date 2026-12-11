@@ -544,3 +544,16 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
 .lk-pack-equipo-ir .lk-icono { width: 18px; height: 18px; transition: transform .2s var(--lk-suave); }
 .lk-pack-equipo:hover .lk-pack-equipo-ir .lk-icono { transform: translateX(3px); }
 .lk-pack-equipo:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
+
+/* ---------- ficha (11/12, usuario: "¿y si quiere comprar 3 de distintos colores, o 4?"): sumar y sacar pares
+   debajo de "Color y talle de cada par", hasta 4; con 4, el atajo al equipo ---------- */
+.lk-pares-mas { display: flex; flex-wrap: wrap; gap: 8px; }
+.lk-mas-par, .lk-menos-par { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 14px; background: none; color: var(--lk-blanco); font: 600 15px/1.2 var(--lk-texto); cursor: pointer; transition: border-color .2s var(--lk-suave), background-color .2s var(--lk-suave); }
+.lk-mas-par { flex: 1 1 auto; border: 1px dashed var(--lk-naranja); }
+.lk-mas-par span { font-weight: 400; color: var(--lk-claro); }
+.lk-menos-par { border: 1px solid var(--lk-hilo-claro); color: var(--lk-claro); }
+.lk-mas-par:hover { background: var(--lk-verde-2); }
+.lk-menos-par:hover { border-color: var(--lk-blanco); color: var(--lk-blanco); }
+.lk-mas-par:focus-visible, .lk-menos-par:focus-visible, .lk-a-equipo:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
+.lk-a-equipo { display: block; padding: 12px 14px; background: var(--lk-verde-2); font-size: 15px; line-height: 1.35; text-decoration: none; }
+.lk-a-equipo strong { color: var(--lk-naranja); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
