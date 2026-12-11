@@ -505,3 +505,31 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
 .section-custom-container:has(.lk) .code-block { width: 100%; }
 /* lugar para la barra fija de compra en el celu */
 @media (max-width: 959px) { body:has(.lk-fija) { padding-bottom: 84px; } }
+
+/* ---------- galería de la ficha (11/12, usuario: "cuando piquen el anuncio y abran el celular no se nota que tiene
+   más fotos"): flechas a los costados de la foto (la de la derecha late en naranja hasta que pasan a otra foto)
+   y, en el celu, las miniaturas abajo de la foto grande, en una tira que se desliza ---------- */
+.lk-fotos-marco { position: relative; }
+.lk-flecha { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgba(11, 43, 33, .62); color: var(--lk-blanco); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .25s var(--lk-suave), background-color .2s var(--lk-suave); }
+.lk-flecha svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lk-flecha-ant { left: 10px; }
+.lk-flecha-sig { right: 10px; }
+.lk-flecha-off { opacity: 0; pointer-events: none; }
+.lk-flecha:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
+@media (hover: hover) { .lk-flecha:hover { background: rgba(11, 43, 33, .88); } }
+.lk-galeria:not(.lk-ya-miro) .lk-flecha-sig { background: var(--lk-naranja); animation: lk-latido 1.4s var(--lk-suave) infinite; }
+@keyframes lk-latido {
+  0%, 100% { transform: translateX(0) scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 26, .6); }
+  50% { transform: translateX(4px) scale(1.1); box-shadow: 0 0 0 12px rgba(255, 107, 26, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .lk-galeria .lk-flecha-sig { animation: none; } }
+@media (max-width: 899.98px) {
+  .lk-miniaturas { display: grid; grid-auto-flow: column; grid-auto-columns: 54px; gap: 6px; overflow-x: auto; padding: 8px var(--lk-margen) 2px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .lk-miniaturas::-webkit-scrollbar { display: none; }
+  .lk-miniaturas button { padding: 0; border: 2px solid transparent; opacity: .6; transition: opacity .2s var(--lk-suave), border-color .2s var(--lk-suave); }
+  .lk-miniaturas button[aria-current="true"] { border-color: var(--lk-naranja); opacity: 1; }
+  .lk-miniaturas img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 72%; }
+  .lk-miniaturas img.lk-foto-plana { object-fit: contain; object-position: center; padding: 8%; background: var(--lk-crema); }
+  .lk-miniaturas img.lk-foto-info { object-position: center; }
+  .lk-miniaturas img.lk-foto-arriba { object-position: center 30%; }
+}

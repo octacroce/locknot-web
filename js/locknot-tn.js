@@ -141,20 +141,60 @@
     });
   });
 
-  /* ---------- Galería: contador y miniaturas ---------- */
+  /* ---------- Galería: contador, flechas y miniaturas ---------- */
   var fotos = document.querySelector(".lk-fotos");
   if (fotos) {
+    var galeria = fotos.closest(".lk-galeria");
     var contador = document.querySelector(".lk-contador");
+    var tiraMinis = document.querySelector(".lk-miniaturas");
     var minis = document.querySelectorAll(".lk-miniaturas button");
     var total = fotos.children.length;
+    /* 11/12 (usuario: "cuando piquen el anuncio y abran el celular no se nota que tiene más fotos"): flechas a los
+       costados de la foto; la de la derecha late en naranja hasta que la persona pasa a otra foto. Las miniaturas
+       ahora también se ven en el celu, abajo de la foto grande (la regla está en el CSS) */
+    var marco = document.createElement("div");
+    marco.className = "lk-fotos-marco";
+    fotos.parentNode.insertBefore(marco, fotos);
+    marco.appendChild(fotos);
+    var flecha = function (lado, etiqueta, trazo) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lk-flecha lk-flecha-" + lado;
+      b.setAttribute("aria-label", etiqueta);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + trazo + '"/></svg>';
+      marco.appendChild(b);
+      return b;
+    };
+    var flechaAnt = flecha("ant", "Foto anterior", "M15 5l-7 7 7 7");
+    var flechaSig = flecha("sig", "Foto siguiente", "M9 5l7 7-7 7");
+    var actual = 0, ultima = -1;
+    var yaMiro = function () { if (galeria) galeria.classList.add("lk-ya-miro"); };
+    var irA = function (n) {
+      fotos.scrollTo({ left: Math.max(0, Math.min(total - 1, n)) * fotos.clientWidth, behavior: "smooth" });
+    };
     var marcar = function () {
       var i = Math.round(fotos.scrollLeft / fotos.clientWidth);
+      actual = i;
+      if (i === ultima) return;
+      ultima = i;
       if (contador) contador.textContent = (i + 1) + " / " + total;
+      flechaAnt.classList.toggle("lk-flecha-off", i <= 0);
+      flechaSig.classList.toggle("lk-flecha-off", i >= total - 1);
+      if (i > 0) yaMiro();
       minis.forEach(function (b, n) { b.setAttribute("aria-current", n === i ? "true" : "false"); });
+      /* en el celu la tira de miniaturas se desliza: la de la foto que se ve queda centrada */
+      if (tiraMinis && minis[i] && tiraMinis.scrollWidth > tiraMinis.clientWidth + 1) {
+        var rt = tiraMinis.getBoundingClientRect(), rb = minis[i].getBoundingClientRect();
+        if (rb.left < rt.left + 16 || rb.right > rt.right - 16) {
+          tiraMinis.scrollBy({ left: rb.left - rt.left - (rt.width - rb.width) / 2, behavior: "smooth" });
+        }
+      }
     };
     fotos.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
+    flechaAnt.addEventListener("click", function () { yaMiro(); irA(actual - 1); });
+    flechaSig.addEventListener("click", function () { yaMiro(); irA(actual + 1); });
     minis.forEach(function (b, n) {
-      b.addEventListener("click", function () { fotos.scrollTo({ left: n * fotos.clientWidth, behavior: "smooth" }); });
+      b.addEventListener("click", function () { yaMiro(); irA(n); });
     });
     marcar();
   }
