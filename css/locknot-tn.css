@@ -84,6 +84,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-hero-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 4px; }
 .lk-hero-precio b { font: 900 26px/1 var(--lk-titulos); padding-top: .13em; }
 .lk-hero-precio span { padding: 3px 7px 1px; background: var(--lk-naranja); color: var(--lk-verde); font: 900 13px/1.1 var(--lk-titulos); text-transform: uppercase; }
+/* 11/12 (usuario): el home muestra el precio llevando 2, como la ficha ($39.900 tachado, $33.915 el par) */
+.lk-hero-precio .lk-precio-lista { font: 600 17px/1 var(--lk-texto); }
+.lk-hero-prod .lk-hero-pack { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--lk-naranja); }
 .lk-hero-comprar { width: 100%; }
 .lk-hero-equipo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; line-height: 1.3; color: var(--lk-claro); text-decoration: none; }
 .lk-hero-equipo b { color: var(--lk-blanco); font-weight: 600; }
@@ -108,6 +111,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* 11/11 (Fran): con 2 pares, el precio por par baja y el de lista queda tachado */
 .lk-precio-lista { font-size: 18px; color: var(--lk-claro); text-decoration-thickness: 2px; }
 .lk-precio .lk-precio-pack { flex-basis: 100%; font-size: 15px; font-weight: 600; color: var(--lk-naranja); }
+/* 11/12: en el probador del home el fondo es crema: tachado en gris y la línea del pack en verde, para que se lean */
+.lk-banda-texto .lk-precio-lista { color: var(--lk-gris); }
+.lk-banda-texto .lk-precio .lk-precio-pack { color: var(--lk-verde); }
 .lk-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .lk-pill { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--lk-hilo); font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave), border-color .2s var(--lk-suave); }
 .lk-pill input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
