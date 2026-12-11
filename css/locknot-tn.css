@@ -533,3 +533,14 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-miniaturas img.lk-foto-info { object-position: center; }
   .lk-miniaturas img.lk-foto-arriba { object-position: center 30%; }
 }
+
+/* ---------- ficha (11/12, usuario: "falta un llamado a la acción al armado de equipo… un ayudín ni bien entran"):
+   tercera tarjeta debajo de los dos packs, a todo el ancho, que baja al armador del equipo ---------- */
+.lk-pack-equipo { grid-column: 1 / -1; margin-top: 8px; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 2px 12px; min-height: 0; padding: 14px 12px 12px; color: inherit; text-decoration: none; }
+.lk-pack-equipo-texto { display: grid; gap: 3px; min-width: 0; }
+.lk-pack-equipo-precio { display: grid; justify-items: end; gap: 2px; text-align: right; }
+.lk-pack-equipo-precio .lk-pack-precio { padding-top: .1em; }
+.lk-pack-equipo-ir { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--lk-naranja); }
+.lk-pack-equipo-ir .lk-icono { width: 18px; height: 18px; transition: transform .2s var(--lk-suave); }
+.lk-pack-equipo:hover .lk-pack-equipo-ir .lk-icono { transform: translateX(3px); }
+.lk-pack-equipo:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }

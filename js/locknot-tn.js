@@ -230,6 +230,9 @@
        con 2 pares, arriba dice $29.665 el par, con $34.900 tachado y "2 pares $59.330" */
     var conDescuento = importe < lista;
     document.querySelectorAll("[data-lk-par]").forEach(function (el) { el.textContent = plata(Math.round(importe / pedido.cantidad)); });
+    /* 11/12 (usuario: "llevando 2 te queda en tanto el par, debería decir, si no se presta a confusión") */
+    document.querySelectorAll("[data-lk-unidad]").forEach(function (el) { el.textContent = conDescuento ? "el par llevando " + pedido.cantidad : "el par"; });
+    document.querySelectorAll("[data-lk-par-equipo]").forEach(function (el) { el.textContent = plata(PAR_EQUIPO); });
     document.querySelectorAll("[data-lk-lista]").forEach(function (el) { el.textContent = plata(PRECIO_PAR); el.hidden = !conDescuento; });
     document.querySelectorAll("[data-lk-pack-texto]").forEach(function (el) {
       el.textContent = conDescuento ? pedido.cantidad + " pares " + plata(importe) : "";
