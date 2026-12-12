@@ -370,11 +370,27 @@
     }
     cant.value = String(n);
   }
+  /* 11/12: un aviso a Meta por cada toque en Comprar (usuario: "si es una persona armando un equipo y me cuenta 7 carritos,
+     de qué sirve; debería contar cuando toca comprar"). El "agregar al carrito" de Tienda Nube cuenta uno por color y talle;
+     este cuenta uno por persona y por toque, con la plata del pedido. Solo desde el navegador: si el píxel está bloqueado
+     (nuestras pruebas), no cuenta. */
+  function avisarTocoComprar(pares) {
+    try {
+      if (typeof window.fbq !== "function") return;
+      var n = pares.length;
+      var equipo = n >= MINIMO_EQUIPO;
+      window.fbq("trackCustom", "TocoComprar", {
+        value: equipo ? n * PAR_EQUIPO : importePack(n), currency: "ARS", num_items: n,
+        content_name: equipo ? "equipo" : (n === 1 ? "1 par" : n + " pares")
+      });
+    } catch (e) { /* el aviso nunca frena la compra */ }
+  }
   function comprar(pares, boton) {
     if (!formNativo || !window.LS || typeof window.LS.addToCartEnhanced !== "function") {
       if (CONF.urlProducto && location.pathname.indexOf("/productos/") !== 0) location.href = CONF.urlProducto + "#comprar";
       return;
     }
+    avisarTocoComprar(pares);
     var grupos = [];
     pares.forEach(function (p) {
       var g = grupos.filter(function (x) { return x.talle === p.talle && x.color === p.color; })[0];
