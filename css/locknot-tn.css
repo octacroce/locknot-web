@@ -1,3 +1,13 @@
+/* LOCKNOT, web con material real (17/12/2026). Letras de la marca servidas desde nuestro CDN: 37 KB las dos, sin pasar por Google Fonts.
+   Se arman con trabajo/letras/armar_letras.py · licencia SIL OFL: League Spartan (The League of Moveable Type) e Instrument Sans (Instrument) */
+@font-face { font-family: "LK Titulos"; src: url(../img/real/letra-titulos.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "LK Textos"; src: url(../img/real/letra-textos.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+/* mientras cargan (o si la señal es mala): la letra del teléfono, achicada al ancho de la nuestra, para que ningún título se corte ni la página salte */
+@font-face { font-family: "LK Titulos R"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 900; size-adjust: 89%; ascent-override: 78.6%; descent-override: 24.7%; line-gap-override: 0%; }
+@font-face { font-family: "LK Titulos A"; src: local("Roboto Black"), local("Roboto-Black"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); font-weight: 900; size-adjust: 89%; ascent-override: 78.6%; descent-override: 24.7%; line-gap-override: 0%; }
+@font-face { font-family: "LK Textos R"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 99%; ascent-override: 98%; descent-override: 25.2%; line-gap-override: 0%; }
+@font-face { font-family: "LK Textos R"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 95%; ascent-override: 102%; descent-override: 26.3%; line-gap-override: 0%; }
+
 /* LOCKNOT en Tienda Nube (Ipanema). Generado por _herramientas/web/tn_ipanema_codigo.py desde la preview. */
 :root {
   color-scheme: light;
@@ -10,8 +20,8 @@
   --lk-claro: #C9D3CD;
   --lk-hilo: rgba(11, 43, 33, .16);
   --lk-hilo-claro: rgba(255, 255, 255, .2);
-  --lk-titulos: "League Spartan", Arial, sans-serif;
-  --lk-texto: "Instrument Sans", Arial, Helvetica, sans-serif;
+  --lk-titulos: "LK Titulos", "LK Titulos R", "LK Titulos A", Arial, sans-serif;
+  --lk-texto: "LK Textos", "LK Textos R", Arial, Helvetica, sans-serif;
   --lk-margen: clamp(16px, 5vw, 64px);
   --lk-seccion: clamp(64px, 11vw, 128px);
   --lk-suave: cubic-bezier(.2, .7, .2, 1);
@@ -557,3 +567,1042 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
 .lk-mas-par:focus-visible, .lk-menos-par:focus-visible, .lk-a-equipo:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
 .lk-a-equipo { display: block; padding: 12px 14px; background: var(--lk-verde-2); font-size: 15px; line-height: 1.35; text-decoration: none; }
 .lk-a-equipo strong { color: var(--lk-naranja); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==================== PORTADA (17/12): jueguitos en bucle con "VOS JUGÁ." atrás del nene y de la pelota ====================
+   Las letras van adentro del video (05_videos/tanda_16-12/loop_web.py), que ya se apaga en el verde de la página en los bordes.
+   La foto de la banda es la de la fotógrafa, sin retoques (medios_portada.py): el pasto se apaga alrededor y --b es el ancho de la banda sola. */
+body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; } /* la línea finita del encabezado cortaba la cancha */
+.lk-hero.lk-portada { display: block; min-height: 0; position: relative; overflow: hidden; overflow: clip; background: var(--lk-verde); color: var(--lk-blanco); --lk-baja: 0; --b: 26.8vw; }
+.lk-portada-lienzo { position: relative; width: 100%; aspect-ratio: 900 / 926; overflow: hidden; overflow: clip; } /* arriba se recortan 24 px del cuadro, que ya son verde liso */
+.lk-portada-fondo { position: absolute; inset: 0; transform: translate3d(0, calc(var(--lk-baja) * 9%), 0); }
+.lk-portada-fondo picture { display: contents; }
+.lk-portada-poster, .lk-portada-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+.lk-portada-video { opacity: 0; transition: opacity .5s var(--lk-suave); }
+.lk-portada-anda .lk-portada-video { opacity: 1; }
+/* el video corre un punto el color: el último tramo de cada borde termina en el verde exacto de la página */
+.lk-portada-lienzo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 3%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 2.5%); }
+
+.lk-portada-compra { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) var(--b); align-items: center; gap: 3px 8px; margin-top: -4px; padding: 0 var(--lk-margen) 14px; }
+.lk-portada-que, .lk-portada-ir { grid-column: 1 / -1; }
+.lk-portada-que { font-size: clamp(16px, 4.1vw, 20px); line-height: 1.25; font-weight: 500; text-wrap: balance; }
+.lk-portada-que b { font-weight: 600; }
+.lk-portada-foto { grid-column: 2; grid-row: 2; position: relative; z-index: -1; width: calc(var(--b) * 1.926); max-width: none; height: auto; margin: calc(var(--b) * -.331) calc(var(--b) * -.463) calc(var(--b) * -.069) calc(var(--b) * -.463); transform: translateX(1.4vw); }
+.lk-portada-monto { display: flex; align-items: center; gap: 0 10px; white-space: nowrap; }
+.lk-portada-monto b { font: 900 clamp(34px, 10.8vw, 46px)/1 var(--lk-titulos); letter-spacing: -.025em; padding-top: .14em; margin-bottom: -.06em; }
+.lk-portada-monto s { font-size: clamp(16px, 4.4vw, 18px); font-weight: 500; color: var(--lk-claro); text-decoration-thickness: 2px; }
+.lk-portada-par, .lk-portada-pack { font-size: clamp(14px, 3.7vw, 16px); line-height: 1.3; }
+.lk-portada-par { color: var(--lk-claro); }
+.lk-portada-par span { white-space: nowrap; }
+.lk-portada-pack { font-weight: 600; color: var(--lk-naranja); }
+.lk-portada-ir { display: grid; gap: 2px; padding-top: 7px; }
+.lk-portada-comprar { width: 100%; min-height: 54px; }
+.lk-portada-equipo { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: clamp(14px, 3.75vw, 16px); line-height: 1.25; color: var(--lk-claro); text-decoration: none; text-align: center; }
+.lk-portada-equipo b { color: var(--lk-blanco); font-weight: 600; white-space: nowrap; }
+.lk-portada-equipo .lk-icono { width: 20px; height: 20px; flex: none; color: var(--lk-naranja); transition: transform .25s var(--lk-suave); }
+.lk-portada-equipo:hover .lk-icono { transform: translateY(3px); }
+
+@media (max-width: 374px) { .lk-portada-equipo > span > * { display: block; } .lk-portada-equipo { gap: 14px; } } /* en dos renglones, con la flecha al lado */
+
+/* ---------- celulares angostos (320 px): la foto sube al lado de la frase y los renglones del precio usan todo el ancho ---------- */
+@media (max-width: 359px) {
+  .lk-hero.lk-portada { --b: 28vw; }
+  .lk-portada-precio { display: contents; }
+  .lk-portada-que, .lk-portada-monto { grid-column: 1; }
+  .lk-portada-foto { grid-row: 1 / span 2; }
+  .lk-portada-par, .lk-portada-pack { grid-column: 1 / -1; }
+}
+
+/* ---------- desde 700 px: el lienzo de la compu (1600 x 840) con el bloque debajo, en una fila: foto, precio y botón ---------- */
+@media (min-width: 700px) {
+  .lk-hero.lk-portada { --b: clamp(112px, 15vw, 150px); }
+  .lk-portada-lienzo { aspect-ratio: 1600 / 840; }
+  .lk-portada-lienzo::after { background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 2.5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 2.5%), linear-gradient(to right, var(--lk-verde), rgba(11, 43, 33, 0) 4%); }
+  .lk-portada-compra { grid-template-columns: var(--b) minmax(0, 1fr) minmax(200px, 270px); gap: 2px 24px; margin: 0; padding: 10px var(--lk-margen) 40px; }
+  .lk-portada-foto { grid-column: 1; grid-row: 1 / span 2; transform: none; }
+  .lk-portada-que { grid-column: 2; grid-row: 1; align-self: end; font-size: clamp(16px, 2.05vw, 21px); }
+  .lk-portada-precio { grid-column: 2; grid-row: 2; align-self: start; }
+  .lk-portada-monto { gap: 0 14px; }
+  .lk-portada-monto b { font-size: 46px; }
+  .lk-portada-monto s { font-size: 19px; }
+  .lk-portada-par, .lk-portada-pack { font-size: 16px; }
+  .lk-portada-ir { grid-column: 3; grid-row: 1 / span 2; padding: 0; }
+  .lk-portada-comprar { min-height: 58px; }
+  .lk-portada-equipo { gap: 14px; min-height: 48px; font-size: 15px; }
+  .lk-portada-equipo > span > * { display: block; white-space: nowrap; }
+}
+
+/* ---------- compu: el bloque se apoya abajo de las letras. El lienzo entra entero en la pantalla, pegado a la derecha (a la izquierda ya es verde liso) ----------
+   --an: ancho del lienzo · las letras arrancan al 4,4% del lienzo */
+@media (min-width: 1200px) and (max-aspect-ratio: 39/20) and (min-height: 680px), (min-width: 1000px) and (max-aspect-ratio: 39/20) and (min-height: 680px) and (max-height: 899px) {
+  .lk-hero.lk-portada { --an: min(100vw, 1920px, calc((100vh - 142px) * 1.905)); --b: calc(var(--an) * .09); --hueco: calc(var(--an) * .02); }
+  .lk-portada-lienzo { width: min(100%, var(--an)); margin-left: auto; }
+  .lk-portada-compra { position: absolute; left: max(calc(var(--an) * .044), calc(100% - var(--an) * .956 - var(--b) - var(--hueco))); bottom: calc(var(--an) * .013); grid-template-columns: var(--b) auto calc(var(--an) * .172); gap: 0 var(--hueco); padding: 0; }
+  .lk-portada-ir { margin-left: calc(var(--an) * .012); }
+  .lk-portada-comprar { min-height: clamp(50px, calc(var(--an) * .0403), 62px); }
+  .lk-portada-que { font-size: clamp(16px, calc(var(--an) * .0152), 26px); white-space: nowrap; }
+  .lk-portada-monto b { font-size: clamp(36px, calc(var(--an) * .033), 58px); }
+  .lk-portada-monto s { font-size: clamp(16px, calc(var(--an) * .0135), 22px); }
+  .lk-portada-par, .lk-portada-pack { font-size: clamp(14px, calc(var(--an) * .0113), 19px); }
+}
+
+/* tablets acostadas: el lienzo es chico y el bloque necesita unos píxeles más abajo */
+@media (min-width: 1000px) and (max-width: 1199px) and (max-aspect-ratio: 39/20) and (min-height: 680px) and (max-height: 899px) {
+  .lk-hero.lk-portada { --an: min(100vw, calc((100vh - 162px) * 1.905)); padding-bottom: 20px; }
+  .lk-portada-compra { bottom: 10px; }
+}
+
+/* ---------- pantallas bajas y anchas (notebooks): el bloque a la izquierda y el lienzo a la derecha, así el botón siempre se ve ---------- */
+@media (min-width: 1000px) and (min-aspect-ratio: 39/20), (min-width: 1000px) and (max-height: 679px) {
+  .lk-hero.lk-portada { --an: min(calc(100vw - var(--lk-margen) - 280px), calc((100vh - 142px) * 1.905), 1920px); --b: clamp(110px, 25vh, 290px); }
+  .lk-portada-lienzo { width: var(--an); margin-left: auto; }
+  .lk-portada-compra { position: absolute; top: 0; bottom: 0; left: max(var(--lk-margen), calc(100% - var(--an) - 400px)); width: min(340px, calc(100vw - var(--an) - var(--lk-margen) + 16px)); grid-template-columns: minmax(0, 1fr); align-content: center; gap: 4px; padding: 0; }
+  .lk-portada-foto, .lk-portada-que, .lk-portada-precio, .lk-portada-ir { grid-column: 1; grid-row: auto; }
+  .lk-portada-foto { order: -1; margin-top: calc(var(--b) * -.16); margin-bottom: calc(var(--b) * -.069 + 14px); }
+  .lk-portada-que { font-size: clamp(20px, 1.75vw, 26px); line-height: 1.2; }
+  .lk-portada-ir { padding-top: 10px; }
+}
+
+/* ---------- barra naranja en el celu: un mensaje por vez, en un solo renglón (la portada gana 40 px) ---------- */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .section-navigation-bar .navigation-bar { --navbar-mobile-px: 8px !important; }
+  .navigation-bar-group.navigation-bar-group-nav-icon-text-group { padding-left: 12px !important; padding-right: 12px !important; } /* con los 32 px del tema, a 320 px se comía el final de "sin interés" */
+  .navigation-bar-group-nav-icon-text-group .navigation-bar-block { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
+  .navigation-bar-group-nav-icon-text-group .navigation-bar-item { grid-area: 1 / 1; justify-self: center; opacity: 0; animation: lk-rota 10.5s var(--lk-suave) infinite; }
+  .navigation-bar-group-nav-icon-text-group .navigation-bar-item:nth-child(1) { animation-delay: -.35s; }
+  .navigation-bar-group-nav-icon-text-group .navigation-bar-item:nth-child(2) { animation-delay: 3.15s; }
+  .navigation-bar-group-nav-icon-text-group .navigation-bar-item:nth-child(3) { animation-delay: 6.65s; }
+  .section-navigation-bar:active .navigation-bar-item { animation-play-state: paused; }
+}
+@keyframes lk-rota {
+  0% { opacity: 0; transform: translateY(70%); }
+  3.3%, 30% { opacity: 1; transform: none; }
+  33.3% { opacity: 0; transform: translateY(-70%); }
+  100% { opacity: 0; transform: translateY(-70%); }
+}
+
+/* ==================== "ESTE SE DESATA. ESTE NO." (17/12) ====================
+   El lienzo tiene siempre la misma proporción y todo se mide contra su ancho (--w): la foto, las letras y las flechas crecen juntas. */
+.lk-desata { position: relative; container-type: inline-size; padding-top: clamp(40px, 11vw, 72px); background: var(--lk-verde); color: var(--lk-blanco); box-shadow: 0 1px 0 var(--lk-verde); overflow: hidden; overflow: clip; } /* la sombra de 1 px tapa una rayita clara que quedaba en la junta con la sección de abajo */
+.lk-desata-lienzo { --w: 100vw; position: relative; width: var(--w); aspect-ratio: 1080 / 1440; }
+.lk-desata-lienzo picture { display: contents; }
+.lk-desata-foto { position: absolute; right: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
+/* los bordes de la foto terminan en el verde exacto de la página */
+.lk-desata-lienzo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62.5%; pointer-events: none;
+  background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 7%), linear-gradient(to top, var(--lk-verde), rgba(11, 43, 33, 0) 5%); }
+.lk-desata-flechas { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--lk-blanco); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.lk-desata-f2 { stroke: var(--lk-naranja); }
+.lk-desata-en-compu { display: none; }
+.lk-desata-titulo { position: absolute; z-index: 1; left: 5%; top: 0; font-family: var(--lk-titulos); font-weight: 900; line-height: .9; letter-spacing: -.014em; text-transform: uppercase; white-space: nowrap; }
+.lk-desata-t1, .lk-desata-t2 { display: block; font-style: normal; }
+.lk-desata-t1 { margin-left: -.02em; font-size: calc(var(--w) * .1037); }
+.lk-desata-t2 { margin: .03em 0 0 -.035em; font-size: calc(var(--w) * .198); color: var(--lk-naranja); }
+.lk-desata-linea { position: absolute; z-index: 2; left: 5%; bottom: 0; font-size: clamp(18px, calc(var(--w) * .056), 26px); line-height: 1.18; font-weight: 500; }
+.lk-desata-linea span { display: block; }
+.lk-desata-linea strong { color: var(--lk-naranja); font-weight: 600; }
+@supports (width: 1cqw) { .lk-desata-lienzo { --w: 100cqw; } }
+
+/* entra en dos tiempos: primero el problema con su flecha, después la banda con la suya */
+.lk-desata-t1, .lk-desata-t2 { transition: opacity .5s var(--lk-suave), transform .6s var(--lk-suave); }
+.lk-desata-flechas path { stroke-dasharray: 1 1.2; transition: stroke-dashoffset .6s var(--lk-suave), opacity .01s linear; }
+.lk-desata-flechas path + path { transition-duration: .25s, .01s; }
+.lk-desata-t1 { transition-delay: 0s; }
+.lk-desata-f1 path { transition-delay: .35s; }
+.lk-desata-f1 path + path { transition-delay: .8s; }
+.lk-desata-t2 { transition-delay: .85s; }
+.lk-desata-f2 path { transition-delay: 1.2s; }
+.lk-desata-f2 path + path { transition-delay: 1.65s; }
+.lk-desata-espera .lk-desata-t1, .lk-desata-espera .lk-desata-t2 { opacity: 0; transform: translateY(.16em); }
+.lk-desata-espera .lk-desata-flechas path { stroke-dashoffset: 1.05; opacity: 0; }
+
+/* compu: lienzo ancho pegado al borde derecho de la pantalla; el título cae en la línea de los textos de toda la página */
+@media (min-width: 700px) {
+  .lk-desata { padding-top: 0; }
+  .lk-desata-lienzo { --w: calc((100vw - max(var(--lk-margen), (100vw - 1200px) / 2)) / .9167); left: 100%; transform: translateX(-100%); aspect-ratio: 1800 / 1000; }
+  .lk-desata-foto { width: 77.78%; }
+  .lk-desata-lienzo::after { left: auto; width: 77.78%; height: 100%; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde), rgba(11, 43, 33, 0) 5%), linear-gradient(to right, var(--lk-verde), rgba(11, 43, 33, 0) 5%); }
+  .lk-desata-en-celu { display: none; }
+  .lk-desata-en-compu { display: block; stroke-width: 6.5; }
+  .lk-desata-titulo { left: 8.33%; top: 21.5%; }
+  .lk-desata-t1, .lk-desata-t2 { margin-left: -.02em; font-size: calc(var(--w) * .08); }
+  .lk-desata-t1 span { display: block; }
+  .lk-desata-t2 { margin-top: 0; }
+  .lk-desata-linea { left: 8.33%; bottom: 11.5%; font-size: clamp(18px, calc(var(--w) * .0195), 34px); }
+}
+@supports (width: 1cqw) { @media (min-width: 700px) { .lk-desata-lienzo { --w: calc((100cqw - max(var(--lk-margen), (100cqw - 1200px) / 2)) / .9167); } } }
+
+@media (prefers-reduced-motion: reduce) { .lk-desata-t1, .lk-desata-t2, .lk-desata-flechas path { transition: none; } }
+
+/* ==================== "SE PONE EN 5 SEGUNDOS." (17/12) ====================
+   El reloj está adentro del video, atrás de las manos. Celu: la toma a sangre y los pasos debajo. Compu: la toma pegada al borde izquierdo (un corte más ancho, con las
+   piernas fundidas a la derecha) y, al lado, el título y los pasos. */
+.lk-como { --t: 100vw; position: relative; container-type: inline-size; padding: clamp(56px, 15vw, 96px) 0 clamp(52px, 13vw, 88px); background: var(--lk-verde); color: var(--lk-blanco); box-shadow: 0 1px 0 var(--lk-verde); overflow: hidden; overflow: clip; }
+.lk-como-cabeza { position: relative; z-index: 2; padding: 0 5%; }
+.lk-como-titulo { margin-left: -.02em; font-family: var(--lk-titulos); font-weight: 900; font-size: 10.37vw; line-height: .9; letter-spacing: -.014em; text-transform: uppercase; white-space: nowrap; }
+.lk-como-titulo em { display: block; margin-top: .04em; font-size: 1.36em; font-style: normal; color: var(--lk-naranja); }
+.lk-como-nota { margin-top: 8px; font-size: clamp(16px, 4.3vw, 20px); line-height: 1.3; font-weight: 500; color: var(--lk-claro); }
+.lk-como-toma { position: relative; width: 100%; aspect-ratio: 900 / 1200; margin-top: -1.5%; }
+.lk-como-toma picture { display: contents; }
+.lk-como-foto, .lk-como-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.lk-como-video { opacity: 0; transition: opacity .35s var(--lk-suave); }
+.lk-como-anda .lk-como-video { opacity: 1; }
+/* los bordes terminan en el verde exacto de la página (el video corre un punto el color) */
+.lk-como-toma::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 5%); }
+
+.lk-como-abajo { position: relative; z-index: 2; padding: 0 5%; }
+.lk-como-paso { --lk-lleno: 0; position: relative; }
+.lk-como-paso::before, .lk-como-paso::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lk-hilo-claro); }
+.lk-como-paso::after { background: var(--lk-naranja); transform: scaleX(var(--lk-lleno)); transform-origin: 0 50%; }
+.lk-como-paso button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 0; text-align: left; color: var(--lk-blanco); transition: color .25s var(--lk-suave); }
+.lk-como-paso b { flex: 0 0 .68em; padding-top: .14em; font: 900 34px/1 var(--lk-titulos); color: var(--lk-naranja); transition: color .25s var(--lk-suave); }
+.lk-como-paso span { font-size: clamp(17px, 4.7vw, 20px); line-height: 1.25; font-weight: 500; }
+/* mientras corre, se enciende el paso que toca; los otros bajan apenas y se siguen leyendo */
+.lk-como-anda .lk-como-paso:not(.lk-va) button { color: var(--lk-claro); }
+.lk-como-anda .lk-como-paso:not(.lk-va) b { color: var(--lk-claro); }
+@media (hover: hover) { .lk-como-paso button:hover, .lk-como-anda .lk-como-paso:not(.lk-va) button:hover { color: var(--lk-naranja); } }
+
+/* pausa: en el celu, un círculo sobre la esquina de la toma; en la compu, con su palabra debajo de los pasos */
+.lk-como-pausa { position: absolute; right: 4%; bottom: calc(100% + 10px); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(11, 43, 33, .72); color: var(--lk-blanco); transition: color .25s var(--lk-suave); }
+.lk-como-pausa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lk-como-seguir { fill: currentColor; }
+.lk-como-parar { stroke-width: 3; opacity: 0; }
+.lk-como-corre .lk-como-seguir { opacity: 0; }
+.lk-como-corre .lk-como-parar { opacity: 1; }
+@supports (width: 1cqw) { .lk-como { --t: 100cqw; } .lk-como-titulo { font-size: 10.37cqw; } }
+
+@media (min-width: 700px) {
+  .lk-como { display: grid; grid-template: "toma cabeza" 1fr "toma abajo" 1fr / auto minmax(0, 1fr); row-gap: clamp(20px, 2.6vw, 40px); padding: clamp(24px, 4vw, 64px) 0; }
+  .lk-como > * { --v: min(calc(var(--t) * .56), calc(470px + var(--t) * .137)); --g: clamp(16px, calc(var(--t) * .062 - 44px), 84px); --d: max(var(--lk-margen), calc((var(--t) - 1200px) / 2)); }
+  .lk-como-cabeza { grid-area: cabeza; align-self: end; padding: 0 var(--d) 0 var(--g); }
+  .lk-como-titulo { font-size: min(calc((var(--t) - var(--v) - var(--g) - var(--d)) / 8.9), 86px); }
+  .lk-como-nota { margin-top: 14px; font-size: clamp(17px, 1.45vw, 21px); }
+  .lk-como-toma { grid-area: toma; width: var(--v); aspect-ratio: 1000 / 1200; margin: 0; }
+  .lk-como-toma::after { background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 5%), linear-gradient(to left, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%); }
+  .lk-como-abajo { grid-area: abajo; align-self: start; padding: 0 var(--d) 0 var(--g); }
+  .lk-como-pasos { max-width: 720px; }
+  .lk-como-paso button { gap: 20px; min-height: clamp(60px, 5.6vw, 82px); }
+  .lk-como-paso b { font-size: clamp(34px, 3.4vw, 50px); }
+  .lk-como-paso span { font-size: clamp(17px, 1.7vw, 24px); }
+  .lk-como-pausa { position: static; gap: 10px; justify-content: flex-start; width: auto; min-height: 48px; margin-top: 10px; padding-right: 12px; border-radius: 0; background: none; color: var(--lk-claro); font-size: 16px; font-weight: 500; }
+  .lk-como-pausa:hover { color: var(--lk-blanco); }
+  .lk-como-pausa .lk-icono { margin-left: -7px; }
+  .lk-como-pausa span:not(.lk-como-oculto) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lk-como-video, .lk-como-paso button, .lk-como-paso b { transition: none; } }
+
+/* ==================== "MIRÁ CÓMO QUEDA" (17/12) ====================
+   Las fotos de cancha de hoy, enteras: salen del verde, con el nombre del color enorme arriba. En la compu la pierna pasa por el medio del nombre.
+   --lk-u es el 1 % del ancho de la escena (con un tope): la composición es la misma en todas las pantallas. */
+.lk-probador, .lk-juego, .lk-cierre-capas { --lk-ancho: 1vw; --lk-mov: 0; container-type: inline-size; }
+@supports (width: 1cqw) { .lk-probador, .lk-juego, .lk-cierre-capas { --lk-ancho: 1cqw; } }
+.lk-probador { --lk-u: min(var(--lk-ancho), 6.4px); --lk-tono-ficha: var(--lk-blanco); position: relative; padding: 0 0 56px; background: var(--lk-verde); color: var(--lk-blanco); overflow: hidden; overflow: clip; }
+
+.lk-prob-escena { position: relative; width: calc(var(--lk-u) * 100); margin: 0 auto; padding-top: 20px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.lk-prob-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+/* cada foto viene con el botín un poco corrido: --lk-x y --lk-y ponen el logo de las siete en el mismo lugar, para que al cambiar parezca una sola escena */
+.lk-prob-toma { --lk-x: .6%; --lk-y: -.5%; position: absolute; inset: 0; transform: translate(var(--lk-x), var(--lk-y)) scale(1.05); }
+.lk-prob-toma[data-color="negra"] { --lk-x: -.2%; --lk-y: .4%; }
+.lk-prob-toma[data-color="azul"] { --lk-x: -2%; --lk-y: -.2%; }
+.lk-prob-toma[data-color="verde"] { --lk-x: 1.1%; --lk-y: 3.9%; }
+.lk-prob-toma[data-color="fucsia"] { --lk-x: 0%; --lk-y: .5%; }
+.lk-prob-toma[data-color="celeste"] { --lk-x: -1.5%; --lk-y: -.2%; }
+.lk-prob-toma[data-color="roja"] { --lk-x: 2%; --lk-y: -3.3%; }
+.lk-prob-toma img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+.lk-prob-foto::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, #0B2B21 0, rgba(11, 43, 33, .8) 9%, rgba(11, 43, 33, .42) 24%, rgba(11, 43, 33, 0) 40%), linear-gradient(to top, #0B2B21 1%, rgba(11, 43, 33, .62) 5%, rgba(11, 43, 33, .18) 11%, rgba(11, 43, 33, 0) 16%); }
+.lk-prob-adelante { display: none; }
+
+.lk-prob-titulo { position: absolute; z-index: 3; left: 0; right: 0; top: 42px; font: 900 calc(var(--lk-u) * 9.64)/1 var(--lk-titulos); letter-spacing: -.02em; text-align: center; text-transform: uppercase; white-space: nowrap; }
+/* el nombre del color. --lk-letra: el cuerpo que lo hace tan ancho como los botones (90 %); los cortos tienen un tope, para que no bajen hasta la banda */
+.lk-prob-palabra { --lk-letra: 20; position: absolute; z-index: 2; left: 0; right: 0; top: calc(50px + var(--lk-u) * 8.8); height: .74em; overflow: hidden; overflow: clip; transform: translateY(calc(var(--lk-mov) * var(--lk-u) * -1)); font: 900 calc(var(--lk-letra) * var(--lk-u))/1 var(--lk-titulos); letter-spacing: -.025em; text-align: center; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.lk-prob-palabra i { display: inline-block; position: relative; top: -.04em; font-style: normal; }
+.lk-prob-palabra[data-color="negra"], .lk-prob-palabra[data-color="fucsia"] { --lk-letra: 27.7; }
+.lk-prob-palabra[data-color="azul"], .lk-prob-palabra[data-color="verde"], .lk-prob-palabra[data-color="roja"] { --lk-letra: 29.5; }
+.lk-prob-palabra[data-color="celeste"] { --lk-letra: 24.2; }
+
+.lk-prob-panel { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 0 var(--lk-margen); }
+.lk-prob-panel .lk-eleccion legend { display: block; margin-bottom: 6px; font-size: 16px; line-height: 1.3; font-weight: 500; }
+.lk-prob-panel .lk-eleccion legend span { display: inline-block; }
+.lk-prob-elegido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lk-prob-panel .lk-fichas { max-width: none; gap: 0; margin: 0 -5px; }
+.lk-prob-panel .lk-ficha { height: 52px; }
+.lk-prob-panel .lk-ficha span { width: min(38px, 78%); border: 1.5px solid rgba(255, 255, 255, .5); }
+.lk-prob-panel .lk-ficha::after { width: min(50px, 100%); border-width: 3px; }
+.lk-prob-monto { display: flex; align-items: center; gap: 0 10px; white-space: nowrap; }
+.lk-prob-monto s { font-size: 17px; font-weight: 500; color: var(--lk-claro); text-decoration-thickness: 2px; }
+.lk-prob-monto b { font: 900 clamp(36px, 10.4vw, 46px)/1 var(--lk-titulos); letter-spacing: -.025em; padding-top: .14em; }
+.lk-prob-monto span { font-size: 15px; line-height: 1.1; font-weight: 600; }
+.lk-prob-pack { margin-top: 2px; font-size: clamp(14px, 3.75vw, 16px); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.lk-prob-pack span { white-space: nowrap; }
+
+/* de tablet para arriba la foto es más angosta que la pantalla: la cancha se funde en el verde también a los costados y el botín queda entero
+   (.lk-prob-adelante: el botín y la pierna de esa misma foto, sin retocar; medios_probador_foto.py). El degradé de arriba va igual en las dos capas. */
+@media (min-width: 641px) {
+  .lk-prob-foto { overflow: visible; }
+  .lk-prob-foto::after { display: none; }
+  .lk-prob-adelante { display: block; position: absolute; z-index: 1; left: 0; top: 20px; width: 100%; aspect-ratio: 4 / 5; pointer-events: none; }
+  .lk-prob-foto .lk-prob-toma::after { content: ""; position: absolute; inset: -1px;
+    background: linear-gradient(to bottom, #0B2B21 0, rgba(11, 43, 33, .78) 7%, rgba(11, 43, 33, .3) 16%, rgba(11, 43, 33, 0) 26%), linear-gradient(to right, #0B2B21 1%, rgba(11, 43, 33, .93) 6%, rgba(11, 43, 33, .75) 12%, rgba(11, 43, 33, .48) 19%, rgba(11, 43, 33, .2) 27%, rgba(11, 43, 33, 0) 38%, rgba(11, 43, 33, 0) 62%, rgba(11, 43, 33, .2) 73%, rgba(11, 43, 33, .48) 81%, rgba(11, 43, 33, .75) 88%, rgba(11, 43, 33, .93) 94%, #0B2B21 99%); }
+  .lk-prob-escena::after { content: ""; position: absolute; z-index: 2; inset: calc(var(--lk-u) * 110) -10% -4%; background: linear-gradient(to bottom, rgba(11, 43, 33, 0), #0B2B21 calc(var(--lk-u) * 18)); pointer-events: none; }
+  .lk-prob-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 40px; align-items: end; }
+  .lk-prob-panel .lk-btn { grid-column: 1 / -1; }
+}
+/* compu: la foto al medio con el nombre de punta a punta por atrás de la pierna, el título a la izquierda y los colores a la derecha.
+   El nombre va partido en dos y cada parte termina apenas detrás de la pierna (--lk-a y --lk-b, medidos en cada foto): se leen todas las letras. */
+@media (min-width: 900px) {
+  .lk-probador { --lk-u: min(var(--lk-ancho), 16.4px); padding: 0; }
+  .lk-prob-escena { width: auto; height: max(calc(var(--lk-u) * 57), 620px); padding: 0; overflow: hidden; cursor: grab; }
+  .lk-prob-escena:active { cursor: grabbing; }
+  .lk-prob-foto, .lk-prob-adelante { position: absolute; left: calc(50% - var(--lk-u)); top: 0; width: calc(var(--lk-u) * 47.2); transform: translateX(-50%); }
+  .lk-prob-adelante { z-index: 2; }
+  .lk-prob-escena::after { inset: calc(var(--lk-u) * 48) 0 0; background: linear-gradient(to bottom, rgba(11, 43, 33, 0), #0B2B21 calc(var(--lk-u) * 8.6)); }
+  .lk-prob-palabra { --lk-letra: 17.6; --lk-a: -6.5; --lk-b: 1; z-index: 1; top: calc(var(--lk-u) * 13 - .364em); }
+  .lk-prob-palabra i { position: absolute; }
+  .lk-prob-palabra i:first-child { right: calc(50% - var(--lk-u) * var(--lk-a)); }
+  .lk-prob-palabra i:last-child { left: calc(50% + var(--lk-u) * var(--lk-b)); }
+  .lk-prob-palabra[data-color="negra"] { --lk-letra: 22.9; --lk-a: -8.6; --lk-b: -1.3; }
+  .lk-prob-palabra[data-color="azul"] { --lk-letra: 25.9; --lk-a: -11; --lk-b: -1.2; }
+  .lk-prob-palabra[data-color="verde"] { --lk-letra: 24.7; --lk-a: -1.4; --lk-b: 9.1; }
+  .lk-prob-palabra[data-color="fucsia"] { --lk-letra: 19.7; --lk-a: -11.6; --lk-b: -2.9; }
+  .lk-prob-palabra[data-color="celeste"] { --lk-letra: 21.2; --lk-a: 4.4; --lk-b: 12.3; }
+  .lk-prob-palabra[data-color="roja"] { --lk-letra: 23.9; --lk-a: -14; --lk-b: -6.2; }
+  .lk-prob-titulo { left: calc(50% - var(--lk-u) * 45.6); right: auto; top: auto; bottom: calc(var(--lk-u) * 4.4); font-size: calc(var(--lk-u) * 5); line-height: .98; text-align: left; white-space: normal; }
+  .lk-prob-titulo span { display: block; }
+  .lk-prob-panel { position: absolute; bottom: calc(var(--lk-u) * 4.8); right: calc(50% - var(--lk-u) * 45.6); grid-template-columns: minmax(0, 1fr); width: max(calc(var(--lk-u) * 21.6), 232px); gap: 20px; padding: 0; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .lk-prob-panel { right: calc(50% - var(--lk-u) * 47); }
+  .lk-prob-panel .lk-fichas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lk-prob-monto { flex-wrap: wrap; }
+  .lk-prob-monto s { flex-basis: 100%; }
+}
+
+/* ---------- APAGADA: el botín sin fondo (color-<id>-{560,900}.webp) adelante del nombre, con un fondo distinto por color ----------
+   Se prende sumando la clase lk-probador-recorte a la sección, cuando haya fotos reales de las siete bandas. */
+.lk-probador-recorte { --lk-fondo: #0B2B21; background: var(--lk-fondo); transition: background-color .6s var(--lk-suave), color .4s var(--lk-suave); }
+.lk-probador-recorte[data-color="negra"] { --lk-fondo: #979DA2; --lk-tono-ficha: var(--lk-verde); color: var(--lk-verde); }
+.lk-probador-recorte[data-color="azul"] { --lk-fondo: #06184A; }
+.lk-probador-recorte[data-color="verde"] { --lk-fondo: #062E1A; }
+.lk-probador-recorte[data-color="fucsia"] { --lk-fondo: #460830; }
+.lk-probador-recorte[data-color="celeste"] { --lk-fondo: #082E4E; }
+.lk-probador-recorte[data-color="roja"] { --lk-fondo: #3C080C; }
+.lk-probador-recorte[data-color="negra"] .lk-prob-monto s { color: inherit; }
+.lk-probador-recorte .lk-prob-foto::after, .lk-probador-recorte .lk-prob-foto .lk-prob-toma::after, .lk-probador-recorte .lk-prob-escena::after, .lk-probador-recorte .lk-prob-adelante { display: none; }
+.lk-probador-recorte .lk-prob-escena { height: calc(var(--lk-u) * 131); padding: 0; }
+.lk-probador-recorte .lk-prob-foto { position: absolute; z-index: 2; left: calc(var(--lk-u) * -3); top: calc(var(--lk-u) * 6); width: calc(var(--lk-u) * 102); aspect-ratio: 900 / 1075; overflow: visible; }
+.lk-probador-recorte .lk-prob-toma { transform: none; }
+.lk-probador-recorte .lk-prob-toma img { -webkit-mask-image: linear-gradient(to right, transparent, #000 4%); mask-image: linear-gradient(to right, transparent, #000 4%); }
+.lk-probador-recorte .lk-prob-titulo { top: calc(var(--lk-u) * 8); left: calc(var(--lk-u) * 54.5); right: auto; font-size: calc(var(--lk-u) * 11.6); line-height: .98; text-align: left; }
+.lk-probador-recorte .lk-prob-titulo span { display: block; }
+.lk-probador-recorte .lk-prob-palabra { --lk-letra: 20.9; z-index: 1; top: auto; bottom: calc((39 - var(--lk-letra)) * .336 * var(--lk-u)); color: #FF6B1A; }
+.lk-probador-recorte .lk-prob-palabra[data-color="negra"] { --lk-letra: 29; color: #121216; }
+.lk-probador-recorte .lk-prob-palabra[data-color="azul"] { --lk-letra: 38.4; color: #1440F5; }
+.lk-probador-recorte .lk-prob-palabra[data-color="verde"] { --lk-letra: 32.3; color: #12934A; }
+.lk-probador-recorte .lk-prob-palabra[data-color="fucsia"] { --lk-letra: 28.9; color: #F01890; }
+.lk-probador-recorte .lk-prob-palabra[data-color="celeste"] { --lk-letra: 25.2; color: #1E9CF0; }
+.lk-probador-recorte .lk-prob-palabra[data-color="roja"] { --lk-letra: 39; color: #DE2024; }
+.lk-probador-recorte .lk-prob-panel { margin-top: 22px; }
+@media (min-width: 900px) {
+  .lk-probador-recorte .lk-prob-escena { height: max(calc(var(--lk-u) * 60), 640px); }
+  .lk-probador-recorte .lk-prob-foto { left: calc(50% - var(--lk-u) * 2); top: calc(var(--lk-u) * -1.2); width: calc(var(--lk-u) * 47.7); }
+  .lk-probador-recorte .lk-prob-titulo { top: calc(var(--lk-u) * 5); bottom: auto; left: calc(50% - var(--lk-u) * 45.6); font-size: calc(var(--lk-u) * 5.4); }
+  .lk-probador-recorte .lk-prob-palabra { bottom: calc((1.9 + (39 - var(--lk-letra)) * .2) * var(--lk-u)); }
+  .lk-probador-recorte .lk-prob-palabra i { position: relative; left: auto; right: auto; }
+  .lk-probador-recorte .lk-prob-panel { top: calc(var(--lk-u) * 5); bottom: auto; margin: 0; }
+}
+
+/* ==================== "EN LA CANCHA" (17/12) ====================
+   Fotos reales de la fotógrafa, sin recolorear. La primera sale del verde, con el título por detrás de la pierna y de la pelota
+   (medios_cancha_cierre.py: las dos capas son la misma foto); abajo, las otras tres en tamaños distintos. Cada foto lleva a la ficha en ese color. */
+.lk-juego { --lk-u: var(--lk-ancho); padding: 8px 0 var(--lk-seccion); background: var(--lk-verde); color: var(--lk-blanco); overflow: hidden; overflow: clip; }
+.lk-juego-escena { position: relative; width: calc(var(--lk-u) * 100); height: calc(var(--lk-u) * 89.4); margin: 0 auto; }
+.lk-juego-foto { position: absolute; inset: 0; pointer-events: none; }
+.lk-juego-foto img { display: block; width: 100%; height: 100%; max-width: none; }
+.lk-juego-titulo { position: absolute; left: 0; top: calc(var(--lk-u) * 34.2); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * 1.2)); font: 900 calc(var(--lk-u) * 16.2)/.92 var(--lk-titulos); letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
+.lk-juego-titulo span { display: block; margin-left: calc(var(--lk-u) * 21.8); }
+.lk-juego-titulo span + span { margin-left: calc(var(--lk-u) * 25.9); }
+.lk-juego-fotos { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 40fr); grid-template-rows: auto auto; gap: 0 4%; margin-top: 12px; }
+.lk-juego-fotos a { display: block; color: inherit; text-decoration: none; }
+.lk-juego-fotos img { display: block; width: 100%; height: auto; }
+.lk-juego-fotos a span { display: inline-block; margin: 12px 0; padding-bottom: 3px; border-bottom: 2px solid var(--lk-naranja); font-size: 16px; line-height: 1.2; font-weight: 600; }
+.lk-juego-nene { grid-column: 1; grid-row: 1 / span 2; }
+.lk-juego-texto { grid-column: 2; grid-row: 1; align-self: end; padding: 0 12px 18px 0; font-size: 20px; line-height: 1.22; font-weight: 600; text-wrap: balance; }
+.lk-juego-texto b { display: block; font-weight: 700; color: var(--lk-naranja); }
+.lk-juego-pisa { grid-column: 2; grid-row: 2; }
+.lk-juego-manos { grid-column: 1 / -1; margin-top: 18px; }
+.lk-juego-fotos .lk-juego-nene span, .lk-juego-fotos .lk-juego-manos span { margin-left: var(--lk-margen); }
+@media (min-width: 700px) {
+  .lk-juego { --lk-u: min(var(--lk-ancho), 19.2px); }
+  .lk-juego-escena { height: calc(var(--lk-u) * 52); }
+  .lk-juego-titulo { top: calc(var(--lk-u) * 17.2); font-size: calc(var(--lk-u) * 11); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * .8)); }
+  .lk-juego-titulo span { margin-left: calc(var(--lk-u) * 35.6); }
+  .lk-juego-titulo span + span { margin-left: calc(var(--lk-u) * 39.4); }
+  .lk-juego-fotos { grid-template-columns: minmax(0, 28fr) minmax(0, 22fr) minmax(0, 44fr); gap: 0 3%; max-width: calc(var(--lk-u) * 100); margin: 28px auto 0; align-items: start; }
+  .lk-juego-manos { grid-column: 3; grid-row: 1 / span 2; margin-top: calc(var(--lk-u) * 4); }
+  .lk-juego-fotos .lk-juego-manos span { margin-left: 0; }
+  .lk-juego-fotos a span { font-size: clamp(16px, calc(var(--lk-u) * 1.1), 20px); }
+  .lk-juego-texto { padding: 0 0 24px; font-size: clamp(18px, calc(var(--lk-u) * 1.95), 34px); }
+}
+
+/* ==================== LOS DOS CIERRES (17/12) ====================
+   Foto real, título (texto) en el medio y, adelante, el chico o los botines de esa misma foto. Todo medido en --lk-u: la composición es la misma en todos los anchos. */
+.lk-cierre-capas { --lk-u: var(--lk-ancho); display: block; min-height: 0; }
+.lk-cierre-capas::after { display: none; }
+.lk-cierre-escena { position: relative; height: calc(var(--lk-u) * 122); overflow: hidden; overflow: clip; }
+.lk-cierre-capa { position: absolute; inset: 0; pointer-events: none; }
+.lk-cierre-capas .lk-cierre-capa img { position: static; display: block; width: 100%; height: 100%; max-width: none; }
+.lk-cierre-titulo { font: 900 10px/.92 var(--lk-titulos); letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
+.lk-cierre-titulo em { font-style: normal; color: var(--lk-naranja); }
+.lk-cierre-escena .lk-btn { position: absolute; z-index: 1; }
+
+.lk-cierre-partido .lk-cierre-titulo { position: absolute; left: calc(var(--lk-u) * 5.1); top: calc(var(--lk-u) * 5); font-size: calc(var(--lk-u) * 12.9); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * 1.2)); }
+.lk-cierre-partido .lk-cierre-titulo span { display: block; }
+.lk-cierre-partido .lk-btn { left: calc(var(--lk-u) * 5.1); top: calc(var(--lk-u) * 58); min-height: clamp(50px, calc(var(--lk-u) * 14.8), 64px); padding-inline: clamp(16px, calc(var(--lk-u) * 6.6), 34px); font-size: clamp(16px, calc(var(--lk-u) * 4.9), 22px); }
+
+.lk-cierre-juga { padding-bottom: 8px; }
+.lk-cierre-juga .lk-cierre-escena { height: auto; padding-top: calc(var(--lk-u) * 128); padding-bottom: 48px; }
+.lk-cierre-juga .lk-cierre-capa { bottom: auto; height: calc(var(--lk-u) * 125); }
+.lk-cierre-juga .lk-cierre-titulo span, .lk-cierre-juga .lk-cierre-titulo em { position: absolute; left: calc(var(--lk-u) * 8.3); line-height: 1; }
+.lk-cierre-juga .lk-cierre-titulo span { top: calc(var(--lk-u) * 2); font-size: calc(var(--lk-u) * 42.6); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * 1.6)); }
+.lk-cierre-juga .lk-cierre-titulo em { top: calc(var(--lk-u) * 97); font-size: calc(var(--lk-u) * 30.4); }
+.lk-cierre-juga .lk-btn { position: relative; display: flex; margin: 0 var(--lk-margen); }
+@media (min-width: 700px) {
+  .lk-cierre-escena { height: calc(var(--lk-u) * 50); }
+  .lk-cierre-partido .lk-cierre-titulo { left: calc(var(--lk-u) * 4.4); top: calc(var(--lk-u) * 12.9); font-size: calc(var(--lk-u) * 8.9); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * .8)); }
+  .lk-cierre-partido .lk-cierre-titulo span { display: inline; }
+  .lk-cierre-partido .lk-cierre-titulo em { display: block; }
+  .lk-cierre-partido .lk-btn { left: calc(var(--lk-u) * 4.4); top: calc(var(--lk-u) * 34.3); }
+  .lk-cierre-capas .lk-cierre-escena .lk-btn { min-width: max(142px, calc(var(--lk-u) * 16.7)); min-height: max(52px, calc(var(--lk-u) * 4.5)); padding-inline: 20px; font-size: max(18px, calc(var(--lk-u) * 1.55)); }
+  .lk-cierre-juga { padding-bottom: 0; }
+  .lk-cierre-juga .lk-cierre-escena { height: calc(var(--lk-u) * 50); padding: 0; }
+  .lk-cierre-juga .lk-cierre-capa { height: 100%; }
+  .lk-cierre-juga .lk-cierre-titulo span, .lk-cierre-juga .lk-cierre-titulo em { top: calc(var(--lk-u) * 14.2); font-size: calc(var(--lk-u) * 15.3); transform: translateY(calc(var(--lk-mov) * var(--lk-u) * 1)); }
+  .lk-cierre-juga .lk-cierre-titulo span { left: calc(var(--lk-u) * 4.4); }
+  .lk-cierre-juga .lk-cierre-titulo em { left: calc(var(--lk-u) * 53.6); }
+  .lk-cierre-juga .lk-btn { position: absolute; left: calc(var(--lk-u) * 61); top: calc(var(--lk-u) * 33); margin: 0; }
+}
+
+/* ---------- 17/12 · Ficha, arriba: galería + compra + barra fija ----------
+   Las fotos (medios_galeria.py) ya traen los bordes en #0B2B21: acá solo se funden con la página, sin marcos.
+   La compra va sin cajas: lo elegido se pinta de blanco y el naranja queda para "Comprar" y las promos. */
+
+/* ---------- galería ---------- */
+.lk-pdp .lk-galeria { z-index: 0; }
+.lk-pdp .lk-fotos { overscroll-behavior-x: contain; }
+.lk-pdp .lk-fotos > * { width: 100%; aspect-ratio: 1; scroll-snap-align: start; scroll-snap-stop: always; }
+.lk-pdp .lk-fotos > img { object-fit: cover; object-position: center; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3.5%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 3.5%, #000 88%, transparent); }
+.lk-pdp .lk-fotos > img.lk-foto-entera { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }      /* arriba ya vienen fundidas: así no se apagan las tildes */
+.lk-pdp .lk-fotos > img.lk-foto-color { object-position: 50% 70%; }      /* vienen en 4:5: con este corte entran la banda y la punta en los 7 colores */
+.lk-foto-video { position: relative; overflow: hidden; container-type: inline-size; }
+.lk-foto-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lk-foto-video::before, .lk-foto-video::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 3%; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0)); pointer-events: none; }      /* el H.264 corre apenas el verde: el borde se tapa con el de la página */
+.lk-foto-video::after { inset: auto 0 0; z-index: 0; height: 24%; background: linear-gradient(to top, var(--lk-verde) 62%, rgba(11, 43, 33, 0)); }
+.lk-foto-video p { position: absolute; inset: auto 0 5%; z-index: 1; padding: 0 12px; font-size: 16px; font-size: clamp(15px, 3.1cqw, 20px); font-weight: 500; line-height: 1.25; text-align: center; }
+.lk-foto-video strong { display: block; margin-bottom: .18em; font: 900 25px/1 var(--lk-titulos); font-size: 6.9cqw; letter-spacing: -.012em; text-transform: uppercase; white-space: nowrap; }
+.lk-foto-video span { display: inline-block; transition: color .3s var(--lk-suave); }
+.lk-foto-video.lk-en-pasos span { color: rgba(255, 255, 255, .55); }
+.lk-foto-video.lk-en-pasos span.lk-paso-ahora { color: var(--lk-blanco); }
+
+/* el contador va debajo de la flecha: arriba a la derecha tapaba el texto de las fotos */
+.lk-pdp .lk-contador { z-index: 2; top: calc(50% + 30px); right: 10px; width: 44px; padding: 2px 0 1px; border-radius: 12px; background: rgba(11, 43, 33, .62); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; letter-spacing: -.02em; text-align: center; white-space: nowrap; pointer-events: none; }
+html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
+.lk-pdp .lk-miniaturas button { position: relative; }
+.lk-mini-video::after { content: ""; position: absolute; left: 50%; top: 50%; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--lk-blanco); transform: translate(-38%, -50%); filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); pointer-events: none; }
+
+/* celu: el cuadro es más bajo que 1:1, para que la foto, el precio y los packs entren en la primera pantalla (390 x 664).
+   Las fotos que no se pueden cortar van enteras, al medio, y se funden con el verde a los costados */
+@media (max-width: 560.98px) {
+  .lk-pdp .lk-fotos > * { aspect-ratio: 39 / 34; }
+  .lk-pdp .lk-fotos > img:first-child { object-position: 50% 0; }
+  .lk-pdp .lk-fotos > img.lk-foto-color { object-position: 50% 74%; }
+  .lk-pdp .lk-fotos > img.lk-foto-abajo { object-position: 50% 100%; }
+  .lk-pdp .lk-fotos > img.lk-foto-entera, .lk-foto-video video { object-fit: contain; object-position: center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent), linear-gradient(to right, transparent 6.4%, #000 9.8%, #000 90.2%, transparent 93.6%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 90%, transparent), linear-gradient(to right, transparent 6.4%, #000 9.8%, #000 90.2%, transparent 93.6%); mask-composite: intersect; }
+  .lk-foto-video strong { font-size: 6.4cqw; }
+}
+@media (max-width: 899.98px) {
+  .lk-pdp .lk-galeria { width: 100%; max-width: 560px; margin-inline: auto; }
+  .lk-pdp .lk-miniaturas { position: relative; z-index: 2; grid-auto-columns: 52px; margin-top: -10px; padding-block: 0; }
+  .lk-pdp .lk-miniaturas button { opacity: .62; }
+  .lk-pdp .lk-miniaturas button[aria-current="true"] { opacity: 1; }
+}
+/* tablet: la foto va al medio y se funde también a los costados */
+@media (min-width: 561px) {
+  .lk-pdp .lk-fotos-marco { overflow: hidden; }
+  .lk-pdp .lk-fotos { -webkit-mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent); mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent); }
+}
+
+/* ---------- compra ---------- */
+.lk-pdp .lk-compra { gap: 18px; padding: 14px var(--lk-margen) 44px; }
+.lk-pdp .lk-compra-cabeza { gap: 5px; }
+.lk-pdp .lk-sobre { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--lk-claro); }
+.lk-pdp .lk-compra .lk-t1 { font-size: clamp(29px, 9vw, 46px); letter-spacing: -.018em; }
+.lk-pdp .lk-precio { gap: 3px 9px; align-items: baseline; }
+.lk-pdp .lk-precio b { font-size: clamp(32px, 9.4vw, 44px); letter-spacing: -.015em; }
+.lk-pdp .lk-precio .lk-precio-lista { font-size: 17px; }
+.lk-pdp .lk-precio .lk-precio-pack { display: none; }      /* "2 pares $67.830" ya se lee en su tarjeta y en el total */
+.lk-pdp .lk-eleccion { gap: 9px; }
+.lk-pdp .lk-eleccion legend, .lk-pdp .lk-eleccion-titulo { margin: 0; font-size: 16px; line-height: 1.25; }
+
+/* ¿cuántos pares?: un solo control de tres partes */
+.lk-pdp .lk-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 12px; }
+.lk-pdp .lk-pack { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 3px; min-height: 88px; margin: 0; padding: 15px 4px 9px; border: 0; background: var(--lk-verde-2); text-align: center; transition: background-color .22s var(--lk-suave), color .22s var(--lk-suave); }
+.lk-pdp .lk-pack-equipo { grid-column: auto; color: var(--lk-blanco); }
+.lk-pdp .lk-pack strong { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; line-height: 1.15; }
+.lk-pdp .lk-pack strong svg { width: 16px; height: 16px; fill: none; stroke: var(--lk-naranja); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lk-pdp .lk-pack-precio { padding-top: .13em; font-size: clamp(18px, 5.5vw, 23px); letter-spacing: -.01em; }
+.lk-pdp .lk-pack small { font-size: 14px; line-height: 1.15; }
+.lk-pdp .lk-pack-sello { top: -12px; right: auto; left: 50%; padding: 6px 8px 3px; transform: translateX(-50%); background: var(--lk-naranja); font-size: 14px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.lk-pdp .lk-pack-equipo .lk-pack-sello { background: var(--lk-claro); }
+.lk-pdp .lk-pack:has(input:checked) { background: var(--lk-blanco); box-shadow: none; color: var(--lk-verde); }
+.lk-pdp .lk-pack:has(input:checked) small { color: var(--lk-gris); }
+@media (hover: hover) { .lk-pdp .lk-pack:not(:has(input:checked)):hover { background: #1B4637; } }
+.lk-cp-ahorro { font-size: 15px; line-height: 1.35; color: var(--lk-claro); }
+.lk-cp-ahorro b { font-weight: 600; color: var(--lk-blanco); }
+
+/* color y talle: la foto de la banda de ese color, el talle con su número al lado y los colores abajo */
+.lk-cp-titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lk-pdp .lk-link { justify-self: end; min-height: 44px; margin-block: -10px; font-size: 15px; color: var(--lk-claro); white-space: nowrap; }
+.lk-pdp .lk-pares { gap: 0; }
+.lk-pdp .lk-par { grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; align-items: start; padding: 0 0 8px; border: 0; }
+.lk-pdp .lk-par + .lk-par { padding-top: 8px; border-top: 1px solid var(--lk-hilo-claro); }
+.lk-par-foto { grid-row: 1 / span 2; width: 88px; height: 92px; object-fit: cover; background: var(--lk-verde-2); }
+.lk-pdp .lk-par-cabeza { gap: 8px; }
+.lk-pdp .lk-par-cabeza p { font-size: 16px; line-height: 1.2; }
+.lk-pdp .lk-par-cabeza strong { display: block; font-size: 14px; font-weight: 400; color: var(--lk-claro); }
+.lk-pdp .lk-par-cabeza p span { font-weight: 600; color: var(--lk-blanco); }
+.lk-pdp .lk-seg { grid-auto-columns: minmax(0, 1fr); gap: 2px; border: 0; }
+.lk-pdp .lk-seg label { min-width: 83px; min-height: 46px; padding: 2px 6px 0; background: var(--lk-verde-2); font-size: 15px; font-weight: 600; line-height: 1.12; text-align: center; }
+.lk-pdp .lk-seg small { display: block; font-size: 14px; font-weight: 400; color: var(--lk-claro); }
+.lk-pdp .lk-seg label:has(input:checked) small { color: var(--lk-gris); }
+.lk-pdp .lk-par .lk-fichas { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin: 2px -7px 0; }
+.lk-pdp .lk-par .lk-ficha { height: 44px; }
+.lk-pdp .lk-par .lk-ficha span { width: min(28px, 78%); }
+.lk-pdp .lk-par .lk-ficha::after { width: min(38px, 98%); border-width: 2px; }
+.lk-par-aviso { grid-column: 1 / -1; padding-top: 4px; font-size: 14px; line-height: 1.3; color: var(--lk-claro); }
+.lk-par-aviso:empty { display: none; }
+.lk-pdp .lk-pares-mas { justify-content: space-between; gap: 0 14px; border-top: 1px solid var(--lk-hilo-claro); }
+.lk-pdp .lk-mas-par, .lk-pdp .lk-menos-par { flex: none; min-height: 48px; padding: 0; border: 0; font-size: 16px; }
+.lk-pdp .lk-mas-par::before { content: ""; width: 16px; height: 16px; margin-right: 3px; background: linear-gradient(var(--lk-naranja), var(--lk-naranja)) center / 100% 2.5px no-repeat, linear-gradient(var(--lk-naranja), var(--lk-naranja)) center / 2.5px 100% no-repeat; }
+.lk-pdp .lk-mas-par span { font-size: 15px; }
+.lk-pdp .lk-menos-par { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .lk-pdp .lk-mas-par:hover { background: none; color: var(--lk-naranja); }
+  .lk-pdp .lk-menos-par:hover { color: var(--lk-blanco); }
+}
+.lk-pdp .lk-a-equipo { padding: 0 0 12px; background: none; }
+
+/* total y botón */
+.lk-cp-pagar { display: grid; gap: 12px; }
+.lk-pdp .lk-total { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3px 14px; }
+.lk-pdp .lk-total .lk-total-rotulo { grid-column: 1 / -1; font-size: 15px; line-height: 1.3; text-align: left; color: var(--lk-claro); }
+.lk-total-rotulo [data-lk-detalle]:not(:empty)::before { content: "· "; }
+.lk-pdp .lk-total b { font-size: clamp(36px, 10.6vw, 48px); letter-spacing: -.015em; }
+.lk-pdp .lk-transf { max-width: 13.5em; margin: 0; font-size: 15px; line-height: 1.25; text-wrap: balance; }
+.lk-pdp .lk-compra .lk-btn { min-height: 60px; font-size: 22px; }
+.lk-pdp .lk-nota { font-size: 14px; }
+
+/* envío, cuotas y cambios: una línea fina */
+.lk-pdp .lk-tranqui { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding-top: 16px; border-top: 1px solid var(--lk-hilo-claro); }
+.lk-pdp .lk-tranqui li { display: grid; align-content: start; justify-items: start; gap: 7px; padding: 0 8px; }
+.lk-pdp .lk-tranqui li:first-child { padding-left: 0; }
+.lk-pdp .lk-tranqui li + li { border-left: 1px solid var(--lk-hilo-claro); padding-left: 11px; }
+.lk-pdp .lk-tranqui li:last-child { padding-right: 0; }
+.lk-pdp .lk-tranqui .lk-icono { width: 24px; height: 24px; stroke-width: 1.8; }
+
+/* celu angosto: los colores van a todo el ancho */
+@media (max-width: 359.98px) {
+  .lk-pdp .lk-par { grid-template-columns: 56px minmax(0, 1fr); gap: 0 10px; }
+  .lk-par-foto { grid-row: auto; width: 56px; height: 56px; }
+  .lk-pdp .lk-par .lk-fichas { grid-column: 1 / -1; }
+  .lk-pdp .lk-seg label { min-width: 76px; padding-inline: 2px; }
+}
+/* celu: de la foto al precio y a los packs, sin nada en el medio */
+@media (max-width: 560.98px) {
+  .lk-pdp .lk-compra { gap: 16px; padding-top: 7px; }
+  .lk-pdp .lk-compra-cabeza { gap: 2px; margin-bottom: -5px; }
+  .lk-pdp .lk-compra .lk-t1 { font-size: clamp(25px, 8vw, 35px); }
+  .lk-pdp .lk-precio b { font-size: clamp(29px, 8.8vw, 38px); }
+  .lk-cp-cuantos legend { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 561px) and (max-width: 899.98px) {
+  .lk-pdp .lk-compra { width: 100%; max-width: calc(560px + 2 * var(--lk-margen)); margin-inline: auto; }
+}
+
+/* ---------- compu: las dos columnas entran en la primera pantalla ---------- */
+@media (min-width: 900px) {
+  .lk-pdp { gap: clamp(36px, 4.4vw, 64px); padding-top: 22px; }
+  .lk-pdp .lk-miniaturas { margin-top: 4px; padding-inline: 2.2%; }
+  .lk-pdp .lk-miniaturas button { opacity: .66; transition: opacity .2s var(--lk-suave), border-color .2s var(--lk-suave); }
+  .lk-pdp .lk-miniaturas button:hover, .lk-pdp .lk-miniaturas button[aria-current="true"] { opacity: 1; }
+  .lk-pdp .lk-compra { gap: 18px; padding: 4px 0 0; }
+  .lk-pdp .lk-compra .lk-t1 { font-size: clamp(36px, 3.5vw, 52px); }
+  .lk-par-foto { height: 86px; }
+  .lk-pdp .lk-par .lk-fichas { margin-top: -2px; }
+  .lk-pdp .lk-precio b { font-size: 42px; }
+  .lk-pdp .lk-par .lk-fichas { max-width: 350px; }
+  .lk-cp-pagar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 14px 24px; }
+  .lk-pdp .lk-total { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lk-pdp .lk-transf { max-width: none; }
+  .lk-cp-pagar .lk-nota { grid-column: 1 / -1; }
+  .lk-pdp .lk-total b { font-size: 42px; }
+}
+
+/* ---------- barra fija ---------- */
+.lk-fija { gap: 16px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); border-top: 0; box-shadow: 0 -1px 0 var(--lk-hilo-claro), 0 -18px 30px -18px rgba(0, 0, 0, .55); }
+.lk-fija .lk-fija-precio { min-width: 0; }
+.lk-fija .lk-fija-precio b { font-size: 25px; letter-spacing: -.015em; }
+.lk-fija .lk-fija-precio small { font-size: 14px; line-height: 1.2; }
+.lk-fija .lk-btn { flex: none; min-height: 52px; padding-inline: 26px; font-size: 19px; }
+@media (max-width: 359.98px) { .lk-fija .lk-btn { padding-inline: 18px; font-size: 17px; } }
+
+@media (prefers-reduced-motion: reduce) { .lk-foto-video span { transition: none; } }
+
+/* ==================== LA FICHA, DE LA MITAD PARA ABAJO (17/12) ====================
+   Partido · Silicona · Doble nudo · Combos · Talles · Preguntas. Todo se mide contra el ancho de la sección: --u es un 1 %. */
+.lk-partidazo, .lk-silicona, .lk-doble, .lk-duos-sec, .lk-talle-sec, .lk-dudas { --u: 1vw; --lado: max(5vw, calc((100vw - 1200px) / 2)); container-type: inline-size; position: relative; overflow: hidden; overflow: clip; }
+@supports (width: 1cqw) { .lk-partidazo, .lk-silicona, .lk-doble, .lk-duos-sec, .lk-talle-sec, .lk-dudas { --u: 1cqw; --lado: max(5cqw, calc((100cqw - 1200px) / 2)); } }
+.lk-partidazo, .lk-silicona, .lk-duos-sec, .lk-talle-sec { background: var(--lk-verde); color: var(--lk-blanco); }
+.lk-partidazo-titulo, .lk-partidazo-remate, .lk-silicona-titulo, .lk-doble-cita, .lk-duos-titulo, .lk-talle-titulo, .lk-dudas-titulo { font-family: var(--lk-titulos); font-weight: 900; letter-spacing: -.016em; text-transform: uppercase; }
+
+/* ---------- El partido de siempre: solo letras, cuatro jugadas sobre la línea de cal ---------- */
+.lk-partidazo { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(44px, calc(var(--u) * 12), 104px); }
+.lk-partidazo-cabeza { padding: 0 var(--lado); }
+.lk-partidazo-hora { font-size: 17px; line-height: 1.2; font-weight: 500; color: var(--lk-claro); }
+.lk-partidazo-titulo { margin: calc(var(--u) * 2.6) 0 0 -.03em; font-size: calc(var(--u) * 16.2); line-height: .9; }
+.lk-partidazo-titulo span { display: block; white-space: nowrap; }
+.lk-jugadas { position: relative; margin-top: calc(var(--u) * 7); }
+.lk-jugadas ol { list-style: none; }
+.lk-jugada { position: relative; display: grid; grid-template-columns: calc(var(--u) * 40) minmax(0, 1fr); align-items: center; padding: 13px var(--lado) 13px; }
+.lk-jugada::before { content: ""; position: absolute; left: var(--lado); right: 0; top: 0; height: 2px; background: var(--lk-blanco); opacity: .34; transform-origin: left; transition: transform .7s var(--lk-suave) .1s; }
+.lk-jugada b { display: flex; margin-left: -.03em; font: 900 calc(var(--u) * 27)/.78 var(--lk-titulos); letter-spacing: -.02em; }
+.lk-jugada b strong { display: block; padding-top: .1em; font: inherit; font-variant-numeric: tabular-nums; }
+.lk-jugada b i { margin: .06em 0 0 .04em; font-size: .72em; font-style: normal; color: var(--lk-naranja); }
+.lk-jugada p { font-size: clamp(19px, calc(var(--u) * 5.6), 27px); line-height: 1.16; font-weight: 600; text-wrap: balance; }
+.lk-jugada:nth-child(2) b i { margin-left: .09em; }
+.lk-jugada em { display: block; color: var(--lk-naranja); font-style: normal; }
+.lk-grito { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 1.4); font: 900 calc(var(--u) * 33)/.74 var(--lk-titulos); letter-spacing: -.05em; text-transform: uppercase; white-space: nowrap; color: #14402F; }
+.lk-grito > span { display: block; padding-top: .06em; margin-left: -.02em; }
+.lk-grito span span { display: none; }
+.lk-partidazo-remate { margin-top: calc(var(--u) * 8); padding: 0 var(--lado); font-size: calc(var(--u) * 21); line-height: .9; }
+.lk-partidazo-remate > span { display: block; margin-bottom: .75em; font: 600 clamp(20px, calc(var(--u) * 5.6), 30px)/1.1 var(--lk-texto); letter-spacing: 0; text-transform: none; }
+.lk-partidazo-remate em { display: block; margin-left: -.03em; font-style: normal; }
+.lk-partidazo-remate em span { display: block; white-space: nowrap; color: var(--lk-naranja); }
+.lk-partidazo-remate em span:first-child { color: var(--lk-blanco); }
+/* al entrar: la línea se traza y el grito pasa por atrás */
+.lk-js .lk-jugada.lk-rev:not(.lk-ver)::before { transform: scaleX(0); }
+.lk-js .lk-grito.lk-rev { opacity: 1; transform: none; }
+.lk-grito > span { transition: transform 1.1s var(--lk-suave) .35s; }
+.lk-js .lk-grito.lk-rev:not(.lk-ver) > span { transform: translateX(105%); }
+
+@media (min-width: 700px) {
+  .lk-partidazo-titulo { font-size: calc(var(--u) * 11); }
+  .lk-jugada { grid-template-columns: calc(var(--u) * 26) minmax(0, 1fr); }
+  .lk-jugada b { font-size: calc(var(--u) * 15); }
+  .lk-grito { bottom: calc(var(--u) * 1); font-size: calc(var(--u) * 17); }
+  .lk-grito span span { display: inline; }
+  .lk-partidazo-remate { font-size: calc(var(--u) * 15); }
+}
+@media (min-width: 900px) {
+  .lk-partidazo-titulo { margin-top: 14px; font-size: min(calc(var(--u) * 6.7), 108px); }
+  .lk-partidazo-titulo span { display: inline; }
+  .lk-jugadas { margin-top: clamp(40px, calc(var(--u) * 4), 72px); }
+  .lk-jugadas ol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.75fr); padding-left: var(--lado); }
+  .lk-jugada { display: block; padding: 30px 20px 0 0; transition-delay: calc(var(--n, 0) * .45s); }
+  .lk-jugada:nth-child(2) { --n: 1; } .lk-jugada:nth-child(3) { --n: 2; } .lk-jugada:nth-child(4) { --n: 3; }
+  .lk-jugada::before { left: 0; height: 3px; transition: transform .5s linear calc(var(--n, 0) * .45s); }
+  .lk-jugada b { font-size: min(calc(var(--u) * 13.2), 236px); }
+  .lk-jugada p { margin-top: 24px; font-size: clamp(20px, calc(var(--u) * 1.75), 32px); }
+  .lk-jugada-gol { padding-right: 4%; }
+  .lk-jugada-gol p { max-width: 13em; }
+  .lk-grito { top: calc(var(--u) * 1.9); bottom: auto; font-size: calc(var(--u) * 21); }
+  .lk-grito > span { margin-left: -.035em; transition-delay: 1.5s; }
+  .lk-partidazo-remate { margin-top: clamp(56px, calc(var(--u) * 6.2), 112px); font-size: min(calc(var(--u) * 11.2), 176px); line-height: .93; }
+  .lk-partidazo-remate em span { display: inline; }
+}
+
+/* ---------- Silicona finita y ancha: la palabra va entre el pasto y la banda ---------- */
+.lk-silicona { padding-top: clamp(40px, calc(var(--u) * 9), 72px); padding-bottom: clamp(28px, calc(var(--u) * 8), 72px); }
+.lk-silicona-poster { position: relative; aspect-ratio: 900 / 1480; }
+.lk-silicona-cancha { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.lk-silicona-titulo { position: absolute; inset: 0; white-space: nowrap; }
+.lk-silicona-titulo > span { position: absolute; left: 5%; top: 0; font-size: calc(var(--u) * 14.6); line-height: .9; }
+.lk-silicona-titulo > span span { display: block; }
+.lk-silicona-titulo em { position: absolute; left: 50%; bottom: calc(var(--u) * 58.6); font-size: calc(var(--u) * 23.6); line-height: .72; font-style: normal; transform: translateX(-50%); }
+.lk-silicona-banda { position: absolute; left: 15.1111%; top: 59.3919%; width: 73.7778%; max-width: none; height: auto; }
+.lk-silicona-cota { position: absolute; left: 17.8%; width: 64%; top: 95%; display: flex; align-items: center; gap: 12px; font-size: clamp(17px, calc(var(--u) * 4.6), 24px); line-height: 1; font-weight: 600; white-space: nowrap; }
+.lk-silicona-cota::before, .lk-silicona-cota::after { content: ""; flex: 1; height: 11px; border: solid var(--lk-blanco); border-width: 0 0 0 2px; background: linear-gradient(var(--lk-blanco), var(--lk-blanco)) 0 50% / 100% 2px no-repeat; }
+.lk-silicona-cota::after { border-width: 0 2px 0 0; }
+.lk-silicona-bajada { position: absolute; top: calc(var(--u) * 34.5); left: 56.5%; right: 3%; font-size: clamp(16px, calc(var(--u) * 4.6), 26px); line-height: 1.22; font-weight: 500; }
+.lk-silicona-dos { display: grid; margin-top: calc(var(--u) * 6); list-style: none; }
+.lk-silicona-dos li { display: grid; grid-template-columns: 50% minmax(0, 1fr); align-items: center; gap: 4%; padding-right: 5%; }
+.lk-silicona-dos li + li { grid-template-columns: minmax(0, 1fr) 50%; padding: 0 0 0 5%; }
+.lk-silicona-dos li + li img { order: 2; }
+.lk-silicona-dos img { width: 100%; height: auto; }
+.lk-silicona-dos p { font-size: 17px; line-height: 1.34; color: var(--lk-claro); text-wrap: pretty; }
+.lk-silicona-dos b { display: block; margin-bottom: 4px; font-size: clamp(22px, calc(var(--u) * 6.2), 28px); line-height: 1.08; font-weight: 600; color: var(--lk-blanco); }
+/* al entrar: la palabra sube desde atrás de la banda y la medida se abre desde el medio */
+.lk-silicona-titulo em { transition: transform .75s var(--lk-suave) .15s; }
+.lk-js .lk-silicona-poster.lk-rev { transform: none; }
+.lk-js .lk-silicona-poster.lk-rev:not(.lk-ver) .lk-silicona-titulo em { transform: translate(-50%, 34%); }
+.lk-silicona-cota::before, .lk-silicona-cota::after { transition: transform .6s var(--lk-suave) .7s; }
+.lk-silicona-cota::before { transform-origin: right; } .lk-silicona-cota::after { transform-origin: left; }
+.lk-js .lk-silicona-poster.lk-rev:not(.lk-ver) .lk-silicona-cota::before, .lk-js .lk-silicona-poster.lk-rev:not(.lk-ver) .lk-silicona-cota::after { transform: scaleX(0); }
+
+@media (min-width: 700px) {
+  .lk-silicona-poster { aspect-ratio: 1920 / 1010; }
+  .lk-silicona-titulo > span { left: 47%; top: 7%; font-size: calc(var(--u) * 7.6); }
+  .lk-silicona-titulo em { left: 5%; bottom: auto; top: calc(var(--u) * 19.4); font-size: calc(var(--u) * 17.2); transform: none; }
+  .lk-js .lk-silicona-poster.lk-rev:not(.lk-ver) .lk-silicona-titulo em { transform: translateY(34%); }
+  .lk-silicona-banda { left: 17.7083%; top: 51.9802%; width: 27.6562%; }
+  .lk-silicona-cota { left: 18.8%; width: 24%; top: 95.4%; }
+  .lk-silicona-bajada { top: auto; left: 60%; right: 5%; bottom: 14%; font-size: clamp(19px, calc(var(--u) * 2), 34px); line-height: 1.2; text-wrap: balance; }
+  .lk-silicona-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(8px, calc(var(--u) * 2), 40px); }
+  .lk-silicona-dos li { grid-template-columns: 45% minmax(0, 1fr); gap: 5%; }
+  .lk-silicona-dos li + li { grid-template-columns: minmax(0, 1fr) 45%; }
+  .lk-silicona-dos p { font-size: clamp(16px, calc(var(--u) * 1.45), 24px); }
+  .lk-silicona-dos b { margin-bottom: .2em; font-size: clamp(22px, calc(var(--u) * 2.3), 42px); letter-spacing: -.01em; }
+}
+
+/* ---------- "Yo le hago doble nudo y listo": el respiro claro, con la tabla ---------- */
+.lk-doble { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(56px, calc(var(--u) * 15), 112px); background: var(--lk-crema); color: var(--lk-verde); }
+.lk-doble-ancho { padding: 0 var(--lado); }
+.lk-doble-cita { margin-left: -.02em; font-size: calc(var(--u) * 14.4); line-height: .92; }
+.lk-doble-cita span { display: block; white-space: nowrap; }
+.lk-doble-cita span:first-child { text-indent: -.44em; padding-left: .44em; }
+.lk-doble-resp { width: 56%; margin-top: 18px; font-size: clamp(16px, calc(var(--u) * 4.4), 19px); line-height: 1.36; }
+.lk-doble-resp b { display: block; margin-top: .6em; font-weight: 600; }
+.lk-versus { position: relative; margin-top: 20px; }
+.lk-versus-par { position: absolute; z-index: 0; right: 0; bottom: calc(100% - var(--u) * 12.4); width: calc(var(--u) * 45.5); max-width: none; height: auto; }
+@media (max-width: 359px) { .lk-versus-par { bottom: calc(100% - var(--u) * 11.2); width: calc(var(--u) * 41); } }
+@media (min-width: 560px) { .lk-versus-par { bottom: calc(100% - var(--u) * 7.6); width: calc(var(--u) * 28); } }
+.lk-versus-tabla { position: relative; z-index: 1; width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--lk-crema); border-top: 3px solid var(--lk-verde); font-size: 16px; line-height: 1.2; }
+.lk-versus-tabla td:first-child, .lk-versus-tabla tbody th { width: 41%; }
+.lk-versus-tabla thead th, .lk-versus-tabla thead td { height: 52px; padding: 0 2px; font-size: 14px; line-height: 1.1; font-weight: 600; text-align: center; vertical-align: middle; }
+.lk-versus-tabla thead th.lk-versus-lk { font: 900 clamp(14px, calc(var(--u) * 4.1), 17px)/1 var(--lk-titulos); letter-spacing: -.01em; padding-top: .2em; }
+.lk-versus-tabla tbody th { padding: 13px 8px 13px 0; font-weight: 500; text-align: left; text-wrap: balance; }
+.lk-versus-tabla tbody td { padding: 0; text-align: center; vertical-align: middle; }
+.lk-versus-tabla tbody tr { border-top: 1px solid var(--lk-hilo); }
+.lk-versus-tabla .lk-versus-lk { width: 25%; background: var(--lk-verde); color: var(--lk-blanco); }
+.lk-versus-tabla tbody .lk-versus-lk { border-top-color: var(--lk-hilo-claro); color: var(--lk-naranja); }
+.lk-versus-tabla .lk-icono { display: inline-block; width: 26px; height: 26px; stroke-width: 3; vertical-align: middle; }
+.lk-versus-tabla .lk-versus-lk .lk-icono { width: 34px; height: 34px; stroke-width: 3.4; }
+.lk-versus-tabla .lk-versus-no { color: #8A938F; stroke-width: 2.2; }
+
+@media (min-width: 900px) {
+  .lk-doble-ancho { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 5%; align-items: start; }
+  .lk-doble-cita { grid-column: 1; font-size: min(calc(var(--u) * 7.6), 110px); }
+  .lk-doble-resp { grid-column: 1; align-self: end; width: auto; max-width: 25em; margin-top: 26px; text-wrap: balance; font-size: clamp(19px, calc(var(--u) * 1.5), 25px); }
+  .lk-versus { --p: min(calc(var(--u) * 25.5), 368px); grid-column: 2; grid-row: 1 / span 2; margin-top: calc(var(--p) * .67); }
+  .lk-versus-par { bottom: calc(100% - var(--p) * .27); width: var(--p); }
+  .lk-versus-tabla { font-size: 19px; }
+  .lk-versus-tabla thead th, .lk-versus-tabla thead td { height: 68px; font-size: 17px; }
+  .lk-versus-tabla thead th.lk-versus-lk { font-size: 24px; }
+  .lk-versus-tabla tbody th { padding: 20px 12px 20px 0; }
+  .lk-versus-tabla .lk-versus-lk { width: 28%; }
+}
+
+/* ---------- Va con cualquier botín: en el celu se desliza; en la compu, un mural de dos filas ---------- */
+.lk-duos-sec { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(28px, calc(var(--u) * 8), 64px); }
+.lk-duos-titulo { padding: 0 5%; margin-left: -.02em; font-size: calc(var(--u) * 15.2); line-height: .95; }
+.lk-duos-titulo span, .lk-duos-titulo em { display: block; font-style: normal; }
+.lk-duos { display: flex; margin-top: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.lk-duos::-webkit-scrollbar { display: none; }
+.lk-duos:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: -3px; }
+.lk-duo { position: relative; flex: 0 0 calc(var(--u) * 76); scroll-snap-align: start; }
+.lk-duo img { display: block; width: 100%; height: auto; }
+.lk-duo figcaption { margin-top: -6px; padding: 0 5cqw; font-size: 18px; line-height: 1.25; color: var(--lk-claro); }
+.lk-duo figcaption b { display: block; font-weight: 600; color: var(--lk-blanco); }
+
+@media (min-width: 900px) {
+  .lk-duos-titulo { padding: 0 var(--lado); font-size: min(calc(var(--u) * 8.3), 122px); }
+  .lk-duos-titulo em span { display: inline; }
+  .lk-duos { display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); margin-top: 24px; overflow: visible; }
+  .lk-duo { grid-column: span 8; }
+  .lk-duo-naranja, .lk-duo-coral { grid-column: span 15; }
+  .lk-duo-fluor { order: 1; } .lk-duo-coral { order: 2; } .lk-duo-rojo { order: 3; }
+  .lk-duo img { aspect-ratio: 8 / 10.04; object-fit: cover; }
+  .lk-duo-naranja img, .lk-duo-coral img { aspect-ratio: 15 / 10.04; }
+  .lk-duo figcaption { margin: -2px 0 calc(var(--u) * 2.8); padding: 0; font-size: clamp(16px, calc(var(--u) * 1.35), 22px); text-align: center; }
+  .lk-duo figcaption b { display: inline; white-space: nowrap; }
+}
+
+/* ---------- Guía de talles: se toca el número y se prende la banda que va ---------- */
+.lk-talle-sec { padding: clamp(44px, calc(var(--u) * 13), 104px) 0 clamp(52px, calc(var(--u) * 15), 112px); }
+.lk-talle-titulo { position: relative; z-index: 1; padding: 0 5%; margin-left: -.03em; font-size: calc(var(--u) * 17); line-height: .9; }
+.lk-talle-titulo span { display: block; white-space: nowrap; }
+.lk-talle-foto { position: relative; margin-top: calc(var(--u) * -4); aspect-ratio: 1080 / 800; }
+.lk-talle-foto img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.lk-talle-todas { transition: opacity .45s var(--lk-suave); }
+.lk-talle-sola { opacity: 0; transition: opacity .45s var(--lk-suave), transform .55s var(--lk-suave); }
+.lk-talle-rotulo { position: absolute; bottom: 0; font: 900 clamp(22px, calc(var(--u) * 6.4), 34px)/1 var(--lk-titulos); letter-spacing: -.016em; text-transform: uppercase; transform: translateX(-50%); transition: opacity .45s var(--lk-suave); }
+.lk-talle-rotulo-c { left: 26%; } .lk-talle-rotulo-g { left: 69%; }
+[data-lk-talle="chico"] .lk-talle-todas, [data-lk-talle="grande"] .lk-talle-todas { opacity: .3; }
+[data-lk-talle="chico"] .lk-talle-chico, [data-lk-talle="grande"] .lk-talle-grande { opacity: 1; }
+[data-lk-talle="chico"] .lk-talle-rotulo-g, [data-lk-talle="grande"] .lk-talle-rotulo-c { opacity: .34; }
+.lk-talle-buscar { padding: 0 5%; }
+.lk-talle-resultado { display: grid; align-content: center; justify-items: start; min-height: 158px; margin-top: 8px; padding: 12px 0; }
+.lk-talle-resultado b { max-width: 11em; font-size: clamp(28px, calc(var(--u) * 8.4), 42px); line-height: 1.06; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
+.lk-talle-resultado p { margin-top: 6px; font-size: 18px; line-height: 1.3; color: var(--lk-claro); }
+[data-lk-talle="chico"] .lk-talle-resultado b, [data-lk-talle="grande"] .lk-talle-resultado b { padding-top: .1em; font: 900 clamp(36px, calc(var(--u) * 10.4), 54px)/.9 var(--lk-titulos); letter-spacing: -.016em; text-transform: uppercase; color: var(--lk-naranja); }
+.lk-talle-resultado button:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 12px; padding: .16em 22px 0; background: var(--lk-naranja); color: var(--lk-verde); font: 900 17px/1 var(--lk-titulos); letter-spacing: -.005em; text-transform: uppercase; transition: background-color .25s var(--lk-suave); }
+.lk-talle-resultado button:hover { background: var(--lk-blanco); }
+.lk-talle-numeros { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 0 1px 1px 0; }
+.lk-talle-numeros p { grid-column: 1 / -1; padding: 16px 0 10px; border-top: 2px solid var(--lk-hilo-claro); font-size: 16px; line-height: 1.35; color: var(--lk-claro); text-wrap: pretty; }
+.lk-talle-numeros p b { font-weight: 600; color: var(--lk-blanco); }
+.lk-talle-numeros p + p { margin-top: 20px; }
+.lk-talle-numeros button { display: grid; place-items: center; min-height: 50px; margin: 0 -1px -1px 0; padding-top: .18em; border: 1px solid var(--lk-hilo-claro); font: 900 19px/1 var(--lk-titulos); font-variant-numeric: tabular-nums; transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
+.lk-talle-numeros button:hover { background: var(--lk-verde-2); }
+.lk-talle-numeros button[aria-pressed="true"] { position: relative; background: var(--lk-naranja); border-color: var(--lk-naranja); color: var(--lk-verde); }
+.lk-talle-numeros button:focus-visible { position: relative; z-index: 1; }
+/* los números los agrega la tienda al final: el orden deja los primeros 13 (hasta el 30) con el chico */
+.lk-talle-numeros button { order: 1; }
+.lk-talle-grupo-g { order: 2; }
+.lk-talle-numeros button:nth-of-type(n + 14) { order: 3; }
+@media (max-width: 359px) { .lk-talle-numeros { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+@media (min-width: 600px) and (max-width: 899px) { .lk-talle-numeros { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .lk-talle-sec { padding: clamp(64px, calc(var(--u) * 6), 120px) 0; }
+  .lk-talle-ancho { display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); grid-template-rows: auto 1fr; padding-right: var(--lado); }
+  .lk-talle-titulo { grid-column: 2; padding: 0 0 0 9%; font-size: calc(var(--u) * 6.4); }
+  .lk-talle-foto { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin-top: 0; -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+  .lk-talle-rotulo { font-size: calc(var(--u) * 2.6); }
+  .lk-talle-buscar { grid-column: 2; padding: 0 0 0 9%; }
+  .lk-talle-resultado { min-height: 176px; margin-top: 10px; }
+  .lk-talle-resultado b { max-width: none; font-size: clamp(22px, calc(var(--u) * 2.2), 36px); }
+  .lk-talle-numeros { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  [data-lk-talle="chico"] .lk-talle-resultado b, [data-lk-talle="grande"] .lk-talle-resultado b { font-size: clamp(44px, calc(var(--u) * 4), 64px); }
+  .lk-talle-numeros button { min-height: 52px; }
+}
+
+@media (min-width: 1200px) {
+  .lk-talle-resultado { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; min-height: 132px; }
+  .lk-talle-resultado p { grid-column: 1 / -1; }
+  .lk-talle-resultado button:not([hidden]) { grid-area: 1 / 2; align-self: center; margin: 0; }
+}
+
+/* ---------- Preguntas frecuentes: el segundo respiro claro ---------- */
+.lk-dudas { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(52px, calc(var(--u) * 15), 112px); background: var(--lk-crema); color: var(--lk-verde); }
+.lk-dudas-ancho { padding: 0 var(--lado); }
+.lk-dudas-titulo { margin-left: -.02em; font-size: calc(var(--u) * 13.8); line-height: .92; }
+.lk-dudas-titulo span { display: block; white-space: nowrap; }
+.lk-dudas-lista { margin-top: calc(var(--u) * 8); border-bottom: 2px solid var(--lk-verde); }
+.lk-duda { border-top: 1px solid var(--lk-hilo); }
+.lk-duda:first-child { border-top: 2px solid var(--lk-verde); }
+.lk-duda summary { position: relative; display: flex; align-items: center; min-height: 64px; padding: 14px 46px 14px 0; font-size: clamp(19px, calc(var(--u) * 5.1), 22px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; cursor: pointer; list-style: none; text-wrap: balance; -webkit-tap-highlight-color: transparent; }
+.lk-duda summary::-webkit-details-marker { display: none; }
+.lk-duda summary::before, .lk-duda summary::after { content: ""; position: absolute; right: 3px; top: 50%; width: 22px; height: 3px; margin-top: -1.5px; background: currentColor; transition: transform .35s var(--lk-suave); }
+.lk-duda summary::after { transform: rotate(90deg); }
+.lk-duda[open]:not(.lk-cierra) summary::after { transform: rotate(0deg); }
+.lk-duda > div { overflow: hidden; }
+.lk-duda p { padding: 0 46px 24px 0; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+
+@media (min-width: 900px) {
+  .lk-dudas { overflow: visible; }
+  .lk-dudas-ancho { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 6%; align-items: start; }
+  .lk-dudas-titulo { position: sticky; top: 130px; font-size: min(calc(var(--u) * 4.7), 74px); }
+  .lk-dudas-lista { margin-top: 0; }
+  .lk-duda summary { min-height: 76px; padding: 18px 60px 18px 0; font-size: clamp(21px, calc(var(--u) * 1.75), 28px); }
+  .lk-duda summary:hover { color: #1D6B4E; }
+  .lk-duda p { max-width: 36em; padding: 0 60px 30px 0; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-jugada::before, .lk-grito > span, .lk-silicona-titulo em, .lk-silicona-cota::before, .lk-silicona-cota::after, .lk-talle-foto img, .lk-talle-rotulo, .lk-duda summary::before, .lk-duda summary::after { transition: none !important; }
+}
+
+
+/* ==================== ARMÁ EL EQUIPO (17/12): la ronda real con el texto de cal y un armador de un toque ====================
+   La foto trae los bordes fundidos al verde (medios_equipo.py); el degradé de encima los termina en el color exacto.
+   El armador lo escribe 10-tienda.js adentro de [data-lk-pizarra]. */
+.lk-sec.lk-eq { position: relative; padding: 0; box-shadow: 0 0 0 1px var(--lk-verde); }       /* la sombra de 1 px tapa la línea clara que deja el redondeo entre secciones */
+
+/* ---------- la ronda ---------- */
+.lk-eq-ronda { position: relative; overflow: hidden; overflow: clip; background: var(--lk-verde); }
+.lk-eq-ronda picture { display: contents; }
+.lk-eq-ronda img { width: 100%; max-width: none; height: auto; aspect-ratio: 900 / 1100; object-fit: cover; object-position: 50% 42%; }
+.lk-eq-ronda::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%); }
+/* se prende el reflector: con JavaScript la foto espera a oscuras y se ilumina cuando aparece */
+.lk-eq-ronda::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--lk-verde); opacity: 0; }
+.lk-eq-ronda.lk-eq-apagada::before { opacity: .74; }
+.lk-eq-ronda.lk-eq-prendida::before { animation: lk-reflector .85s linear both; }
+@keyframes lk-reflector { 0% { opacity: .74; } 16% { opacity: .34; } 26% { opacity: .62; } 46% { opacity: .16; } 100% { opacity: 0; } }
+
+/* ---------- el armador ---------- */
+.lk-eq-armador { position: relative; display: grid; gap: 26px; margin-top: -18px; padding: 0 var(--lk-margen) var(--lk-seccion); min-width: 0; }
+.lk-eq-sin-js { font-size: 18px; line-height: 1.4; }
+.lk-eq-sin-js a { color: var(--lk-naranja); font-weight: 600; }
+.lk-eq-paso { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.lk-eq-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; }
+.lk-eq-titulo { font: 900 clamp(24px, 7.2vw, 32px)/1 var(--lk-titulos); letter-spacing: -.015em; text-transform: uppercase; padding-top: .14em; white-space: nowrap; }
+.lk-eq-ayuda { font-size: 15px; line-height: 1.35; color: var(--lk-claro); }
+.lk-eq-ayuda b { color: var(--lk-blanco); font-weight: 600; }
+
+/* cuántos son */
+.lk-eq-cuantos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.lk-eq-tam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--lk-verde-2); }
+.lk-eq-tam button, .lk-eq-cont output { font: 900 24px/1 var(--lk-titulos); padding-top: .16em; }
+.lk-eq-tam button { min-height: 54px; color: var(--lk-blanco); transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
+.lk-eq-tam button:hover { background: #1C4A3B; }
+/* lo elegido va siempre en crema: el naranja queda para comprar */
+.lk-eq-tam button[aria-pressed="true"], .lk-eq-surtidos[aria-pressed="true"] { background: var(--lk-crema); color: var(--lk-verde); }
+.lk-eq-cont { display: grid; grid-template-columns: 46px 34px 46px; align-items: stretch; background: var(--lk-verde-2); }
+.lk-eq-cont button { display: grid; place-items: center; min-height: 54px; font: 500 26px/1 var(--lk-texto); color: var(--lk-blanco); transition: background-color .2s var(--lk-suave); }
+.lk-eq-cont button:hover:not(:disabled) { background: #1C4A3B; }
+.lk-eq-cont button:disabled { color: rgba(255, 255, 255, .3); cursor: default; }
+.lk-eq-cont output { display: grid; place-items: center; }
+
+/* de qué color: las 7 bandas reales, un toque y van todos iguales */
+.lk-eq-tira { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -4px; }
+.lk-eq-tira button { position: relative; display: grid; place-items: center; min-height: 48px; padding: 3px 2px 9px; }
+.lk-eq-tira img { width: 100%; max-width: 92px; height: auto; transition: transform .35s var(--lk-estira, cubic-bezier(.3, 1.9, .5, 1)), opacity .2s var(--lk-suave); }
+.lk-eq-tira button:hover img { transform: scale(1.06); }
+.lk-eq-tira button::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; background: var(--lk-crema); transform: scaleX(0); transition: transform .25s var(--lk-suave); }
+.lk-eq-tira button[aria-pressed="true"]::after { transform: none; }
+.lk-eq-tira button.lk-eq-no img { opacity: .32; }
+.lk-eq-surtidos { min-height: 46px; padding: .12em 16px 0; background: var(--lk-verde-2); color: var(--lk-blanco); font: 600 16px/1 var(--lk-texto); transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
+.lk-eq-surtidos:hover { background: #1C4A3B; }
+
+/* chico o grande: el mismo control para todos y para cada jugador */
+.lk-eq-talle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--lk-verde-2); }
+.lk-eq-talle button, .lk-eq-talle label { position: relative; display: grid; place-items: center; min-height: 46px; padding: 0 14px; color: var(--lk-claro); font: 500 16px/1 var(--lk-texto); cursor: pointer; transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
+.lk-eq-talle button:hover, .lk-eq-talle label:hover { color: var(--lk-blanco); }
+.lk-eq-talle button[aria-pressed="true"], .lk-eq-talle label:has(input:checked) { background: var(--lk-crema); color: var(--lk-verde); font-weight: 600; }
+.lk-eq-talle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.lk-eq-talle label:has(input:focus-visible) { outline: 3px solid var(--lk-naranja); outline-offset: 2px; z-index: 1; }
+
+/* jugador por jugador */
+.lk-eq-filas { display: grid; }
+.lk-eq-fila { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.lk-eq-num { font: 900 22px/1 var(--lk-titulos); padding-top: .16em; color: var(--lk-naranja); }
+.lk-eq-color { position: relative; display: grid; grid-template-columns: 58px auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; min-width: 0; cursor: pointer; }
+.lk-eq-color img { width: 58px; height: auto; transform-origin: 50% 60%; }
+.lk-eq-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 500; }
+.lk-eq-color::after { content: ""; width: 8px; height: 8px; margin-top: -5px; border-right: 2px solid var(--lk-claro); border-bottom: 2px solid var(--lk-claro); transform: rotate(45deg); }
+.lk-eq-color select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+.lk-eq-color select option { background: var(--lk-verde); color: var(--lk-blanco); }
+.lk-eq-color:has(select:focus-visible) { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
+.lk-eq-fila .lk-eq-talle { background: none; }
+.lk-eq-fila .lk-eq-talle label { min-height: 50px; padding: 0 10px; }
+.lk-eq-fila .lk-eq-talle label:has(input:checked) { background: none; color: var(--lk-blanco); }
+.lk-eq-fila .lk-eq-talle label::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 3px; background: var(--lk-crema); transform: scaleX(0); transition: transform .25s var(--lk-suave); }
+.lk-eq-fila .lk-eq-talle label:has(input:checked)::after { transform: none; }
+.lk-eq-estira { animation: lk-estira .5s var(--lk-suave); animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes lk-estira { 0% { transform: none; } 34% { transform: scale(1.22, .84); } 62% { transform: scale(.95, 1.05); } 100% { transform: none; } }
+
+/* resumen, total y compra: la barra queda a mano mientras se arma y se apoya abajo al terminar */
+.lk-eq-resumen { display: grid; gap: 3px; font-size: 16px; line-height: 1.4; color: var(--lk-claro); }
+.lk-eq-resumen b { color: var(--lk-blanco); font-weight: 600; }
+.lk-eq-resumen .lk-eq-falta { color: var(--lk-naranja); }
+.lk-eq-barra { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--lk-verde); box-shadow: -8px 0 0 var(--lk-verde), 8px 0 0 var(--lk-verde); }      /* la sombra tapa los 4 px que la tira de bandas sobresale a cada lado */
+.lk-eq-barra::before { content: ""; position: absolute; inset: auto calc(var(--lk-margen) * -1) 100%; height: 22px; pointer-events: none; background: linear-gradient(to top, var(--lk-verde), rgba(11, 43, 33, 0)); }
+.lk-eq-total { display: grid; gap: 1px; }
+.lk-eq-total small { font-size: 14px; line-height: 1.2; color: var(--lk-claro); white-space: nowrap; }
+.lk-eq-total b { font: 900 clamp(27px, 8vw, 36px)/1 var(--lk-titulos); letter-spacing: -.02em; padding-top: .12em; }
+.lk-eq-barra .lk-btn { min-height: 56px; padding-inline: 12px; font-size: clamp(16px, 4.4vw, 19px); }
+.lk-eq-nota { grid-column: 1 / -1; font-size: 15px; line-height: 1.3; font-weight: 500; color: var(--lk-blanco); }
+.lk-eq-nota:empty { display: none; }
+.lk-eq-nota::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; border: 3px solid var(--lk-naranja); vertical-align: 1px; }
+.lk-eq-incluye { margin-top: -12px; font-size: 16px; line-height: 1.4; color: var(--lk-claro); }
+.lk-eq-incluye b { color: var(--lk-blanco); font-weight: 600; }
+
+/* dudas y link del equipo */
+.lk-eq-extra { display: grid; gap: 2px; justify-items: start; }
+.lk-eq-extra a, .lk-eq-extra button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--lk-blanco); font: 500 16px/1.3 var(--lk-texto); text-align: left; text-decoration: none; }
+.lk-eq-extra b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lk-naranja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lk-eq-extra .lk-icono { color: var(--lk-naranja); }
+.lk-eq-link-ok { font-size: 15px; line-height: 1.35; color: var(--lk-claro); }
+.lk-eq-link-ok:empty { display: none; }
+.lk-eq-link-campo { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 0; background: var(--lk-verde-2); color: var(--lk-blanco); font: 400 16px/1.2 var(--lk-texto); }
+
+/* mientras la barra está a la vista, el botón flotante de WhatsApp y el aviso de cookies no la tapan */
+html.lk-eq-encima .btn-whatsapp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+@media (max-width: 899px) { html.lk-eq-encima .js-notification-cookie-private.notification-fixed-bottom { opacity: 0 !important; visibility: hidden !important; } }
+
+/* de 360 a 374 px, "Naranja" y "Celeste" tienen que entrar enteros */
+@media (max-width: 374px) {
+  .lk-eq-color { grid-template-columns: 52px auto minmax(0, 1fr); gap: 8px; }
+  .lk-eq-color img { width: 52px; }
+  .lk-eq-nombre { font-size: 16px; }
+  .lk-eq-fila .lk-eq-talle label { padding: 0 8px; }
+  .lk-eq-fila .lk-eq-talle label::after { left: 8px; right: 8px; }
+}
+@media (max-width: 359px) {
+  .lk-eq-titulo { font-size: 22px; }
+  .lk-eq-cabeza { gap: 8px; }
+  .lk-eq-surtidos { padding-inline: 12px; }
+  .lk-eq-cabeza .lk-eq-talle button { padding: 0 9px; }
+  .lk-eq-cuantos { gap: 6px; }
+  .lk-eq-cont { grid-template-columns: 44px 28px 44px; }
+  .lk-eq-fila { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; }
+  .lk-eq-color { grid-template-columns: 44px auto minmax(0, 1fr); gap: 7px; }
+  .lk-eq-color img { width: 44px; }
+  .lk-eq-fila .lk-eq-talle label { padding: 0 6px; font-size: 15px; }
+  .lk-eq-fila .lk-eq-talle label::after { left: 6px; right: 6px; }
+  .lk-eq-barra { column-gap: 10px; }
+  .lk-eq-barra .lk-btn { line-height: 1.02; }
+}
+
+/* ---------- tablet: la misma ronda, cuadrada ---------- */
+@media (min-width: 600px) {
+  .lk-eq-ronda img { aspect-ratio: 1; object-position: 50% 48%; }
+  .lk-eq-ronda::after { background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 10%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 14%); }
+  .lk-eq-armador { width: min(100%, 640px); margin-inline: auto; }
+}
+
+/* ---------- compu (y celular acostado): la ronda queda fija a la izquierda, pegada al borde, y el armador corre a la derecha ---------- */
+@media (min-width: 900px), (min-width: 600px) and (max-height: 500px) {
+  .lk-sec.lk-eq { display: grid; --lk-eq-arriba: 109px; grid-template-columns: minmax(0, min(50vw, calc((100vh - var(--lk-eq-arriba)) * .889))) minmax(0, 1fr); align-items: start; scroll-margin-top: 13px; }
+  .lk-eq-ronda { position: sticky; top: var(--lk-eq-arriba); height: min(calc(100vh - var(--lk-eq-arriba)), 78vw); min-height: 240px; }
+  .lk-eq-ronda img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 30% 50%; }      /* en ventanas angostas y altas se recorta de los dos lados: el texto de cal queda entero */
+  .lk-eq-ronda::after { background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%), linear-gradient(to left, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 12%); }
+  .lk-eq-armador { gap: 38px; width: min(100%, 760px); margin: 0 auto; padding: clamp(56px, 8vw, 96px) var(--lk-margen) var(--lk-seccion) clamp(20px, 3vw, 48px); }
+  .lk-eq-titulo { font-size: clamp(28px, 2.7vw, 38px); }
+  .lk-eq-tam button, .lk-eq-cont output { font-size: 28px; }
+  .lk-eq-tam button, .lk-eq-cont button { min-height: 62px; }
+  .lk-eq-cont { grid-template-columns: 54px 44px 54px; }
+  .lk-eq-fila { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; min-height: 64px; }
+  .lk-eq-num { font-size: 26px; }
+  .lk-eq-color { grid-template-columns: 68px auto minmax(0, 1fr); gap: 14px; }
+  .lk-eq-color img { width: 68px; }
+  .lk-eq-fila .lk-eq-talle label { padding: 0 16px; }
+  .lk-eq-fila .lk-eq-talle label::after { left: 16px; right: 16px; bottom: 9px; }
+  .lk-eq-total b { font-size: 44px; }
+  .lk-eq-total small { font-size: 16px; }
+  .lk-eq-barra { gap: 8px 24px; padding-bottom: 18px; }
+  .lk-eq-barra .lk-btn { min-height: 62px; font-size: 20px; }
+}
+/* compu angosta: las columnas de cada fila se achican un poco para que entre el nombre del color */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .lk-eq-fila { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; }
+  .lk-eq-color { grid-template-columns: 60px auto minmax(0, 1fr); gap: 10px; }
+  .lk-eq-color img { width: 60px; }
+  .lk-eq-fila .lk-eq-talle label { padding: 0 10px; }
+  .lk-eq-fila .lk-eq-talle label::after { left: 10px; right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-eq-ronda.lk-eq-apagada::before { opacity: 0; }
+  .lk-eq-ronda.lk-eq-prendida::before, .lk-eq-estira { animation: none; }
+  .lk-eq-tira img, .lk-eq-tira button::after, .lk-eq-talle label::after { transition: none; }
+}
+
+
+/* ========== Unión de las partes (17/12) ========== */
+/* la página es una sola cancha de noche: nada de crema asomando debajo del pie (lugar de la barra fija) ni al estirar la pantalla en el iPhone */
+html:has(.lk), body:has(.lk) { background-color: var(--lk-verde, #0B2B21); }
+/* entre dos secciones verdes no puede asomar ni un pelito de crema (redondeos de medio píxel): las que van en crema ya lo dicen ellas */
+.lk { background-color: var(--lk-verde, #0B2B21); }
+/* el globo de WhatsApp se corre solo cuando queda encima de un botón de compra (90-union.js) */
+@media (max-width: 767px) {
+  html.lk-wa-tapa .btn-whatsapp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+}
+/* en los celus altos, abajo de la portada quedaba un pedazo vacío hasta que entraba "Este se desata.": el primer renglón ya está y lo demás entra al llegar */
+@media (max-width: 699px) { .lk-desata-espera .lk-desata-t1 { opacity: 1; transform: none; } }
+/* compu: las tres tarjetas ya se explican solas; sin el rótulo, el botón Comprar entra en la primera pantalla de una notebook grande (1440 × 900) */
+@media (min-width: 900px) {
+  .lk-cp-cuantos legend { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lk-pdp .lk-compra { gap: 15px; }
+}
