@@ -1087,7 +1087,7 @@
   function delantera() {
     if (!conAdelante() || adelante.firstChild) return;
     var id = actual, im = imagen(id, true);
-    lista(im).then(function () { if (id === actual && !adelante.firstChild) adelante.appendChild(toma(id, im)); });
+    lista(im).then(function () { if (im.naturalWidth && id === actual && !adelante.firstChild) adelante.appendChild(toma(id, im)); });
   }
   if (ancha.addEventListener) ancha.addEventListener("change", delantera);
   if (RECORTE) cambiarFoto(actual);
@@ -1104,7 +1104,7 @@
       var dura = quieto.matches ? 0 : 360, vieja = atras.querySelector("[data-foto]");
       if (vieja) vieja.removeAttribute("data-foto");
       im.setAttribute("data-foto", ""); fundir(atras, toma(id, im), dura);
-      if (im2) fundir(adelante, toma(id, im2), dura); else adelante.textContent = "";
+      if (im2 && im2.naturalWidth) fundir(adelante, toma(id, im2), dura); else adelante.textContent = "";
     });
   }
 
