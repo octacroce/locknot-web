@@ -1,14 +1,11 @@
-/* LOCKNOT, web con material real (17/12/2026). Letras de la marca servidas desde nuestro CDN: 37 KB las dos, sin pasar por Google Fonts.
-   Se arman con trabajo/letras/armar_letras.py · licencia SIL OFL: League Spartan (The League of Moveable Type) e Instrument Sans (Instrument) */
 @font-face { font-family: "LK Titulos"; src: url(../img/real/letra-titulos.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
 @font-face { font-family: "LK Textos"; src: url(../img/real/letra-textos.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
-/* mientras cargan (o si la señal es mala): la letra del teléfono, achicada al ancho de la nuestra, para que ningún título se corte ni la página salte */
+
 @font-face { font-family: "LK Titulos R"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 900; size-adjust: 89%; ascent-override: 78.6%; descent-override: 24.7%; line-gap-override: 0%; }
 @font-face { font-family: "LK Titulos A"; src: local("Roboto Black"), local("Roboto-Black"), local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto-Regular"); font-weight: 900; size-adjust: 89%; ascent-override: 78.6%; descent-override: 24.7%; line-gap-override: 0%; }
 @font-face { font-family: "LK Textos R"; src: local("Arial"), local("ArialMT"); font-weight: 400 500; size-adjust: 99%; ascent-override: 98%; descent-override: 25.2%; line-gap-override: 0%; }
 @font-face { font-family: "LK Textos R"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 700; size-adjust: 95%; ascent-override: 102%; descent-override: 26.3%; line-gap-override: 0%; }
 
-/* LOCKNOT en Tienda Nube (Ipanema). Generado por _herramientas/web/tn_ipanema_codigo.py desde la preview. */
 :root {
   color-scheme: light;
   --lk-verde: #0B2B21;
@@ -27,7 +24,6 @@
   --lk-suave: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* ---------- base acotada a .lk (para convivir con los estilos del tema) ---------- */
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk { font: 400 17px/1.45 var(--lk-texto); color: var(--lk-verde); background: var(--lk-crema); -webkit-font-smoothing: antialiased; overflow-x: clip; text-align: left; }
 .lk :where(*, *::before, *::after) { box-sizing: border-box; }
@@ -42,8 +38,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk :focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
 .lk [hidden] { display: none !important; }
 
-
-/* ---------- títulos ---------- */
 .lk-t1, .lk-t2, .lk-t3 { font-family: var(--lk-titulos); font-weight: 900; text-transform: uppercase; letter-spacing: -.012em; line-height: .98; padding-top: .13em; text-wrap: balance; }
 .lk-t1 { font-size: clamp(38px, 10.2vw, 76px); }
 .lk-t2 { font-size: clamp(36px, 9.6vw, 72px); }
@@ -53,7 +47,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-sobre { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .lk-bajada { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.35; font-weight: 500; max-width: 34em; }
 
-/* ---------- botones ---------- */
 .lk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: .16em 26px 0; background: var(--lk-naranja); color: var(--lk-verde); font: 900 19px/1 var(--lk-titulos); letter-spacing: -.005em; text-align: center; text-transform: uppercase; text-decoration: none; transition: transform .25s var(--lk-suave), background-color .25s var(--lk-suave), color .25s var(--lk-suave); }
 .lk-btn:hover { background: #FF7D36; transform: translateY(-2px); }
 .lk-btn:active { transform: none; }
@@ -61,13 +54,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-btn-linea { background: transparent; color: var(--lk-blanco); box-shadow: inset 0 0 0 2px var(--lk-blanco); }
 .lk-btn-linea:hover { background: var(--lk-blanco); color: var(--lk-verde); }
 
-/* ---------- línea de cancha y aros ---------- */
-/* 8/11: los íconos van acá y no en "arriba" (que no se sube a la tienda): sin esto Tienda Nube los dibujaba rellenos de negro */
 .lk-icono { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .lk-linea { height: 18px; background: url(../img/linea.png) center / 1800px 18px repeat-x; }
 .lk-aros { fill: none; stroke: var(--lk-naranja); stroke-width: 26; }
 
-/* ---------- secciones ---------- */
 .lk-sec { padding: var(--lk-seccion) var(--lk-margen); }
 .lk-sin-arriba { padding-top: 0; }
 .lk-ancho { max-width: 1200px; margin: 0 auto; }
@@ -75,26 +65,25 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-naranja { background: var(--lk-naranja); color: var(--lk-verde); }
 .lk-frase-sec { padding-block: clamp(44px, 8vw, 88px); }
 
-/* ---------- portada ---------- */
 .lk-hero { display: grid; background: var(--lk-verde); color: var(--lk-blanco); overflow: clip; }
 .lk-hero-foto { position: relative; }
-.lk-hero-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 62%; } /* 10/12: el nene sentado en la pelota entra entero, de la cabeza a los botines con la banda */
+.lk-hero-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 62%; } 
 .lk-hero-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 8%; background: linear-gradient(to bottom, rgba(11, 43, 33, 0), var(--lk-verde)); }
-/* 7/11: lupa con los botines de cerca, para que se vea la banda con el logo (el aro repite los del logo) */
+
 .lk-hero-zoom { position: absolute; right: 12px; top: 12px; z-index: 2; width: min(38%, 230px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; }
 .lk-hero-foto .lk-hero-zoom img { position: static; inset: auto; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: 50%; border: 4px solid var(--lk-naranja); box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .55); }
 .lk-hero-zoom figcaption { font: 900 12px/1.1 var(--lk-titulos); text-transform: uppercase; letter-spacing: .02em; text-align: center; padding: 6px 9px 4px; background: var(--lk-naranja); color: var(--lk-blanco); }
 .lk-hero-texto { position: relative; display: grid; gap: 12px; justify-items: stretch; padding: 4px var(--lk-margen) 28px; margin-top: 0; }
 .lk-hero-titulo { font: 900 clamp(50px, 15vw, 188px)/.9 var(--lk-titulos); letter-spacing: -.025em; text-transform: uppercase; padding-top: .12em; }
 .lk-hero-titulo em { display: inline; font-style: normal; color: var(--lk-naranja); }
-/* 11/11: la banda, el precio y la oferta, arriba de "Comprar" */
+
 .lk-hero-prod { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px 12px; background: var(--lk-verde-2); }
 .lk-hero-prod img { width: 96px; }
 .lk-hero-prod p { font-size: 15px; line-height: 1.3; }
 .lk-hero-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 4px; }
 .lk-hero-precio b { font: 900 26px/1 var(--lk-titulos); padding-top: .13em; }
 .lk-hero-precio span { padding: 3px 7px 1px; background: var(--lk-naranja); color: var(--lk-verde); font: 900 13px/1.1 var(--lk-titulos); text-transform: uppercase; }
-/* 11/12 (usuario): el home muestra el precio llevando 2, como la ficha ($39.900 tachado, $33.915 el par) */
+
 .lk-hero-precio .lk-precio-lista { font: 600 17px/1 var(--lk-texto); }
 .lk-hero-prod .lk-hero-pack { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--lk-naranja); }
 .lk-hero-comprar { width: 100%; }
@@ -103,14 +92,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-hero-equipo .lk-icono { color: var(--lk-naranja); }
 .lk-hero-botones { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* ---------- franja que corre ---------- */
 .lk-franja { overflow: hidden; background: var(--lk-naranja); color: var(--lk-verde); }
 .lk-franja-pista { display: flex; width: max-content; animation: lk-correr 34s linear infinite; }
 .lk-franja-tramo { display: flex; align-items: center; gap: 22px; padding: 15px 11px 12px; font: 900 20px/1 var(--lk-titulos); text-transform: uppercase; white-space: nowrap; }
 .lk-franja-tramo i { width: 13px; height: 13px; border: 4px solid var(--lk-verde); border-radius: 50%; margin-top: -4px; }
 @keyframes lk-correr { to { transform: translateX(-50%); } }
 
-/* ---------- el probador ---------- */
 .lk-banda { display: grid; gap: 28px; }
 .lk-banda-foto img { width: 100%; aspect-ratio: 760 / 943; object-fit: cover; background: var(--lk-verde); }
 .lk-banda-texto { display: grid; gap: 18px; justify-items: stretch; min-width: 0; }
@@ -118,10 +105,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-precio { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .lk-precio b { font: 900 clamp(36px, 9vw, 46px)/1 var(--lk-titulos); padding-top: .13em; }
 .lk-precio span:not(.lk-conf) { font-size: 16px; }
-/* 11/11 (Fran): con 2 pares, el precio por par baja y el de lista queda tachado */
+
 .lk-precio-lista { font-size: 18px; color: var(--lk-claro); text-decoration-thickness: 2px; }
 .lk-precio .lk-precio-pack { flex-basis: 100%; font-size: 15px; font-weight: 600; color: var(--lk-naranja); }
-/* 11/12: en el probador del home el fondo es crema: tachado en gris y la línea del pack en verde, para que se lean */
+
 .lk-banda-texto .lk-precio-lista { color: var(--lk-gris); }
 .lk-banda-texto .lk-precio .lk-precio-pack { color: var(--lk-verde); }
 .lk-pills { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -131,7 +118,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-pill:has(input:checked) { background: var(--lk-verde); border-color: var(--lk-verde); color: var(--lk-blanco); }
 .lk-pill:has(input:focus-visible) { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
 
-/* ---------- fichas de color: siempre en una sola fila ---------- */
 .lk-fichas { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; max-width: 360px; }
 .lk-ficha { position: relative; display: grid; place-items: center; height: 44px; cursor: pointer; }
 .lk-ficha input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -144,7 +130,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-en-crema .lk-ficha span { border-color: var(--lk-hilo); }
 .lk-en-crema .lk-eleccion legend b { color: var(--lk-gris); }
 
-/* ---------- la banda, tal cual ---------- */
 .lk-asi { display: grid; gap: 28px; }
 .lk-asi-cabeza { display: grid; gap: 12px; }
 .lk-planas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
@@ -160,14 +145,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-datos li { display: grid; gap: 2px; padding: 15px 0 14px; border-top: 1px solid var(--lk-hilo); font-size: 16px; line-height: 1.4; }
 .lk-datos b { font-size: 18px; font-weight: 600; }
 
-/* ---------- manifiesto ---------- */
 .lk-manifiesto { position: relative; overflow: clip; }
 .lk-manifiesto .lk-aros { position: absolute; top: -30px; right: -46px; width: 170px; stroke: var(--lk-verde); opacity: .1; }
 .lk-manifiesto-texto { position: relative; display: grid; gap: 22px; max-width: 880px; }
 
-/* ---------- armá el equipo (11/11, versión 2) ----------
-   Usuario: primero cuántos son (5, 7, 9, 11 u otro con − n +), después una fila por jugador con dos desplegables
-   nativos (color y talle). WhatsApp y "Copiar el link de este equipo" abajo. La cancha es un dibujo, solo en la compu. */
 .lk-oculto { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .lk-equipo-cabeza { display: grid; gap: 12px; margin-bottom: 28px; }
 .lk-pizarra { display: grid; gap: 20px; }
@@ -233,7 +214,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .lk-select::after { right: 11px; }
 }
 
-/* ---------- combinaciones ---------- */
 .lk-combos-sec { padding-bottom: var(--lk-seccion); }
 .lk-combos-sec .lk-linea { margin-bottom: clamp(44px, 7vw, 72px); }
 .lk-combos-cabeza { display: grid; gap: 12px; padding: 0 var(--lk-margen); margin-bottom: 26px; }
@@ -243,14 +223,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-combo img { width: 100%; aspect-ratio: 760 / 943; object-fit: cover; }
 .lk-combo figcaption { padding-top: 9px; font-size: 15px; line-height: 1.3; }
 
-/* ---------- ficha de producto ---------- */
 .lk-pdp { display: grid; background: var(--lk-verde); color: var(--lk-blanco); }
 .lk-galeria { position: relative; min-width: 0; }
 .lk-fotos { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .lk-fotos::-webkit-scrollbar { display: none; }
 .lk-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 72%; scroll-snap-align: start; scroll-snap-stop: always; }
 .lk-fotos img.lk-foto-plana { object-fit: contain; object-position: center; padding: 12%; background: var(--lk-crema); }
-.lk-fotos img.lk-foto-info { object-position: center; } /* 11/11: las imágenes con datos (estilo Hears) son cuadradas y van enteras */
+.lk-fotos img.lk-foto-info { object-position: center; } 
 .lk-contador { position: absolute; top: 12px; right: 12px; padding: 4px 10px; background: rgba(11, 43, 33, .72); font-size: 13px; font-weight: 600; }
 .lk-miniaturas { display: none; }
 .lk-compra { display: grid; gap: 20px; min-width: 0; padding: 20px var(--lk-margen) 40px; }
@@ -260,7 +239,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-eleccion legend, .lk-eleccion-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
 .lk-eleccion-titulo { margin-bottom: 0; }
 .lk-eleccion legend b { font-weight: 400; color: var(--lk-claro); }
-.lk-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 6px; } /* 7/11: dos packs (1 par y 2do al 50%) */
+.lk-packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 6px; } 
 .lk-pack { position: relative; display: grid; align-content: start; gap: 2px; min-height: 96px; padding: 12px 10px 10px; border: 1px solid var(--lk-hilo-claro); cursor: pointer; transition: border-color .2s var(--lk-suave), background-color .2s var(--lk-suave); }
 .lk-pack input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .lk-pack strong { font-size: 16px; font-weight: 600; }
@@ -290,7 +269,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-total p { font-size: 14px; line-height: 1.35; text-align: left; color: var(--lk-claro); }
 @media (min-width: 600px) { .lk-total p { text-align: right; } }
 .lk-total p strong { color: var(--lk-naranja); font-weight: 600; }
-.lk-transf { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--lk-claro); } /* 11/12: precio con transferencia (10% OFF) */
+.lk-transf { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--lk-claro); } 
 .lk-tranqui { display: grid; gap: 8px; font-size: 14px; line-height: 1.3; color: var(--lk-claro); }
 .lk-tranqui li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .lk-tranqui .lk-icono { width: 20px; height: 20px; color: var(--lk-naranja); }
@@ -300,7 +279,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-equipo-link .lk-icono { color: var(--lk-naranja); }
 .lk-equipo-link:hover { background: #1B4637; }
 
-/* ---------- el partido de siempre ---------- */
 .lk-partido { display: grid; gap: 34px; }
 .lk-minutos { position: relative; display: grid; gap: 30px; padding-left: 34px; }
 .lk-minutos::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 7px; background: var(--lk-verde); opacity: .9; }
@@ -311,7 +289,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-minuto-final p { font-weight: 600; }
 .lk-partido-remate { margin-top: 30px; }
 
-/* ---------- cómo se pone ---------- */
 .lk-pasos-cabeza { display: grid; gap: 12px; margin-bottom: 36px; }
 .lk-pasos { display: grid; gap: 0; counter-reset: paso; }
 .lk-paso { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 22px 0; border-top: 1px solid var(--lk-hilo-claro); counter-increment: paso; }
@@ -322,7 +299,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-video video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--lk-verde-2); }
 .lk-video figcaption { margin-top: 10px; font-size: 15px; color: var(--lk-claro); }
 
-/* ---------- objeción y tabla ---------- */
 .lk-objecion { display: grid; gap: 28px; }
 .lk-cita { font: 900 clamp(32px, 8.6vw, 60px)/1 var(--lk-titulos); letter-spacing: -.012em; text-transform: uppercase; padding-top: .13em; }
 .lk-objecion-texto { display: grid; gap: 16px; }
@@ -336,7 +312,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-tabla .lk-no { color: var(--lk-gris); opacity: .55; }
 .lk-tabla .lk-col .lk-icono { color: var(--lk-naranja); }
 
-/* ---------- talles ---------- */
 .lk-talles { display: grid; gap: 26px; }
 .lk-talles-cabeza { display: grid; gap: 12px; }
 .lk-numeros { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
@@ -349,12 +324,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-tabla-talles { display: grid; gap: 6px; font-size: 15px; }
 .lk-tabla-talles b { font-weight: 600; }
 
-/* ---------- es para vos si ---------- */
 .lk-situaciones { display: grid; gap: 30px; }
 .lk-situaciones ul { display: grid; }
 .lk-situaciones li { padding: 18px 0 15px; border-top: 2px solid var(--lk-verde); font-size: clamp(22px, 5.8vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.01em; }
 
-/* ---------- preguntas ---------- */
 .lk-preguntas { display: grid; gap: 30px; }
 .lk-preg { border-top: 1px solid var(--lk-hilo); }
 .lk-preg:last-child { border-bottom: 1px solid var(--lk-hilo); }
@@ -364,13 +337,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-preg[open] summary::after { transform: rotate(45deg); }
 .lk-preg div { display: grid; gap: 8px; justify-items: start; padding: 0 0 20px; max-width: 40em; }
 
-/* ---------- cierre ---------- */
 .lk-cierre { position: relative; display: grid; min-height: min(118vw, 760px); background: var(--lk-verde); color: var(--lk-blanco); overflow: clip; }
 .lk-cierre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 80%; }
 .lk-cierre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 43, 33, .9) 0%, rgba(11, 43, 33, .55) 34%, rgba(11, 43, 33, 0) 52%); }
 .lk-cierre-texto { position: relative; z-index: 1; display: grid; align-content: start; justify-items: start; gap: 18px; padding: 44px var(--lk-margen); }
 
-/* ---------- barra fija de compra ---------- */
 .lk-fija { position: fixed; inset: auto 0 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px var(--lk-margen) calc(9px + env(safe-area-inset-bottom)); background: var(--lk-verde); color: var(--lk-blanco); border-top: 1px solid var(--lk-hilo-claro); visibility: hidden; transform: translateY(100%); transition: transform .3s var(--lk-suave), visibility .3s; }
 .lk-fija.lk-ver { visibility: visible; transform: none; }
 .lk-fija-precio { display: grid; line-height: 1.15; }
@@ -378,11 +349,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .lk-fija-precio small { font-size: 12px; color: var(--lk-claro); }
 .lk-fija .lk-btn { min-height: 48px; padding-inline: 20px; font-size: 16px; }
 
-/* ---------- tienda: barra de anuncios y aviso de cookies del tema (8/11, igual que en Axily) ----------
-   En el celu la barra naranja de Ipanema dejaba el tercer mensaje afuera de la pantalla: pasa a dos renglones centrados.
-   El aviso de cookies tapaba la primera pantalla: queda como una pastilla chica abajo a la izquierda (a la derecha está el
-   botón de WhatsApp), que aparece recién al bajar y se esconde mientras se ve el botón de compra (locknot.js).
-   En la vista previa no hay nada con estas clases */
 @media (max-width: 767px) {
   .navigation-bar-list:has(.navigation-bar-group-nav-icon-text-group) { overflow-x: visible; white-space: normal; }
   .navigation-bar-group-nav-icon-text-group { flex: 1 1 100%; min-width: 0; }
@@ -400,18 +366,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .js-notification-cookie-private .notification-accept-btn { margin: 0 0 0 10px !important; padding: 0 !important; min-height: 0 !important;
   font: 600 13px/1.3 var(--lk-texto) !important; color: var(--lk-naranja) !important; text-decoration: underline !important; }
 body:has(.lk-fija.lk-ver) .js-notification-cookie-private.notification-fixed-bottom { bottom: 96px !important; }
-/* botón flotante de WhatsApp de Tienda Nube: sube cuando aparece la barra de compra, así no tapa "Lo quiero" (como en Axily) */
+
 .btn-whatsapp { transition: bottom .4s var(--lk-suave), opacity .3s var(--lk-suave), visibility .3s; }
 body:has(.lk-fija.lk-ver) .btn-whatsapp { bottom: 96px !important; }
-/* 12/11 (usuario: "sí, hacelo"): en el celu el botón de WhatsApp tapaba la tarjeta "2 pares" del cuadro de compra.
-   Se esconde mientras ese cuadro (packs, color y talle, Comprar) está en pantalla y vuelve al bajar
-   (locknot.js pone la clase lk-wa-espera). En la compu no hace falta: no tapa nada */
+
 @media (max-width: 767px) {
   html.lk-wa-espera .btn-whatsapp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 }
 html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom { opacity: 0 !important; visibility: hidden !important; }
 
-/* ---------- aparece al llegar ---------- */
 .lk-js .lk-rev { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--lk-suave), transform .7s var(--lk-suave); }
 .lk-js .lk-rev.lk-ver { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -420,16 +383,15 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-js .lk-rev { opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- compu ---------- */
 @media (min-width: 900px) {
   .lk-nav { height: 68px; }
   .lk-nav-logo img { width: 168px; }
   .lk-nav-links { display: flex; }
   .lk-subnav { display: none; }
-  .lk-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); min-height: min(86vh, 820px); } /* 10/12: foto vertical; más angosta para que entre el nene entero */
+  .lk-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); min-height: min(86vh, 820px); } 
   .lk-hero-foto { order: 2; }
   .lk-hero-foto img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 45%; }
-  .lk-hero-zoom { left: auto; right: 6%; top: 36px; bottom: auto; width: 170px; } /* 10/12: arriba a la derecha, sobre la tribuna (abajo tapaba un botín) */
+  .lk-hero-zoom { left: auto; right: 6%; top: 36px; bottom: auto; width: 170px; } 
   .lk-hero-foto::after { inset: 0 auto 0 0; width: 26%; height: auto; background: linear-gradient(to right, var(--lk-verde), rgba(11, 43, 33, 0)); }
   .lk-hero-texto { align-content: center; justify-items: start; gap: 20px; margin: 0; padding: 56px 0 56px var(--lk-margen); z-index: 1; }
   .lk-hero-titulo { font-size: clamp(120px, 13.5vw, 196px); margin-right: -90px; }
@@ -471,7 +433,6 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-cierre { min-height: 640px; }
 }
 
-/* ---------- quiénes somos (7/11): la foto real de Octa y Bel al lado de su historia ---------- */
 .lk-quienes { display: grid; gap: 28px; align-items: center; }
 .lk-quienes-foto img { display: block; width: 100%; height: auto; }
 .lk-quienes-texto { display: grid; gap: 18px; align-content: start; }
@@ -479,14 +440,11 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-quienes { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
 }
 
-/* ---------- la gente que ata y las fotos finales (7/11) ----------
-   La tira usa .lk-combos: en el celu se desliza de costado; en la compu es un muro de 5 x 2.
-   Sin las fotos 02 y 03: camisetas del Barça con sponsors reales (se lee QATAR AIRWAYS), igual que en los anuncios. */
 .lk-atan-sec { padding: var(--lk-seccion) 0; }
 .lk-atan-en-sec { margin: clamp(40px, 7vw, 64px) calc(-1 * var(--lk-margen)) 0; }
 .lk-fotos img.lk-foto-arriba { object-position: center 30%; }
 .lk-nota { font-size: 14px; line-height: 1.35; color: var(--lk-claro); }
-/* el cierre con el festejo: en el celu la foto entera y el texto abajo; en la compu, texto a la izquierda y foto a la derecha */
+
 .lk-cierre-abajo { min-height: 0; align-content: start; }
 .lk-cierre-abajo img { position: static; height: auto; aspect-ratio: 4 / 4.4; object-position: center 22%; }
 .lk-cierre-abajo::after { display: none; }
@@ -496,9 +454,9 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-atan-sec .lk-atan { max-width: calc(1200px + 2 * var(--lk-margen)); margin: 0 auto; padding: 0 var(--lk-margen); }
   .lk-atan.lk-atan-en-sec { max-width: 1200px; margin: 64px auto 0; padding: 0; }
   .lk-atan .lk-combo figcaption { font-size: 14px; }
-  /* 10/12: "Va con cualquier botín" en la compu: las 6 en una fila centrada (antes se cortaba contra el borde derecho) */
+  
   .lk-combos-sec .lk-combos { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-columns: auto; gap: 14px; overflow: visible; max-width: calc(1200px + 2 * var(--lk-margen)); margin: 0 auto; padding: 0 var(--lk-margen); }
-  .lk-miniaturas { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; } /* 11/11: 9 fotos (las 4 con datos) */
+  .lk-miniaturas { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; } 
   .lk-miniaturas img.lk-foto-arriba { object-position: center 30%; }
   .lk-cierre-abajo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 720px; }
   .lk-cierre-abajo img { position: absolute; inset: 0 0 0 auto; width: 50%; height: 100%; aspect-ratio: auto; }
@@ -506,19 +464,13 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-cierre-abajo .lk-cierre-texto { grid-column: 1; align-content: center; margin: 0; padding: 56px 24px 56px max(var(--lk-margen), calc((100vw - 1200px) / 2)); background: none; }
 }
 
-/* ---------- Tienda Nube (Ipanema) ---------- */
-/* la ficha nativa (página de producto o producto destacado de la portada) queda oculta:
-   de ahí salen el precio, el stock y el formulario del carrito */
 .section-main-product, .section-featured-product, #single-product { display: none !important; }
-/* nuestras secciones "Personalizado" van pegadas, sin márgenes del tema */
+
 .section-custom-container:has(.lk), .section-custom-container:has(.lk) .custom-section-content { margin: 0 !important; padding: 0 !important; gap: 0 !important; }
 .section-custom-container:has(.lk) .code-block { width: 100%; }
-/* lugar para la barra fija de compra en el celu */
+
 @media (max-width: 959px) { body:has(.lk-fija) { padding-bottom: 84px; } }
 
-/* ---------- galería de la ficha (11/12, usuario: "cuando piquen el anuncio y abran el celular no se nota que tiene
-   más fotos"): flechas a los costados de la foto (la de la derecha late en naranja hasta que pasan a otra foto)
-   y, en el celu, las miniaturas abajo de la foto grande, en una tira que se desliza ---------- */
 .lk-fotos-marco { position: relative; }
 .lk-flecha { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgba(11, 43, 33, .62); color: var(--lk-blanco); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .25s var(--lk-suave), background-color .2s var(--lk-suave); }
 .lk-flecha svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -544,8 +496,6 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
   .lk-miniaturas img.lk-foto-arriba { object-position: center 30%; }
 }
 
-/* ---------- ficha (11/12, usuario: "falta un llamado a la acción al armado de equipo… un ayudín ni bien entran"):
-   tercera tarjeta debajo de los dos packs, a todo el ancho, que baja al armador del equipo ---------- */
 .lk-pack-equipo { grid-column: 1 / -1; margin-top: 8px; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 2px 12px; min-height: 0; padding: 14px 12px 12px; color: inherit; text-decoration: none; }
 .lk-pack-equipo-texto { display: grid; gap: 3px; min-width: 0; }
 .lk-pack-equipo-precio { display: grid; justify-items: end; gap: 2px; text-align: right; }
@@ -555,8 +505,6 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
 .lk-pack-equipo:hover .lk-pack-equipo-ir .lk-icono { transform: translateX(3px); }
 .lk-pack-equipo:focus-visible { outline: 3px solid var(--lk-naranja); outline-offset: 2px; }
 
-/* ---------- ficha (11/12, usuario: "¿y si quiere comprar 3 de distintos colores, o 4?"): sumar y sacar pares
-   debajo de "Color y talle de cada par", hasta 4; con 4, el atajo al equipo ---------- */
 .lk-pares-mas { display: flex; flex-wrap: wrap; gap: 8px; }
 .lk-mas-par, .lk-menos-par { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 14px; background: none; color: var(--lk-blanco); font: 600 15px/1.2 var(--lk-texto); cursor: pointer; transition: border-color .2s var(--lk-suave), background-color .2s var(--lk-suave); }
 .lk-mas-par { flex: 1 1 auto; border: 1px dashed var(--lk-naranja); }
@@ -568,18 +516,15 @@ html.lk-cookies-espera .js-notification-cookie-private.notification-fixed-bottom
 .lk-a-equipo { display: block; padding: 12px 14px; background: var(--lk-verde-2); font-size: 15px; line-height: 1.35; text-decoration: none; }
 .lk-a-equipo strong { color: var(--lk-naranja); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-/* ==================== PORTADA (17/12): jueguitos en bucle con "VOS JUGÁ." atrás del nene y de la pelota ====================
-   Las letras van adentro del video (05_videos/tanda_16-12/loop_web.py), que ya se apaga en el verde de la página en los bordes.
-   La foto de la banda es la de la fotógrafa, sin retoques (medios_portada.py): el pasto se apaga alrededor y --b es el ancho de la banda sola. */
-body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; } /* la línea finita del encabezado cortaba la cancha */
+body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; } 
 .lk-hero.lk-portada { display: block; min-height: 0; position: relative; overflow: hidden; overflow: clip; background: var(--lk-verde); color: var(--lk-blanco); --lk-baja: 0; --b: 26.8vw; }
-.lk-portada-lienzo { position: relative; width: 100%; aspect-ratio: 900 / 926; overflow: hidden; overflow: clip; } /* arriba se recortan 24 px del cuadro, que ya son verde liso */
+.lk-portada-lienzo { position: relative; width: 100%; aspect-ratio: 900 / 926; overflow: hidden; overflow: clip; } 
 .lk-portada-fondo { position: absolute; inset: 0; transform: translate3d(0, calc(var(--lk-baja) * 9%), 0); }
 .lk-portada-fondo picture { display: contents; }
 .lk-portada-poster, .lk-portada-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
 .lk-portada-video { opacity: 0; transition: opacity .5s var(--lk-suave); }
 .lk-portada-anda .lk-portada-video { opacity: 1; }
-/* el video corre un punto el color: el último tramo de cada borde termina en el verde exacto de la página */
+
 .lk-portada-lienzo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 3%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 2.5%); }
 
@@ -602,9 +547,8 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-portada-equipo .lk-icono { width: 20px; height: 20px; flex: none; color: var(--lk-naranja); transition: transform .25s var(--lk-suave); }
 .lk-portada-equipo:hover .lk-icono { transform: translateY(3px); }
 
-@media (max-width: 374px) { .lk-portada-equipo > span > * { display: block; } .lk-portada-equipo { gap: 14px; } } /* en dos renglones, con la flecha al lado */
+@media (max-width: 374px) { .lk-portada-equipo > span > * { display: block; } .lk-portada-equipo { gap: 14px; } } 
 
-/* ---------- celulares angostos (320 px): la foto sube al lado de la frase y los renglones del precio usan todo el ancho ---------- */
 @media (max-width: 359px) {
   .lk-hero.lk-portada { --b: 28vw; }
   .lk-portada-precio { display: contents; }
@@ -613,7 +557,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-portada-par, .lk-portada-pack { grid-column: 1 / -1; }
 }
 
-/* ---------- desde 700 px: el lienzo de la compu (1600 x 840) con el bloque debajo, en una fila: foto, precio y botón ---------- */
 @media (min-width: 700px) {
   .lk-hero.lk-portada { --b: clamp(112px, 15vw, 150px); }
   .lk-portada-lienzo { aspect-ratio: 1600 / 840; }
@@ -632,8 +575,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-portada-equipo > span > * { display: block; white-space: nowrap; }
 }
 
-/* ---------- compu: el bloque se apoya abajo de las letras. El lienzo entra entero en la pantalla, pegado a la derecha (a la izquierda ya es verde liso) ----------
-   --an: ancho del lienzo · las letras arrancan al 4,4% del lienzo */
 @media (min-width: 1200px) and (max-aspect-ratio: 39/20) and (min-height: 680px), (min-width: 1000px) and (max-aspect-ratio: 39/20) and (min-height: 680px) and (max-height: 899px) {
   .lk-hero.lk-portada { --an: min(100vw, 1920px, calc((100vh - 142px) * 1.905)); --b: calc(var(--an) * .09); --hueco: calc(var(--an) * .02); }
   .lk-portada-lienzo { width: min(100%, var(--an)); margin-left: auto; }
@@ -646,13 +587,11 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-portada-par, .lk-portada-pack { font-size: clamp(14px, calc(var(--an) * .0113), 19px); }
 }
 
-/* tablets acostadas: el lienzo es chico y el bloque necesita unos píxeles más abajo */
 @media (min-width: 1000px) and (max-width: 1199px) and (max-aspect-ratio: 39/20) and (min-height: 680px) and (max-height: 899px) {
   .lk-hero.lk-portada { --an: min(100vw, calc((100vh - 162px) * 1.905)); padding-bottom: 20px; }
   .lk-portada-compra { bottom: 10px; }
 }
 
-/* ---------- pantallas bajas y anchas (notebooks): el bloque a la izquierda y el lienzo a la derecha, así el botón siempre se ve ---------- */
 @media (min-width: 1000px) and (min-aspect-ratio: 39/20), (min-width: 1000px) and (max-height: 679px) {
   .lk-hero.lk-portada { --an: min(calc(100vw - var(--lk-margen) - 280px), calc((100vh - 142px) * 1.905), 1920px); --b: clamp(110px, 25vh, 290px); }
   .lk-portada-lienzo { width: var(--an); margin-left: auto; }
@@ -663,10 +602,9 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-portada-ir { padding-top: 10px; }
 }
 
-/* ---------- barra naranja en el celu: un mensaje por vez, en un solo renglón (la portada gana 40 px) ---------- */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .section-navigation-bar .navigation-bar { --navbar-mobile-px: 8px !important; }
-  .navigation-bar-group.navigation-bar-group-nav-icon-text-group { padding-left: 12px !important; padding-right: 12px !important; } /* con los 32 px del tema, a 320 px se comía el final de "sin interés" */
+  .navigation-bar-group.navigation-bar-group-nav-icon-text-group { padding-left: 12px !important; padding-right: 12px !important; } 
   .navigation-bar-group-nav-icon-text-group .navigation-bar-block { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; }
   .navigation-bar-group-nav-icon-text-group .navigation-bar-item { grid-area: 1 / 1; justify-self: center; opacity: 0; animation: lk-rota 10.5s var(--lk-suave) infinite; }
   .navigation-bar-group-nav-icon-text-group .navigation-bar-item:nth-child(1) { animation-delay: -.35s; }
@@ -681,13 +619,11 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   100% { opacity: 0; transform: translateY(-70%); }
 }
 
-/* ==================== "ESTE SE DESATA. ESTE NO." (17/12) ====================
-   El lienzo tiene siempre la misma proporción y todo se mide contra su ancho (--w): la foto, las letras y las flechas crecen juntas. */
-.lk-desata { position: relative; container-type: inline-size; padding-top: clamp(40px, 11vw, 72px); background: var(--lk-verde); color: var(--lk-blanco); box-shadow: 0 1px 0 var(--lk-verde); overflow: hidden; overflow: clip; } /* la sombra de 1 px tapa una rayita clara que quedaba en la junta con la sección de abajo */
+.lk-desata { position: relative; container-type: inline-size; padding-top: clamp(40px, 11vw, 72px); background: var(--lk-verde); color: var(--lk-blanco); box-shadow: 0 1px 0 var(--lk-verde); overflow: hidden; overflow: clip; } 
 .lk-desata-lienzo { --w: 100vw; position: relative; width: var(--w); aspect-ratio: 1080 / 1440; }
 .lk-desata-lienzo picture { display: contents; }
 .lk-desata-foto { position: absolute; right: 0; bottom: 0; width: 100%; max-width: none; height: auto; }
-/* los bordes de la foto terminan en el verde exacto de la página */
+
 .lk-desata-lienzo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62.5%; pointer-events: none;
   background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 7%), linear-gradient(to top, var(--lk-verde), rgba(11, 43, 33, 0) 5%); }
 .lk-desata-flechas { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--lk-blanco); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
@@ -702,7 +638,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-desata-linea strong { color: var(--lk-naranja); font-weight: 600; }
 @supports (width: 1cqw) { .lk-desata-lienzo { --w: 100cqw; } }
 
-/* entra en dos tiempos: primero el problema con su flecha, después la banda con la suya */
 .lk-desata-t1, .lk-desata-t2 { transition: opacity .5s var(--lk-suave), transform .6s var(--lk-suave); }
 .lk-desata-flechas path { stroke-dasharray: 1 1.2; transition: stroke-dashoffset .6s var(--lk-suave), opacity .01s linear; }
 .lk-desata-flechas path + path { transition-duration: .25s, .01s; }
@@ -715,7 +650,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-desata-espera .lk-desata-t1, .lk-desata-espera .lk-desata-t2 { opacity: 0; transform: translateY(.16em); }
 .lk-desata-espera .lk-desata-flechas path { stroke-dashoffset: 1.05; opacity: 0; }
 
-/* compu: lienzo ancho pegado al borde derecho de la pantalla; el título cae en la línea de los textos de toda la página */
 @media (min-width: 700px) {
   .lk-desata { padding-top: 0; }
   .lk-desata-lienzo { --w: calc((100vw - max(var(--lk-margen), (100vw - 1200px) / 2)) / .9167); left: 100%; transform: translateX(-100%); aspect-ratio: 1800 / 1000; }
@@ -733,9 +667,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 
 @media (prefers-reduced-motion: reduce) { .lk-desata-t1, .lk-desata-t2, .lk-desata-flechas path { transition: none; } }
 
-/* ==================== "SE PONE EN 5 SEGUNDOS." (17/12) ====================
-   El reloj está adentro del video, atrás de las manos. Celu: la toma a sangre y los pasos debajo. Compu: la toma pegada al borde izquierdo (un corte más ancho, con las
-   piernas fundidas a la derecha) y, al lado, el título y los pasos. */
 .lk-como { --t: 100vw; position: relative; container-type: inline-size; padding: clamp(56px, 15vw, 96px) 0 clamp(52px, 13vw, 88px); background: var(--lk-verde); color: var(--lk-blanco); box-shadow: 0 1px 0 var(--lk-verde); overflow: hidden; overflow: clip; }
 .lk-como-cabeza { position: relative; z-index: 2; padding: 0 5%; }
 .lk-como-titulo { margin-left: -.02em; font-family: var(--lk-titulos); font-weight: 900; font-size: 10.37vw; line-height: .9; letter-spacing: -.014em; text-transform: uppercase; white-space: nowrap; }
@@ -746,7 +677,7 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-como-foto, .lk-como-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .lk-como-video { opacity: 0; transition: opacity .35s var(--lk-suave); }
 .lk-como-anda .lk-como-video { opacity: 1; }
-/* los bordes terminan en el verde exacto de la página (el video corre un punto el color) */
+
 .lk-como-toma::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 5%); }
 
 .lk-como-abajo { position: relative; z-index: 2; padding: 0 5%; }
@@ -756,12 +687,11 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-como-paso button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 0; text-align: left; color: var(--lk-blanco); transition: color .25s var(--lk-suave); }
 .lk-como-paso b { flex: 0 0 .68em; padding-top: .14em; font: 900 34px/1 var(--lk-titulos); color: var(--lk-naranja); transition: color .25s var(--lk-suave); }
 .lk-como-paso span { font-size: clamp(17px, 4.7vw, 20px); line-height: 1.25; font-weight: 500; }
-/* mientras corre, se enciende el paso que toca; los otros bajan apenas y se siguen leyendo */
+
 .lk-como-anda .lk-como-paso:not(.lk-va) button { color: var(--lk-claro); }
 .lk-como-anda .lk-como-paso:not(.lk-va) b { color: var(--lk-claro); }
 @media (hover: hover) { .lk-como-paso button:hover, .lk-como-anda .lk-como-paso:not(.lk-va) button:hover { color: var(--lk-naranja); } }
 
-/* pausa: en el celu, un círculo sobre la esquina de la toma; en la compu, con su palabra debajo de los pasos */
 .lk-como-pausa { position: absolute; right: 4%; bottom: calc(100% + 10px); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(11, 43, 33, .72); color: var(--lk-blanco); transition: color .25s var(--lk-suave); }
 .lk-como-pausa span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lk-como-seguir { fill: currentColor; }
@@ -790,16 +720,13 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 }
 @media (prefers-reduced-motion: reduce) { .lk-como-video, .lk-como-paso button, .lk-como-paso b { transition: none; } }
 
-/* ==================== "MIRÁ CÓMO QUEDA" (17/12) ====================
-   Las fotos de cancha de hoy, enteras: salen del verde, con el nombre del color enorme arriba. En la compu la pierna pasa por el medio del nombre.
-   --lk-u es el 1 % del ancho de la escena (con un tope): la composición es la misma en todas las pantallas. */
 .lk-probador, .lk-juego, .lk-cierre-capas { --lk-ancho: 1vw; --lk-mov: 0; container-type: inline-size; }
 @supports (width: 1cqw) { .lk-probador, .lk-juego, .lk-cierre-capas { --lk-ancho: 1cqw; } }
 .lk-probador { --lk-u: min(var(--lk-ancho), 6.4px); --lk-tono-ficha: var(--lk-blanco); position: relative; padding: 0 0 56px; background: var(--lk-verde); color: var(--lk-blanco); overflow: hidden; overflow: clip; }
 
 .lk-prob-escena { position: relative; width: calc(var(--lk-u) * 100); margin: 0 auto; padding-top: 20px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .lk-prob-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
-/* cada foto viene con el botín un poco corrido: --lk-x y --lk-y ponen el logo de las siete en el mismo lugar, para que al cambiar parezca una sola escena */
+
 .lk-prob-toma { --lk-x: .6%; --lk-y: -.5%; position: absolute; inset: 0; transform: translate(var(--lk-x), var(--lk-y)) scale(1.05); }
 .lk-prob-toma[data-color="negra"] { --lk-x: -.2%; --lk-y: .4%; }
 .lk-prob-toma[data-color="azul"] { --lk-x: -2%; --lk-y: -.2%; }
@@ -813,7 +740,7 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-prob-adelante { display: none; }
 
 .lk-prob-titulo { position: absolute; z-index: 3; left: 0; right: 0; top: 42px; font: 900 calc(var(--lk-u) * 9.64)/1 var(--lk-titulos); letter-spacing: -.02em; text-align: center; text-transform: uppercase; white-space: nowrap; }
-/* el nombre del color. --lk-letra: el cuerpo que lo hace tan ancho como los botones (90 %); los cortos tienen un tope, para que no bajen hasta la banda */
+
 .lk-prob-palabra { --lk-letra: 20; position: absolute; z-index: 2; left: 0; right: 0; top: calc(50px + var(--lk-u) * 8.8); height: .74em; overflow: hidden; overflow: clip; transform: translateY(calc(var(--lk-mov) * var(--lk-u) * -1)); font: 900 calc(var(--lk-letra) * var(--lk-u))/1 var(--lk-titulos); letter-spacing: -.025em; text-align: center; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 .lk-prob-palabra i { display: inline-block; position: relative; top: -.04em; font-style: normal; }
 .lk-prob-palabra[data-color="negra"], .lk-prob-palabra[data-color="fucsia"] { --lk-letra: 27.7; }
@@ -835,8 +762,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-prob-pack { margin-top: 2px; font-size: clamp(14px, 3.75vw, 16px); line-height: 1.3; font-weight: 600; text-wrap: balance; }
 .lk-prob-pack span { white-space: nowrap; }
 
-/* de tablet para arriba la foto es más angosta que la pantalla: la cancha se funde en el verde también a los costados y el botín queda entero
-   (.lk-prob-adelante: el botín y la pierna de esa misma foto, sin retocar; medios_probador_foto.py). El degradé de arriba va igual en las dos capas. */
 @media (min-width: 641px) {
   .lk-prob-foto { overflow: visible; }
   .lk-prob-foto::after { display: none; }
@@ -847,8 +772,7 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-prob-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 40px; align-items: end; }
   .lk-prob-panel .lk-btn { grid-column: 1 / -1; }
 }
-/* compu: la foto al medio con el nombre de punta a punta por atrás de la pierna, el título a la izquierda y los colores a la derecha.
-   El nombre va partido en dos y cada parte termina apenas detrás de la pierna (--lk-a y --lk-b, medidos en cada foto): se leen todas las letras. */
+
 @media (min-width: 900px) {
   .lk-probador { --lk-u: min(var(--lk-ancho), 16.4px); padding: 0; }
   .lk-prob-escena { width: auto; height: max(calc(var(--lk-u) * 57), 620px); padding: 0; overflow: hidden; cursor: grab; }
@@ -877,8 +801,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-prob-monto s { flex-basis: 100%; }
 }
 
-/* ---------- APAGADA: el botín sin fondo (color-<id>-{560,900}.webp) adelante del nombre, con un fondo distinto por color ----------
-   Se prende sumando la clase lk-probador-recorte a la sección, cuando haya fotos reales de las siete bandas. */
 .lk-probador-recorte { --lk-fondo: #0B2B21; background: var(--lk-fondo); transition: background-color .6s var(--lk-suave), color .4s var(--lk-suave); }
 .lk-probador-recorte[data-color="negra"] { --lk-fondo: #979DA2; --lk-tono-ficha: var(--lk-verde); color: var(--lk-verde); }
 .lk-probador-recorte[data-color="azul"] { --lk-fondo: #06184A; }
@@ -911,9 +833,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-probador-recorte .lk-prob-panel { top: calc(var(--lk-u) * 5); bottom: auto; margin: 0; }
 }
 
-/* ==================== "EN LA CANCHA" (17/12) ====================
-   Fotos reales de la fotógrafa, sin recolorear. La primera sale del verde, con el título por detrás de la pierna y de la pelota
-   (medios_cancha_cierre.py: las dos capas son la misma foto); abajo, las otras tres en tamaños distintos. Cada foto lleva a la ficha en ese color. */
 .lk-juego { --lk-u: var(--lk-ancho); padding: 8px 0 var(--lk-seccion); background: var(--lk-verde); color: var(--lk-blanco); overflow: hidden; overflow: clip; }
 .lk-juego-escena { position: relative; width: calc(var(--lk-u) * 100); height: calc(var(--lk-u) * 89.4); margin: 0 auto; }
 .lk-juego-foto { position: absolute; inset: 0; pointer-events: none; }
@@ -944,8 +863,6 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-juego-texto { padding: 0 0 24px; font-size: clamp(18px, calc(var(--lk-u) * 1.95), 34px); }
 }
 
-/* ==================== LOS DOS CIERRES (17/12) ====================
-   Foto real, título (texto) en el medio y, adelante, el chico o los botines de esa misma foto. Todo medido en --lk-u: la composición es la misma en todos los anchos. */
 .lk-cierre-capas { --lk-u: var(--lk-ancho); display: block; min-height: 0; }
 .lk-cierre-capas::after { display: none; }
 .lk-cierre-escena { position: relative; height: calc(var(--lk-u) * 122); overflow: hidden; overflow: clip; }
@@ -982,20 +899,15 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
   .lk-cierre-juga .lk-btn { position: absolute; left: calc(var(--lk-u) * 61); top: calc(var(--lk-u) * 33); margin: 0; }
 }
 
-/* ---------- 17/12 · Ficha, arriba: galería + compra + barra fija ----------
-   Las fotos (medios_galeria.py) ya traen los bordes en #0B2B21: acá solo se funden con la página, sin marcos.
-   La compra va sin cajas: lo elegido se pinta de blanco y el naranja queda para "Comprar" y las promos. */
-
-/* ---------- galería ---------- */
 .lk-pdp .lk-galeria { z-index: 0; }
 .lk-pdp .lk-fotos { overscroll-behavior-x: contain; }
 .lk-pdp .lk-fotos > * { width: 100%; aspect-ratio: 1; scroll-snap-align: start; scroll-snap-stop: always; }
 .lk-pdp .lk-fotos > img { object-fit: cover; object-position: center; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3.5%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 3.5%, #000 88%, transparent); }
-.lk-pdp .lk-fotos > img.lk-foto-entera { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }      /* arriba ya vienen fundidas: así no se apagan las tildes */
-.lk-pdp .lk-fotos > img.lk-foto-color { object-position: 50% 70%; }      /* vienen en 4:5: con este corte entran la banda y la punta en los 7 colores */
+.lk-pdp .lk-fotos > img.lk-foto-entera { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }      
+.lk-pdp .lk-fotos > img.lk-foto-color { object-position: 50% 70%; }      
 .lk-foto-video { position: relative; overflow: hidden; container-type: inline-size; }
 .lk-foto-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.lk-foto-video::before, .lk-foto-video::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 3%; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0)); pointer-events: none; }      /* el H.264 corre apenas el verde: el borde se tapa con el de la página */
+.lk-foto-video::before, .lk-foto-video::after { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 3%; background: linear-gradient(to bottom, var(--lk-verde), rgba(11, 43, 33, 0)); pointer-events: none; }      
 .lk-foto-video::after { inset: auto 0 0; z-index: 0; height: 24%; background: linear-gradient(to top, var(--lk-verde) 62%, rgba(11, 43, 33, 0)); }
 .lk-foto-video p { position: absolute; inset: auto 0 5%; z-index: 1; padding: 0 12px; font-size: 16px; font-size: clamp(15px, 3.1cqw, 20px); font-weight: 500; line-height: 1.25; text-align: center; }
 .lk-foto-video strong { display: block; margin-bottom: .18em; font: 900 25px/1 var(--lk-titulos); font-size: 6.9cqw; letter-spacing: -.012em; text-transform: uppercase; white-space: nowrap; }
@@ -1003,14 +915,11 @@ body:has(.lk-portada) .head-main { border-bottom-color: transparent !important; 
 .lk-foto-video.lk-en-pasos span { color: rgba(255, 255, 255, .55); }
 .lk-foto-video.lk-en-pasos span.lk-paso-ahora { color: var(--lk-blanco); }
 
-/* el contador va debajo de la flecha: arriba a la derecha tapaba el texto de las fotos */
 .lk-pdp .lk-contador { z-index: 2; top: calc(50% + 30px); right: 10px; width: 44px; padding: 2px 0 1px; border-radius: 12px; background: rgba(11, 43, 33, .62); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; letter-spacing: -.02em; text-align: center; white-space: nowrap; pointer-events: none; }
 html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-pdp .lk-miniaturas button { position: relative; }
 .lk-mini-video::after { content: ""; position: absolute; left: 50%; top: 50%; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: var(--lk-blanco); transform: translate(-38%, -50%); filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .6)); pointer-events: none; }
 
-/* celu: el cuadro es más bajo que 1:1, para que la foto, el precio y los packs entren en la primera pantalla (390 x 664).
-   Las fotos que no se pueden cortar van enteras, al medio, y se funden con el verde a los costados */
 @media (max-width: 560.98px) {
   .lk-pdp .lk-fotos > * { aspect-ratio: 39 / 34; }
   .lk-pdp .lk-fotos > img:first-child { object-position: 50% 0; }
@@ -1027,13 +936,12 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-pdp .lk-miniaturas button { opacity: .62; }
   .lk-pdp .lk-miniaturas button[aria-current="true"] { opacity: 1; }
 }
-/* tablet: la foto va al medio y se funde también a los costados */
+
 @media (min-width: 561px) {
   .lk-pdp .lk-fotos-marco { overflow: hidden; }
   .lk-pdp .lk-fotos { -webkit-mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent); mask-image: linear-gradient(to right, transparent, #000 3.5%, #000 96.5%, transparent); }
 }
 
-/* ---------- compra ---------- */
 .lk-pdp .lk-compra { gap: 18px; padding: 14px var(--lk-margen) 44px; }
 .lk-pdp .lk-compra-cabeza { gap: 5px; }
 .lk-pdp .lk-sobre { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--lk-claro); }
@@ -1041,11 +949,10 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-pdp .lk-precio { gap: 3px 9px; align-items: baseline; }
 .lk-pdp .lk-precio b { font-size: clamp(32px, 9.4vw, 44px); letter-spacing: -.015em; }
 .lk-pdp .lk-precio .lk-precio-lista { font-size: 17px; }
-.lk-pdp .lk-precio .lk-precio-pack { display: none; }      /* "2 pares $67.830" ya se lee en su tarjeta y en el total */
+.lk-pdp .lk-precio .lk-precio-pack { display: none; }      
 .lk-pdp .lk-eleccion { gap: 9px; }
 .lk-pdp .lk-eleccion legend, .lk-pdp .lk-eleccion-titulo { margin: 0; font-size: 16px; line-height: 1.25; }
 
-/* ¿cuántos pares?: un solo control de tres partes */
 .lk-pdp .lk-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding-top: 12px; }
 .lk-pdp .lk-pack { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 3px; min-height: 88px; margin: 0; padding: 15px 4px 9px; border: 0; background: var(--lk-verde-2); text-align: center; transition: background-color .22s var(--lk-suave), color .22s var(--lk-suave); }
 .lk-pdp .lk-pack-equipo { grid-column: auto; color: var(--lk-blanco); }
@@ -1061,7 +968,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-cp-ahorro { font-size: 15px; line-height: 1.35; color: var(--lk-claro); }
 .lk-cp-ahorro b { font-weight: 600; color: var(--lk-blanco); }
 
-/* color y talle: la foto de la banda de ese color, el talle con su número al lado y los colores abajo */
 .lk-cp-titulo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .lk-pdp .lk-link { justify-self: end; min-height: 44px; margin-block: -10px; font-size: 15px; color: var(--lk-claro); white-space: nowrap; }
 .lk-pdp .lk-pares { gap: 0; }
@@ -1093,7 +999,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 }
 .lk-pdp .lk-a-equipo { padding: 0 0 12px; background: none; }
 
-/* total y botón */
 .lk-cp-pagar { display: grid; gap: 12px; }
 .lk-pdp .lk-total { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3px 14px; }
 .lk-pdp .lk-total .lk-total-rotulo { grid-column: 1 / -1; font-size: 15px; line-height: 1.3; text-align: left; color: var(--lk-claro); }
@@ -1103,7 +1008,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-pdp .lk-compra .lk-btn { min-height: 60px; font-size: 22px; }
 .lk-pdp .lk-nota { font-size: 14px; }
 
-/* envío, cuotas y cambios: una línea fina */
 .lk-pdp .lk-tranqui { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding-top: 16px; border-top: 1px solid var(--lk-hilo-claro); }
 .lk-pdp .lk-tranqui li { display: grid; align-content: start; justify-items: start; gap: 7px; padding: 0 8px; }
 .lk-pdp .lk-tranqui li:first-child { padding-left: 0; }
@@ -1111,14 +1015,13 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-pdp .lk-tranqui li:last-child { padding-right: 0; }
 .lk-pdp .lk-tranqui .lk-icono { width: 24px; height: 24px; stroke-width: 1.8; }
 
-/* celu angosto: los colores van a todo el ancho */
 @media (max-width: 359.98px) {
   .lk-pdp .lk-par { grid-template-columns: 56px minmax(0, 1fr); gap: 0 10px; }
   .lk-par-foto { grid-row: auto; width: 56px; height: 56px; }
   .lk-pdp .lk-par .lk-fichas { grid-column: 1 / -1; }
   .lk-pdp .lk-seg label { min-width: 76px; padding-inline: 2px; }
 }
-/* celu: de la foto al precio y a los packs, sin nada en el medio */
+
 @media (max-width: 560.98px) {
   .lk-pdp .lk-compra { gap: 16px; padding-top: 7px; }
   .lk-pdp .lk-compra-cabeza { gap: 2px; margin-bottom: -5px; }
@@ -1130,7 +1033,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-pdp .lk-compra { width: 100%; max-width: calc(560px + 2 * var(--lk-margen)); margin-inline: auto; }
 }
 
-/* ---------- compu: las dos columnas entran en la primera pantalla ---------- */
 @media (min-width: 900px) {
   .lk-pdp { gap: clamp(36px, 4.4vw, 64px); padding-top: 22px; }
   .lk-pdp .lk-miniaturas { margin-top: 4px; padding-inline: 2.2%; }
@@ -1149,7 +1051,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-pdp .lk-total b { font-size: 42px; }
 }
 
-/* ---------- barra fija ---------- */
 .lk-fija { gap: 16px; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); border-top: 0; box-shadow: 0 -1px 0 var(--lk-hilo-claro), 0 -18px 30px -18px rgba(0, 0, 0, .55); }
 .lk-fija .lk-fija-precio { min-width: 0; }
 .lk-fija .lk-fija-precio b { font-size: 25px; letter-spacing: -.015em; }
@@ -1159,14 +1060,11 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 
 @media (prefers-reduced-motion: reduce) { .lk-foto-video span { transition: none; } }
 
-/* ==================== LA FICHA, DE LA MITAD PARA ABAJO (17/12) ====================
-   Partido · Silicona · Doble nudo · Combos · Talles · Preguntas. Todo se mide contra el ancho de la sección: --u es un 1 %. */
 .lk-partidazo, .lk-silicona, .lk-doble, .lk-duos-sec, .lk-talle-sec, .lk-dudas { --u: 1vw; --lado: max(5vw, calc((100vw - 1200px) / 2)); container-type: inline-size; position: relative; overflow: hidden; overflow: clip; }
 @supports (width: 1cqw) { .lk-partidazo, .lk-silicona, .lk-doble, .lk-duos-sec, .lk-talle-sec, .lk-dudas { --u: 1cqw; --lado: max(5cqw, calc((100cqw - 1200px) / 2)); } }
 .lk-partidazo, .lk-silicona, .lk-duos-sec, .lk-talle-sec { background: var(--lk-verde); color: var(--lk-blanco); }
 .lk-partidazo-titulo, .lk-partidazo-remate, .lk-silicona-titulo, .lk-doble-cita, .lk-duos-titulo, .lk-talle-titulo, .lk-dudas-titulo { font-family: var(--lk-titulos); font-weight: 900; letter-spacing: -.016em; text-transform: uppercase; }
 
-/* ---------- El partido de siempre: solo letras, cuatro jugadas sobre la línea de cal ---------- */
 .lk-partidazo { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(44px, calc(var(--u) * 12), 104px); }
 .lk-partidazo-cabeza { padding: 0 var(--lado); }
 .lk-partidazo-hora { font-size: 17px; line-height: 1.2; font-weight: 500; color: var(--lk-claro); }
@@ -1190,7 +1088,7 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-partidazo-remate em { display: block; margin-left: -.03em; font-style: normal; }
 .lk-partidazo-remate em span { display: block; white-space: nowrap; color: var(--lk-naranja); }
 .lk-partidazo-remate em span:first-child { color: var(--lk-blanco); }
-/* al entrar: la línea se traza y el grito pasa por atrás */
+
 .lk-js .lk-jugada.lk-rev:not(.lk-ver)::before { transform: scaleX(0); }
 .lk-js .lk-grito.lk-rev { opacity: 1; transform: none; }
 .lk-grito > span { transition: transform 1.1s var(--lk-suave) .35s; }
@@ -1222,7 +1120,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-partidazo-remate em span { display: inline; }
 }
 
-/* ---------- Silicona finita y ancha: la palabra va entre el pasto y la banda ---------- */
 .lk-silicona { padding-top: clamp(40px, calc(var(--u) * 9), 72px); padding-bottom: clamp(28px, calc(var(--u) * 8), 72px); }
 .lk-silicona-poster { position: relative; aspect-ratio: 900 / 1480; }
 .lk-silicona-cancha { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
@@ -1242,7 +1139,7 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-silicona-dos img { width: 100%; height: auto; }
 .lk-silicona-dos p { font-size: 17px; line-height: 1.34; color: var(--lk-claro); text-wrap: pretty; }
 .lk-silicona-dos b { display: block; margin-bottom: 4px; font-size: clamp(22px, calc(var(--u) * 6.2), 28px); line-height: 1.08; font-weight: 600; color: var(--lk-blanco); }
-/* al entrar: la palabra sube desde atrás de la banda y la medida se abre desde el medio */
+
 .lk-silicona-titulo em { transition: transform .75s var(--lk-suave) .15s; }
 .lk-js .lk-silicona-poster.lk-rev { transform: none; }
 .lk-js .lk-silicona-poster.lk-rev:not(.lk-ver) .lk-silicona-titulo em { transform: translate(-50%, 34%); }
@@ -1265,7 +1162,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-silicona-dos b { margin-bottom: .2em; font-size: clamp(22px, calc(var(--u) * 2.3), 42px); letter-spacing: -.01em; }
 }
 
-/* ---------- "Yo le hago doble nudo y listo": el respiro claro, con la tabla ---------- */
 .lk-doble { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(56px, calc(var(--u) * 15), 112px); background: var(--lk-crema); color: var(--lk-verde); }
 .lk-doble-ancho { padding: 0 var(--lado); }
 .lk-doble-cita { margin-left: -.02em; font-size: calc(var(--u) * 14.4); line-height: .92; }
@@ -1303,7 +1199,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-versus-tabla .lk-versus-lk { width: 28%; }
 }
 
-/* ---------- Va con cualquier botín: en el celu se desliza; en la compu, un mural de dos filas ---------- */
 .lk-duos-sec { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(28px, calc(var(--u) * 8), 64px); }
 .lk-duos-titulo { padding: 0 5%; margin-left: -.02em; font-size: calc(var(--u) * 15.2); line-height: .95; }
 .lk-duos-titulo span, .lk-duos-titulo em { display: block; font-style: normal; }
@@ -1328,7 +1223,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-duo figcaption b { display: inline; white-space: nowrap; }
 }
 
-/* ---------- Guía de talles: se toca el número y se prende la banda que va ---------- */
 .lk-talle-sec { padding: clamp(44px, calc(var(--u) * 13), 104px) 0 clamp(52px, calc(var(--u) * 15), 112px); }
 .lk-talle-titulo { position: relative; z-index: 1; padding: 0 5%; margin-left: -.03em; font-size: calc(var(--u) * 17); line-height: .9; }
 .lk-talle-titulo span { display: block; white-space: nowrap; }
@@ -1356,7 +1250,7 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-talle-numeros button:hover { background: var(--lk-verde-2); }
 .lk-talle-numeros button[aria-pressed="true"] { position: relative; background: var(--lk-naranja); border-color: var(--lk-naranja); color: var(--lk-verde); }
 .lk-talle-numeros button:focus-visible { position: relative; z-index: 1; }
-/* los números los agrega la tienda al final: el orden deja los primeros 13 (hasta el 30) con el chico */
+
 .lk-talle-numeros button { order: 1; }
 .lk-talle-grupo-g { order: 2; }
 .lk-talle-numeros button:nth-of-type(n + 14) { order: 3; }
@@ -1383,7 +1277,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-talle-resultado button:not([hidden]) { grid-area: 1 / 2; align-self: center; margin: 0; }
 }
 
-/* ---------- Preguntas frecuentes: el segundo respiro claro ---------- */
 .lk-dudas { padding: clamp(52px, calc(var(--u) * 15), 112px) 0 clamp(52px, calc(var(--u) * 15), 112px); background: var(--lk-crema); color: var(--lk-verde); }
 .lk-dudas-ancho { padding: 0 var(--lado); }
 .lk-dudas-titulo { margin-left: -.02em; font-size: calc(var(--u) * 13.8); line-height: .92; }
@@ -1413,24 +1306,18 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
   .lk-jugada::before, .lk-grito > span, .lk-silicona-titulo em, .lk-silicona-cota::before, .lk-silicona-cota::after, .lk-talle-foto img, .lk-talle-rotulo, .lk-duda summary::before, .lk-duda summary::after { transition: none !important; }
 }
 
+.lk-sec.lk-eq { position: relative; padding: 0; box-shadow: 0 0 0 1px var(--lk-verde); }       
 
-/* ==================== ARMÁ EL EQUIPO (17/12): la ronda real con el texto de cal y un armador de un toque ====================
-   La foto trae los bordes fundidos al verde (medios_equipo.py); el degradé de encima los termina en el color exacto.
-   El armador lo escribe 10-tienda.js adentro de [data-lk-pizarra]. */
-.lk-sec.lk-eq { position: relative; padding: 0; box-shadow: 0 0 0 1px var(--lk-verde); }       /* la sombra de 1 px tapa la línea clara que deja el redondeo entre secciones */
-
-/* ---------- la ronda ---------- */
 .lk-eq-ronda { position: relative; overflow: hidden; overflow: clip; background: var(--lk-verde); }
 .lk-eq-ronda picture { display: contents; }
 .lk-eq-ronda img { width: 100%; max-width: none; height: auto; aspect-ratio: 900 / 1100; object-fit: cover; object-position: 50% 42%; }
 .lk-eq-ronda::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 5%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%); }
-/* se prende el reflector: con JavaScript la foto espera a oscuras y se ilumina cuando aparece */
+
 .lk-eq-ronda::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--lk-verde); opacity: 0; }
 .lk-eq-ronda.lk-eq-apagada::before { opacity: .74; }
 .lk-eq-ronda.lk-eq-prendida::before { animation: lk-reflector .85s linear both; }
 @keyframes lk-reflector { 0% { opacity: .74; } 16% { opacity: .34; } 26% { opacity: .62; } 46% { opacity: .16; } 100% { opacity: 0; } }
 
-/* ---------- el armador ---------- */
 .lk-eq-armador { position: relative; display: grid; gap: 26px; margin-top: -18px; padding: 0 var(--lk-margen) var(--lk-seccion); min-width: 0; }
 .lk-eq-sin-js { font-size: 18px; line-height: 1.4; }
 .lk-eq-sin-js a { color: var(--lk-naranja); font-weight: 600; }
@@ -1440,13 +1327,12 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-ayuda { font-size: 15px; line-height: 1.35; color: var(--lk-claro); }
 .lk-eq-ayuda b { color: var(--lk-blanco); font-weight: 600; }
 
-/* cuántos son */
 .lk-eq-cuantos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 .lk-eq-tam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--lk-verde-2); }
 .lk-eq-tam button, .lk-eq-cont output { font: 900 24px/1 var(--lk-titulos); padding-top: .16em; }
 .lk-eq-tam button { min-height: 54px; color: var(--lk-blanco); transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
 .lk-eq-tam button:hover { background: #1C4A3B; }
-/* lo elegido va siempre en crema: el naranja queda para comprar */
+
 .lk-eq-tam button[aria-pressed="true"], .lk-eq-surtidos[aria-pressed="true"] { background: var(--lk-crema); color: var(--lk-verde); }
 .lk-eq-cont { display: grid; grid-template-columns: 46px 34px 46px; align-items: stretch; background: var(--lk-verde-2); }
 .lk-eq-cont button { display: grid; place-items: center; min-height: 54px; font: 500 26px/1 var(--lk-texto); color: var(--lk-blanco); transition: background-color .2s var(--lk-suave); }
@@ -1454,7 +1340,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-cont button:disabled { color: rgba(255, 255, 255, .3); cursor: default; }
 .lk-eq-cont output { display: grid; place-items: center; }
 
-/* de qué color: las 7 bandas reales, un toque y van todos iguales */
 .lk-eq-tira { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 -4px; }
 .lk-eq-tira button { position: relative; display: grid; place-items: center; min-height: 48px; padding: 3px 2px 9px; }
 .lk-eq-tira img { width: 100%; max-width: 92px; height: auto; transition: transform .35s var(--lk-estira, cubic-bezier(.3, 1.9, .5, 1)), opacity .2s var(--lk-suave); }
@@ -1465,7 +1350,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-surtidos { min-height: 46px; padding: .12em 16px 0; background: var(--lk-verde-2); color: var(--lk-blanco); font: 600 16px/1 var(--lk-texto); transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
 .lk-eq-surtidos:hover { background: #1C4A3B; }
 
-/* chico o grande: el mismo control para todos y para cada jugador */
 .lk-eq-talle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--lk-verde-2); }
 .lk-eq-talle button, .lk-eq-talle label { position: relative; display: grid; place-items: center; min-height: 46px; padding: 0 14px; color: var(--lk-claro); font: 500 16px/1 var(--lk-texto); cursor: pointer; transition: background-color .2s var(--lk-suave), color .2s var(--lk-suave); }
 .lk-eq-talle button:hover, .lk-eq-talle label:hover { color: var(--lk-blanco); }
@@ -1473,7 +1357,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-talle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .lk-eq-talle label:has(input:focus-visible) { outline: 3px solid var(--lk-naranja); outline-offset: 2px; z-index: 1; }
 
-/* jugador por jugador */
 .lk-eq-filas { display: grid; }
 .lk-eq-fila { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 52px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .lk-eq-num { font: 900 22px/1 var(--lk-titulos); padding-top: .16em; color: var(--lk-naranja); }
@@ -1492,11 +1375,10 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-estira { animation: lk-estira .5s var(--lk-suave); animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes lk-estira { 0% { transform: none; } 34% { transform: scale(1.22, .84); } 62% { transform: scale(.95, 1.05); } 100% { transform: none; } }
 
-/* resumen, total y compra: la barra queda a mano mientras se arma y se apoya abajo al terminar */
 .lk-eq-resumen { display: grid; gap: 3px; font-size: 16px; line-height: 1.4; color: var(--lk-claro); }
 .lk-eq-resumen b { color: var(--lk-blanco); font-weight: 600; }
 .lk-eq-resumen .lk-eq-falta { color: var(--lk-naranja); }
-.lk-eq-barra { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--lk-verde); box-shadow: -8px 0 0 var(--lk-verde), 8px 0 0 var(--lk-verde); }      /* la sombra tapa los 4 px que la tira de bandas sobresale a cada lado */
+.lk-eq-barra { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--lk-verde); box-shadow: -8px 0 0 var(--lk-verde), 8px 0 0 var(--lk-verde); }      
 .lk-eq-barra::before { content: ""; position: absolute; inset: auto calc(var(--lk-margen) * -1) 100%; height: 22px; pointer-events: none; background: linear-gradient(to top, var(--lk-verde), rgba(11, 43, 33, 0)); }
 .lk-eq-total { display: grid; gap: 1px; }
 .lk-eq-total small { font-size: 14px; line-height: 1.2; color: var(--lk-claro); white-space: nowrap; }
@@ -1508,7 +1390,6 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-incluye { margin-top: -12px; font-size: 16px; line-height: 1.4; color: var(--lk-claro); }
 .lk-eq-incluye b { color: var(--lk-blanco); font-weight: 600; }
 
-/* dudas y link del equipo */
 .lk-eq-extra { display: grid; gap: 2px; justify-items: start; }
 .lk-eq-extra a, .lk-eq-extra button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--lk-blanco); font: 500 16px/1.3 var(--lk-texto); text-align: left; text-decoration: none; }
 .lk-eq-extra b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lk-naranja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -1517,11 +1398,9 @@ html:not(.lk-js) .lk-pdp .lk-contador { display: none; }
 .lk-eq-link-ok:empty { display: none; }
 .lk-eq-link-campo { width: 100%; min-height: 48px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 0; background: var(--lk-verde-2); color: var(--lk-blanco); font: 400 16px/1.2 var(--lk-texto); }
 
-/* mientras la barra está a la vista, el botón flotante de WhatsApp y el aviso de cookies no la tapan */
 html.lk-eq-encima .btn-whatsapp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 @media (max-width: 899px) { html.lk-eq-encima .js-notification-cookie-private.notification-fixed-bottom { opacity: 0 !important; visibility: hidden !important; } }
 
-/* de 360 a 374 px, "Naranja" y "Celeste" tienen que entrar enteros */
 @media (max-width: 374px) {
   .lk-eq-color { grid-template-columns: 52px auto minmax(0, 1fr); gap: 8px; }
   .lk-eq-color img { width: 52px; }
@@ -1545,18 +1424,16 @@ html.lk-eq-encima .btn-whatsapp { opacity: 0 !important; visibility: hidden !imp
   .lk-eq-barra .lk-btn { line-height: 1.02; }
 }
 
-/* ---------- tablet: la misma ronda, cuadrada ---------- */
 @media (min-width: 600px) {
   .lk-eq-ronda img { aspect-ratio: 1; object-position: 50% 48%; }
   .lk-eq-ronda::after { background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 10%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 14%); }
   .lk-eq-armador { width: min(100%, 640px); margin-inline: auto; }
 }
 
-/* ---------- compu (y celular acostado): la ronda queda fija a la izquierda, pegada al borde, y el armador corre a la derecha ---------- */
 @media (min-width: 900px), (min-width: 600px) and (max-height: 500px) {
   .lk-sec.lk-eq { display: grid; --lk-eq-arriba: 109px; grid-template-columns: minmax(0, min(50vw, calc((100vh - var(--lk-eq-arriba)) * .889))) minmax(0, 1fr); align-items: start; scroll-margin-top: 13px; }
   .lk-eq-ronda { position: sticky; top: var(--lk-eq-arriba); height: min(calc(100vh - var(--lk-eq-arriba)), 78vw); min-height: 240px; }
-  .lk-eq-ronda img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 30% 50%; }      /* en ventanas angostas y altas se recorta de los dos lados: el texto de cal queda entero */
+  .lk-eq-ronda img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 30% 50%; }      
   .lk-eq-ronda::after { background: linear-gradient(to bottom, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%), linear-gradient(to top, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 6%), linear-gradient(to left, var(--lk-verde) 1px, rgba(11, 43, 33, 0) 12%); }
   .lk-eq-armador { gap: 38px; width: min(100%, 760px); margin: 0 auto; padding: clamp(56px, 8vw, 96px) var(--lk-margen) var(--lk-seccion) clamp(20px, 3vw, 48px); }
   .lk-eq-titulo { font-size: clamp(28px, 2.7vw, 38px); }
@@ -1574,7 +1451,7 @@ html.lk-eq-encima .btn-whatsapp { opacity: 0 !important; visibility: hidden !imp
   .lk-eq-barra { gap: 8px 24px; padding-bottom: 18px; }
   .lk-eq-barra .lk-btn { min-height: 62px; font-size: 20px; }
 }
-/* compu angosta: las columnas de cada fila se achican un poco para que entre el nombre del color */
+
 @media (min-width: 900px) and (max-width: 1023px) {
   .lk-eq-fila { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; }
   .lk-eq-color { grid-template-columns: 60px auto minmax(0, 1fr); gap: 10px; }
@@ -1589,19 +1466,16 @@ html.lk-eq-encima .btn-whatsapp { opacity: 0 !important; visibility: hidden !imp
   .lk-eq-tira img, .lk-eq-tira button::after, .lk-eq-talle label::after { transition: none; }
 }
 
-
-/* ========== Unión de las partes (17/12) ========== */
-/* la página es una sola cancha de noche: nada de crema asomando debajo del pie (lugar de la barra fija) ni al estirar la pantalla en el iPhone */
 html:has(.lk), body:has(.lk) { background-color: var(--lk-verde, #0B2B21); }
-/* entre dos secciones verdes no puede asomar ni un pelito de crema (redondeos de medio píxel): las que van en crema ya lo dicen ellas */
+
 .lk { background-color: var(--lk-verde, #0B2B21); }
-/* el globo de WhatsApp se corre solo cuando queda encima de un botón de compra (90-union.js) */
+
 @media (max-width: 767px) {
   html.lk-wa-tapa .btn-whatsapp { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
 }
-/* en los celus altos, abajo de la portada quedaba un pedazo vacío hasta que entraba "Este se desata.": el primer renglón ya está y lo demás entra al llegar */
+
 @media (max-width: 699px) { .lk-desata-espera .lk-desata-t1 { opacity: 1; transform: none; } }
-/* compu: las tres tarjetas ya se explican solas; sin el rótulo, el botón Comprar entra en la primera pantalla de una notebook grande (1440 × 900) */
+
 @media (min-width: 900px) {
   .lk-cp-cuantos legend { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .lk-pdp .lk-compra { gap: 15px; }

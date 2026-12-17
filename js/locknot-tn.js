@@ -1,5 +1,5 @@
-/* LOCKNOT en Tienda Nube (Ipanema): generado por proyectos/locknot/03_web/armar_js_tn.py desde preview-html/locknot.js.
-   El precio sale de la ficha real y la compra usa el carrito nativo de Tienda Nube (pixel y checkout incluidos). */
+
+
 (function () {
   "use strict";
   document.documentElement.classList.add("lk-js");
@@ -7,7 +7,6 @@
   var CONF = window.LK_CONFIG || {};
   var BASE = CONF.cdn ? CONF.cdn.replace(/\/$/, "") + "/" : "";
 
-  /* ---------- la ficha nativa: precio, variantes y formulario del carrito ---------- */
   var ficha = document.querySelector("#single-product[data-variants]");
   var formNativo = ficha && ficha.querySelector("#product_form");
   var variantes = [];
@@ -17,21 +16,17 @@
     return isFinite(n) && n > 0 ? n : 0;
   }
 
-  /* ---------- PRECIOS (subidos el 10/11, opción B del usuario): se cambian solo acá y en las promos de Tienda Nube ----------
-     1 par $34.900 · 2do par al 30% (2 pares, 15% OFF en Tienda Nube) con envío gratis (opción A del usuario, 30/11)
-     Equipo: desde 5 pares, 40% OFF en cada par, con envío gratis y 3 cuotas sin interés */
   var PRECIO_PAR = CONF.precio || 34900;
   var precioFicha = variantes[0] ? numero(variantes[0].price_number) : 0;
   if (precioFicha && precioFicha > PRECIO_PAR / 3 && precioFicha < PRECIO_PAR * 3) PRECIO_PAR = precioFicha;
-  var PACKS = { 1: PRECIO_PAR, 2: Math.round(PRECIO_PAR * 2 * 0.85) };   // 2 pares: 15% OFF en Tienda Nube (2do al 30%)
-  var PAR_EQUIPO = Math.round(PRECIO_PAR * 0.6);                        // equipo: 40% OFF en Tienda Nube
-  var MINIMO_EQUIPO = 5;                                    // el 40% OFF va desde 5 pares
+  var PACKS = { 1: PRECIO_PAR, 2: Math.round(PRECIO_PAR * 2 * 0.85) };
+  var PAR_EQUIPO = Math.round(PRECIO_PAR * 0.6);
+  var MINIMO_EQUIPO = 5;
   var CUOTAS_EQUIPO = 3;
 
-  /* Los de la lista de la proveedora que van con logo blanco. El naranja es a pedido: mínimo 200 pares por color, falta confirmarlo. */
   var COLORES = [
     { id: "naranja", nombre: "Naranja", hex: "#FF6B1A" },
-    { id: "negra", nombre: "Negro", hex: "#121216" },   // 7/11: el nombre como en Tienda Nube; el id arma el nombre de las fotos
+    { id: "negra", nombre: "Negro", hex: "#121216" },
     { id: "azul", nombre: "Azul", hex: "#1228AA" },
     { id: "verde", nombre: "Verde", hex: "#18703A" },
     { id: "fucsia", nombre: "Fucsia", hex: "#F0288C" },
@@ -49,15 +44,13 @@
   function plata(n) { return "$" + Number(n).toLocaleString("es-AR"); }
   function color(id) { return COLORES.filter(function (c) { return c.id === id; })[0]; }
   function foto(botin, banda) { return BASE + "img/p/" + botin + "_" + banda + ".webp"; }
-  /* 10/12 (usuario: "el botín negro es feo"; "esta marca es premium"): fotos de Flow en la cancha, una por color, cada una
-     en su botín, con la banda igual en todas y el logo real. Las usan el probador del home y la foto del color en la ficha. */
+
   var CANCHA = {
     naranja: ["naranja_negro", "negro"], negra: ["negra_fluor", "flúor"], azul: ["azul_blanco", "blanco"],
     verde: ["verde_blanco", "blanco"], fucsia: ["fucsia_negro", "negro"], celeste: ["celeste_negro", "negro"],
     roja: ["roja_blanco", "blanco"]
   };
-  /* 17/12 (usuario: "dejá los botines que estaban hechos con IA por ahora"): "cancha" = esas mismas. "nueva" = las de la banda
-     real sobre fondo de color (medios_galeria.py color). Con cambiar esta palabra cambian la foto de la galería y las miniaturas */
+
   var FOTO_COLOR = "cancha";
   function fotoCancha(banda, ancho) {
     return BASE + (FOTO_COLOR === "nueva" ? "img/real/galeria-color-" + banda + "-960.webp" : "img/cancha/" + CANCHA[banda][0] + "-" + (ancho || 760) + ".webp");
@@ -65,10 +58,6 @@
   function miniCancha(banda) { return BASE + "img/real/galeria-" + (FOTO_COLOR === "nueva" ? "mini-" : "par-") + banda + "-216.webp"; }
   function altCancha(banda) { return "Banda LOCKNOT " + color(banda).nombre.toLowerCase() + " sobre el nudo de un botín " + CANCHA[banda][1] + ", en la cancha"; }
 
-  /* 30/11: con el control de stock de Tienda Nube, cada talle ofrece solo los colores que hay. Lee las variantes de la
-     ficha nativa (option0 = talle, option1 = color, available). Sin datos, se ofrecen todos. Cuando haya todos los
-     colores en los dos talles, aparecen solos. (Parche directo sobre este archivo: sumarlo también a
-     preview-html/locknot.js y a armar_js_tn.py antes de volver a generarlo.) */
   var SINONIMO_STOCK = { negra: "negro", roja: "rojo" };
   function claveStock(t) { var s = String(t || "").trim().toLowerCase(); return SINONIMO_STOCK[s] || s; }
   function hayStock(talle, id) {
@@ -92,7 +81,6 @@
     }).join("");
   }
 
-  /* 17/12: el número del botín va adentro del botón del talle (el mismo corte de la guía: hasta el 30 y del 31 en adelante) */
   var NUMERO_TALLE = { Chico: "hasta el 30", Grande: "desde el 31" };
   function talles(grupo, elegido) {
     return ["Chico", "Grande"].map(function (t) {
@@ -100,7 +88,6 @@
     }).join("");
   }
 
-  /* Cambia la foto recién cuando la nueva ya está lista, para que no parpadee */
   function ponerFoto(img, src) {
     var nueva = new Image();
     var turno = (img._turno = (img._turno || 0) + 1);
@@ -110,7 +97,6 @@
     else nueva.onload = poner;
   }
 
-  /* Aparece al llegar */
   var aparecen = document.querySelectorAll(".lk-rev");
   if ("IntersectionObserver" in window) {
     var verRev = new IntersectionObserver(function (entradas) {
@@ -123,17 +109,16 @@
     aparecen.forEach(function (el) { el.classList.add("lk-ver"); });
   }
 
-  /* ---------- Probador: botín y banda ---------- */
   document.querySelectorAll("[data-lk-probador]").forEach(function (caja) {
     var img = caja.querySelector("[data-foto]");
     var nombre = caja.querySelector("[data-nombre]");
     var botin = "negro", banda = "naranja", grupo = "probador";
-    var pills = caja.querySelector("[data-botines]");   // 10/12: sin selector de botín, el probador usa las fotos de la cancha
+    var pills = caja.querySelector("[data-botines]");
     if (pills) pills.innerHTML = BOTINES.map(function (b) {
       return '<label class="lk-pill"><input type="radio" name="' + grupo + '-botin" value="' + b.id + '"' + (b.id === botin ? " checked" : "") + "><span>" + b.nombre + "</span></label>";
     }).join("");
     caja.querySelector("[data-colores]").innerHTML = fichas(grupo + "-banda", banda);
-    if (caja.getAttribute("data-lk-probador") === "real") return;      // 17/12: el botín real, el fondo y el nombre gigante los maneja 32-probador-cierre.js
+    if (caja.getAttribute("data-lk-probador") === "real") return;
     function fotoProbador(id) { return pills ? foto(botin, id) : fotoCancha(id); }
     var cargadas = {};
     function precargar() {
@@ -150,7 +135,6 @@
     });
   });
 
-  /* ---------- Galería: contador, flechas y miniaturas ---------- */
   var fotos = document.querySelector(".lk-fotos");
   if (fotos) {
     var galeria = fotos.closest(".lk-galeria");
@@ -158,9 +142,7 @@
     var tiraMinis = document.querySelector(".lk-miniaturas");
     var minis = document.querySelectorAll(".lk-miniaturas button");
     var total = fotos.children.length;
-    /* 11/12 (usuario: "cuando piquen el anuncio y abran el celular no se nota que tiene más fotos"): flechas a los
-       costados de la foto; la de la derecha late en naranja hasta que la persona pasa a otra foto. Las miniaturas
-       ahora también se ven en el celu, abajo de la foto grande (la regla está en el CSS) */
+
     var marco = document.createElement("div");
     marco.className = "lk-fotos-marco";
     fotos.parentNode.insertBefore(marco, fotos);
@@ -176,7 +158,7 @@
     };
     var flechaAnt = flecha("ant", "Foto anterior", "M15 5l-7 7 7 7");
     var flechaSig = flecha("sig", "Foto siguiente", "M9 5l7 7-7 7");
-    if (contador) marco.appendChild(contador);      // 17/12: va debajo de la flecha; arriba a la derecha tapaba el texto de las fotos
+    if (contador) marco.appendChild(contador);
     var actual = 0, ultima = -1;
     var yaMiro = function () { if (galeria) galeria.classList.add("lk-ya-miro"); };
     var irA = function (n) {
@@ -192,7 +174,7 @@
       flechaSig.classList.toggle("lk-flecha-off", i >= total - 1);
       if (i > 0) yaMiro();
       minis.forEach(function (b, n) { b.setAttribute("aria-current", n === i ? "true" : "false"); });
-      /* en el celu la tira de miniaturas se desliza: la de la foto que se ve queda centrada */
+
       if (tiraMinis && minis[i] && tiraMinis.scrollWidth > tiraMinis.clientWidth + 1) {
         var rt = tiraMinis.getBoundingClientRect(), rb = minis[i].getBoundingClientRect();
         if (rb.left < rt.left + 16 || rb.right > rt.right - 16) {
@@ -203,14 +185,14 @@
     fotos.addEventListener("scroll", function () { window.requestAnimationFrame(marcar); }, { passive: true });
     flechaAnt.addEventListener("click", function () { yaMiro(); irA(actual - 1); });
     flechaSig.addEventListener("click", function () { yaMiro(); irA(actual + 1); });
-    /* 17/12: el dedo que arranca sobre la flecha (ahí cae el pulgar) también desliza la foto */
+
     [flechaAnt, flechaSig].forEach(function (f) {
       var x0 = 0, y0 = 0;
       f.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
       f.addEventListener("touchend", function (ev) {
         var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
         if (Math.abs(dx) < 24 || Math.abs(dx) < Math.abs(dy)) return;
-        if (ev.cancelable) ev.preventDefault();  // que no cuente además como un toque en la flecha
+        if (ev.cancelable) ev.preventDefault();
         yaMiro();
         irA(actual + (dx < 0 ? 1 : -1));
       });
@@ -219,14 +201,14 @@
       b.addEventListener("click", function () { yaMiro(); irA(n); });
     });
     marcar();
-    /* 17/12: "Se pone en 5 segundos": cada parte de la frase se prende cuando pasa en el video. Sin video o sin JS se lee entera */
+
     var cajaVideo = fotos.querySelector(".lk-foto-video");
     var videoPasos = cajaVideo && cajaVideo.querySelector("video");
     var partes = cajaVideo ? cajaVideo.querySelectorAll("p span") : [];
     if (videoPasos && partes.length === 3) {
       var paso = -1;
       videoPasos.addEventListener("timeupdate", function () {
-        var t = videoPasos.currentTime, n = t < 1.6 ? 0 : t < 3.6 ? 1 : t < 6.2 ? 2 : 3;      // atás · la pasás por abajo · la estirás · ya está
+        var t = videoPasos.currentTime, n = t < 1.6 ? 0 : t < 3.6 ? 1 : t < 6.2 ? 2 : 3;
         if (n === paso) return;
         paso = n;
         cajaVideo.classList.toggle("lk-en-pasos", n < 3);
@@ -235,7 +217,6 @@
     }
   }
 
-  /* ---------- Compra: un color y un talle por cada par ---------- */
   var cajaPares = document.getElementById("lk-pares");
   var pedido = { cantidad: 2, pares: [
     { color: "naranja", talle: "Chico" },
@@ -243,8 +224,7 @@
     { color: "fucsia", talle: "Chico" },
     { color: "azul", talle: "Chico" }
   ] };
-  /* 11/12 (usuario: "¿y si quiere comprar 3 de distintos colores, o 4?"): en la ficha se puede llevar de 1 a 4 pares,
-     cada uno con su color y talle. Desde 2, Tienda Nube hace 15% OFF en cada par; desde 5 es el equipo (40% OFF) */
+
   var MAX_PARES = 4;
   function importePack(n) { return n <= 1 ? PRECIO_PAR : Math.round(PRECIO_PAR * n * 0.85); }
 
@@ -252,7 +232,7 @@
     return antes === ahora ? "" : "En " + talle.toLowerCase() + " no hay " + color(antes).nombre.toLowerCase() + ": pusimos " + color(ahora).nombre.toLowerCase() + ".";
   }
 
-  var seguirFoto = null;      // 17/12: la foto del color de la galería, siempre en un color que está en el pedido
+  var seguirFoto = null;
   function pintarPares() {
     var filas = "";
     for (var i = 0; i < pedido.cantidad; i++) {
@@ -281,7 +261,6 @@
     if (seguirFoto) seguirFoto();
   }
 
-  /* la tarjeta del pack de 2 sigue a la cantidad elegida: "3 pares $101.745" */
   function pintarPacks() {
     var uno = document.querySelector('.lk-pack input[name="pack"][value="1"]');
     var dos = document.querySelector('.lk-pack input[name="pack"][value="2"]');
@@ -303,11 +282,10 @@
     document.querySelectorAll("[data-lk-total]").forEach(function (el) { el.textContent = plata(importe); });
     var detalle = pedido.cantidad === 1 ? "1 par" : pedido.cantidad === 2 ? "2 pares: el segundo, al 30%" : pedido.cantidad + " pares: 15% OFF en cada uno";
     document.querySelectorAll("[data-lk-detalle]").forEach(function (el) { el.textContent = detalle; });
-    /* 11/11 (Fran, Vértice: "cuando elijo el descuento progresivo, el número por par de arriba no se modifica"):
-       con 2 pares, arriba dice $29.665 el par, con $34.900 tachado y "2 pares $59.330" */
+
     var conDescuento = importe < lista;
     document.querySelectorAll("[data-lk-par]").forEach(function (el) { el.textContent = plata(Math.round(importe / pedido.cantidad)); });
-    /* 11/12 (usuario: "llevando 2 te queda en tanto el par, debería decir, si no se presta a confusión") */
+
     document.querySelectorAll("[data-lk-unidad]").forEach(function (el) { el.textContent = conDescuento ? "el par llevando " + pedido.cantidad : "el par"; });
     document.querySelectorAll("[data-lk-par-equipo]").forEach(function (el) { el.textContent = plata(PAR_EQUIPO); });
     document.querySelectorAll("[data-lk-lista]").forEach(function (el) { el.textContent = plata(PRECIO_PAR); el.hidden = !conDescuento; });
@@ -315,17 +293,14 @@
       el.textContent = conDescuento ? pedido.cantidad + " pares " + plata(importe) : "";
       el.hidden = !conDescuento;
     });
-    /* 10/12 (usuario): "un par nada de nada; 2 pares y para arriba, envío gratis y 3 cuotas sin interés, y que la página
-       lo comunique bien". Con 1 par se muestra lo que gana sumando el 2do. */
-    /* 11/12 (usuario: "sí, hacelo todo"): el 10% por transferencia de Pago Nube, sobre el total elegido (el carrito lo
-       descuenta del precio de los pares: 1 par $35.910, 2 pares $61.047) */
+
     document.querySelectorAll("[data-lk-transf]").forEach(function (el) {
       el.textContent = "o " + plata(Math.round(importe * 0.9)) + " con transferencia (10% OFF)";
       el.hidden = false;
     });
     var ahorro = document.querySelector("[data-lk-ahorro]");
     if (ahorro) {
-      /* 17/12: en un renglón. "Envío gratis" y "2do al 30%" ya se leen en la tarjeta del pack, justo arriba */
+
       ahorro.innerHTML = pedido.cantidad >= 2
         ? "<b>Ahorrás " + plata(lista - importe) + "</b> · 3 cuotas sin interés de " + plata(Math.round(importe / 3))
         : "<b>Con 2 pares:</b> envío gratis y 3 cuotas sin interés";
@@ -336,13 +311,13 @@
   if (cajaPares) {
     pintarPares();
     pintarTotal();
-    /* 7/11: la foto del color ya no es la primera de la galería: se busca su lugar */
+
     var fotoColor = document.getElementById("lk-foto-color");
     var lugarColor = fotoColor ? Array.prototype.indexOf.call(fotoColor.parentNode.children, fotoColor) : 0;
     var miniColor = document.querySelectorAll(".lk-miniaturas button img")[lugarColor];
     var cajaCompra = document.querySelector(".lk-compra");
     var enCompu = window.innerWidth >= 900, anchoColor = enCompu && window.devicePixelRatio > 1.2 ? 1140 : 760;
-    /* 17/12: el nombre, la foto del par y la de la galería siguen al color. Al tocar un color, la galería va hasta esa foto */
+
     var colorVisto = pedido.pares[0].color;
     var mostrarFoto = function (id) {
       colorVisto = id;
@@ -384,7 +359,7 @@
       var aviso = fila.querySelector(".lk-par-aviso"), antes = par.color;
       if (nombreInput.indexOf("talle-") === 0) {
         par.talle = ev.target.value;
-        par.color = colorConStock(par.talle, par.color);   // si el color no viene en este talle, pasa al primero que hay, y se avisa
+        par.color = colorConStock(par.talle, par.color);
         fila.querySelector(".lk-fichas").innerHTML = fichas("color-" + fila.dataset.par, par.color, par.talle);
         aviso.textContent = avisoStock(antes, par.color, par.talle);
         if (par.color !== antes) mostrarColor(fila, par.color, false);
@@ -395,8 +370,7 @@
         mostrarColor(fila, par.color, true);
       }
     });
-    /* las fotos de los colores se bajan recién cuando la persona llega a elegir (antes, las 7 al cargar la página).
-       En el celu, solo las chicas: la grande de la galería no se ve mientras se elige */
+
     var precargadas = false;
     var precargar = function () {
       if (precargadas) return;
@@ -406,11 +380,6 @@
     ["pointerover", "touchstart", "focusin"].forEach(function (tipo) { cajaPares.addEventListener(tipo, precargar, { passive: true }); });
   }
 
-  /* ---------- Comprar: cada par al carrito nativo, con su talle y su color ----------
-     Agrupa los pares iguales y los agrega de a un grupo con LS.addToCartEnhanced (lo mismo que el botón de Ipanema),
-     eligiendo antes la variante en los <select> nativos. Al terminar, lleva al carrito. */
-  /* 7/11: en el panel los colores son "Negro" y "Rojo" (como los sugiere Tienda Nube); se aceptan también "Negra" y "Roja",
-     por si alguien cambia el nombre de la variante */
   var MISMO_COLOR = { negra: "negro", roja: "rojo" };
   function normal(t) { var s = String(t).trim().toLowerCase(); return MISMO_COLOR[s] || s; }
   function elegirOpcion(select, texto) {
@@ -439,10 +408,7 @@
     }
     cant.value = String(n);
   }
-  /* 11/12: un aviso a Meta por cada toque en Comprar (usuario: "si es una persona armando un equipo y me cuenta 7 carritos,
-     de qué sirve; debería contar cuando toca comprar"). El "agregar al carrito" de Tienda Nube cuenta uno por color y talle;
-     este cuenta uno por persona y por toque, con la plata del pedido. Solo desde el navegador: si el píxel está bloqueado
-     (nuestras pruebas), no cuenta. */
+
   function avisarTocoComprar(pares) {
     try {
       if (typeof window.fbq !== "function") return;
@@ -452,7 +418,7 @@
         value: equipo ? n * PAR_EQUIPO : importePack(n), currency: "ARS", num_items: n,
         content_name: equipo ? "equipo" : (n === 1 ? "1 par" : n + " pares")
       });
-    } catch (e) { /* el aviso nunca frena la compra */ }
+    } catch (e) {   }
   }
   function comprar(pares, boton) {
     if (!formNativo || !window.LS || typeof window.LS.addToCartEnhanced !== "function") {
@@ -489,21 +455,11 @@
     });
   });
 
-  /* ---------- Armá el equipo (17/12, versión 3: la ronda real de fondo y un armador de un toque) ----------
-     Usuario, 11/11: "que puedan seleccionar cuántos son en el equipo y de ahí el desplegable para poder seleccionar. Y un
-     botón: si tenés dudas hablame al WhatsApp… podemos armar un carro nosotros y pasar el link".
-     1) ¿Cuántos son? (5, 7, 9, 11 u otro número con − n +; desde 5 va el 40% OFF).
-     2) ¿De qué color? Un toque en una banda y van todos iguales, o surtidos. ¿Qué talle? Chico o grande para todos.
-     3) Una fila por jugador, por si alguno va distinto: su banda (desplegable nativo) y su talle.
-     4) WhatsApp con el equipo ya escrito, y "Copiar el link": ?equipo=naranja-c2,azul-g3 abre la ficha con ese equipo armado
-        (no agrega nada al carrito solo).
-     En la portada no está la ficha nativa: el stock se pide a la página del producto cuando el armador se acerca, y "Comprar el
-     equipo" lleva a la ficha con el mismo equipo. */
   var TALLES_EQUIPO = ["Chico", "Grande"];
   var MAX_EQUIPO = 30;
   var TAMANIOS = [5, 7, 9, 11];
-  var WHATSAPP = "5492215231153";                           // el de la tienda (botón flotante y Contacto, 11/11)
-  /* Link del equipo: color + c/g + cantidad. Acepta también "negro" y "rojo" (como dice el panel de Tienda Nube). */
+  var WHATSAPP = "5492215231153";
+
   var ALIAS_COLOR = { negro: "negra", rojo: "roja" };
   function leerLinkEquipo(texto) {
     if (!texto) return null;
@@ -518,19 +474,18 @@
     });
     return lista.length >= MINIMO_EQUIPO ? lista : null;
   }
-  /* la banda real de cada color, recortada de las fotos de los 7 colores en el pasto (medios_equipo.py) */
+
   function fotoBanda(id, ancho) { return BASE + "img/real/equipo-banda-" + id + "-" + ancho + ".webp"; }
   function ponerBanda(img, id) {
     img.srcset = fotoBanda(id, 126) + " 126w, " + fotoBanda(id, 192) + " 192w";
     img.src = fotoBanda(id, 126);
   }
-  /* cuántos pares hay de ese color y talle; null = no se sabe o sin límite */
+
   function cuantosHay(talle, id) {
     var v = variantes.filter(function (x) { return claveStock(x.option0) === claveStock(talle) && claveStock(x.option1) === claveStock(color(id).nombre); })[0];
     return v && typeof v.stock === "number" ? v.stock : null;
   }
-  /* Portada: trae las variantes de la página del producto (mismo dominio). Se guardan 10 minutos para no pedirlas de nuevo.
-     Si algo falla, todo sigue como está y la ficha lo corrige al llegar. */
+
   function pedirStock(listo) {
     if (variantes.length || !CONF.urlProducto || !window.fetch || !window.DOMParser) return;
     var guardado = null;
@@ -541,20 +496,20 @@
       var lista = nodo ? JSON.parse(nodo.getAttribute("data-variants")) : null;
       if (!lista || !lista.length) return;
       variantes = lista.map(function (v) { return { option0: v.option0, option1: v.option1, available: v.available, is_visible: v.is_visible, stock: v.stock }; });
-      try { sessionStorage.setItem("lk-stock", JSON.stringify({ t: Date.now(), v: variantes })); } catch (e) { /* sin lugar: se pide de nuevo */ }
+      try { sessionStorage.setItem("lk-stock", JSON.stringify({ t: Date.now(), v: variantes })); } catch (e) {   }
       listo();
     }).catch(function () {});
   }
 
   document.querySelectorAll("[data-lk-pizarra]").forEach(function (caja, nCaja) {
-    var g = "eq" + nCaja;                                   // prefijo de nombres, por si hay más de un armador
+    var g = "eq" + nCaja;
     var raiz = document.documentElement;
     var quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    /* arranca con 7, uno de cada color, en chico */
+
     var jugadores = COLORES.map(function (c) { return { color: c.id, talle: "Chico" }; });
     var desdeLink = leerLinkEquipo(new URLSearchParams(location.search).get("equipo"));
     if (desdeLink) jugadores = desdeLink;
-    var tocado = !!desdeLink;                               // lo armó una persona: si el stock le cambia algo, se le avisa
+    var tocado = !!desdeLink;
 
     function totalPares() { return jugadores.length; }
     function paresEquipo() { return jugadores.slice(); }
@@ -570,12 +525,12 @@
     function resumenTexto() {
       return agrupado().map(function (x) { return x.n + " " + minuscula(x.color) + " " + x.talle.toLowerCase(); }).join(", ");
     }
-    /* siempre a la ficha: ahí están el stock y el carrito */
+
     function linkEquipo() {
       var piezas = agrupado().map(function (x) { return x.color + "-" + (x.talle === "Chico" ? "c" : "g") + x.n; });
       return location.origin + (CONF.urlProducto || location.pathname) + "?equipo=" + piezas.join(",") + "#equipo";
     }
-    /* si un color no viene en ese talle, pasa al primero que hay. Devuelve la frase para avisarlo */
+
     function ajustarStock() {
       var frases = [];
       jugadores.forEach(function (j) {
@@ -587,7 +542,7 @@
       });
       return frases.join(" ");
     }
-    /* más pares de un color y talle que los que quedan */
+
     function deMas() {
       var x = agrupado().filter(function (y) { var hay = cuantosHay(y.talle, y.color); return hay !== null && y.n > hay; })[0];
       if (!x) return "";
@@ -657,7 +612,6 @@
     var lista = $("[data-filas]");
     todos("[data-todos-color]").forEach(function (b) { ponerBanda(b.querySelector("img"), b.getAttribute("data-todos-color")); });
 
-    /* aviso corto en la barra de compra, que siempre está a la vista */
     var relojAviso = null;
     function avisar(texto, queda) {
       clearTimeout(relojAviso);
@@ -677,7 +631,7 @@
         "</span>";
       return li;
     }
-    /* pone cada fila al día sin rehacerla: no parpadea ni se pierde el foco. La banda que cambia se estira */
+
     function pintarFilas() {
       var cambiaron = [];
       while (lista.children.length > jugadores.length) lista.removeChild(lista.lastElementChild);
@@ -719,7 +673,7 @@
       });
       $("[data-mezclar]").setAttribute("aria-pressed", mismoColor ? "false" : "true");
       todos("[data-todos-talle]").forEach(function (b) { b.setAttribute("aria-pressed", mismoTalle && jugadores[0].talle === b.getAttribute("data-todos-talle") ? "true" : "false"); });
-      /* el pedido en limpio, por talle: "6 en chico: 2 naranja, 1 negro…" */
+
       $("[data-chips]").innerHTML = TALLES_EQUIPO.map(function (t) {
         var gr = agrupado().filter(function (x) { return x.talle === t; });
         if (!gr.length) return "";
@@ -737,7 +691,6 @@
       $("[data-link-campo]").hidden = true;
     }
 
-    /* Cambia la cantidad sin perder lo elegido: los nuevos siguen el color de todos (si es uno solo) o el próximo color */
     function cambiarCantidad(n) {
       n = Math.max(MINIMO_EQUIPO, Math.min(MAX_EQUIPO, n));
       var mismos = jugadores.every(function (j) { return j.color === jugadores[0].color; });
@@ -754,7 +707,7 @@
     function copiarLink() {
       var link = linkEquipo(), campo = $("[data-link-campo]"), ok = $("[data-link-ok]");
       campo.value = link;
-      /* "copiado" se dice solo si se copió; si el portapapeles no responde, queda el link a la vista para copiarlo a mano */
+
       var aMano = function () {
         campo.hidden = false;
         ok.textContent = "Copiá este link y mandalo: abre este mismo equipo.";
@@ -776,7 +729,7 @@
         if (totalPares() < MINIMO_EQUIPO) return;
         var falta = deMas();
         if (falta) { avisar(falta); return; }
-        if (!formNativo && CONF.urlProducto) { location.href = linkEquipo(); return; }   // portada: la ficha abre con este equipo
+        if (!formNativo && CONF.urlProducto) { location.href = linkEquipo(); return; }
         comprar(paresEquipo(), b);
         return;
       }
@@ -816,7 +769,6 @@
     pintarFilas();
     pintar();
 
-    /* portada: el stock de la ficha llega cuando el armador se acerca a la pantalla */
     if (!ficha) {
       var conStock = function () {
         var cambio = ajustarStock();
@@ -835,9 +787,9 @@
     }
 
     if ("IntersectionObserver" in window) {
-      /* con la barra de compra a la vista, el WhatsApp flotante y el aviso de cookies se corren (25-equipo.css) */
+
       new IntersectionObserver(function (e) { raiz.classList.toggle("lk-eq-encima", e[e.length - 1].isIntersecting); }).observe($("[data-equipo-barra]"));
-      /* el reflector de la ronda se prende cuando la foto aparece */
+
       var ronda = (caja.closest("section") || document).querySelector("[data-lk-ronda]");
       if (ronda && !quieto) {
         var foto = ronda.querySelector("img");
@@ -853,12 +805,11 @@
       }
     }
 
-    /* abierto desde un link de equipo: baja hasta el armador, con la barra de comprar a mano */
     if (desdeLink && nCaja === 0) {
       avisar(cambioInicial || "Tu equipo ya está armado. Revisalo y tocá Comprar.", true);
       var seMovio = false, llego = Date.now();
       ["touchstart", "wheel", "keydown", "mousedown"].forEach(function (t) { window.addEventListener(t, function () { seMovio = true; }, { passive: true, once: true }); });
-      /* baja enseguida, sin esperar a los scripts de la tienda; repite por si algo de arriba cargó tarde, pero a los 4 s ya no mueve nada */
+
       var bajar = function () { if (!seMovio && Date.now() - llego < 4000) caja.scrollIntoView({ block: "start", behavior: "instant" }); };
       var repetir = function () { setTimeout(bajar, 150); setTimeout(bajar, 900); };
       bajar(); repetir();
@@ -866,9 +817,6 @@
     }
   });
 
-  /* ---------- Qué talle le va ---------- */
-  /* Números argentinos (8/11, usuario: "al 24, 25 ponelo talle chiquito y para más grande talle grande, completá todos"):
-     hasta el 30, chico; del 31 en adelante, grande. */
   var TALLES = { desde: 18, chicoHasta: 30, hasta: 46 };
   var numeros = document.getElementById("lk-numeros");
   var resultado = document.getElementById("lk-resultado");
@@ -910,7 +858,6 @@
     });
   }
 
-  /* ---------- Barra fija: aparece cuando ya se pasó el botón de compra, y se va en el equipo y en el cierre ---------- */
   var fija = document.querySelector(".lk-fija");
   var botonCompra = document.querySelector("#comprar .lk-btn");
   if (fija && botonCompra) {
@@ -927,8 +874,7 @@
     window.addEventListener("resize", pintarFija);
     pintarFija();
   }
-  /* ---------- Videos cortos (7/11): mudos y en loop; se bajan recién cuando aparecen en pantalla y se pausan al salir.
-     Con "reducir movimiento" quedan quietos, en el póster. ---------- */
+
   var videos = document.querySelectorAll("video[data-src]");
   if (videos.length && "IntersectionObserver" in window &&
       !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
@@ -946,8 +892,7 @@
     }, { threshold: 0.35 });
     videos.forEach(function (v) { verVideo.observe(v); });
   }
-  /* ---------- Aviso de cookies del tema (8/11, igual que en Axily): se ve recién cuando la persona baja y se esconde
-     mientras el botón principal de compra está en pantalla ---------- */
+
   var raizCookies = document.documentElement, rafCookies = null;
   var botonPrincipal = document.querySelector("#comprar [data-lk-comprar]") || document.querySelector(".lk-hero .lk-btn");
   var chequearCookies = function () {
@@ -959,8 +904,7 @@
   window.addEventListener("scroll", function () { if (!rafCookies) rafCookies = window.requestAnimationFrame(chequearCookies); }, { passive: true });
   window.addEventListener("resize", chequearCookies);
   chequearCookies();
-  /* ---------- Botón de WhatsApp del tema (12/11): en el celu tapaba la tarjeta "2 pares". Se esconde mientras el
-     cuadro de compra está en pantalla y vuelve cuando la persona baja (la regla está en locknot.css) ---------- */
+
   var cuadroCompra = document.querySelector(".lk-compra"), rafWa = null;
   if (cuadroCompra) {
     var chequearWa = function () {
@@ -972,13 +916,11 @@
     window.addEventListener("resize", chequearWa);
     chequearWa();
   }
-  /* ---------- lo que usan los scripts de cada sección (30-*.js) ---------- */
+
   window.LK = { COLORES: COLORES, BASE: BASE, CONF: CONF, PRECIO_PAR: PRECIO_PAR, PACKS: PACKS, PAR_EQUIPO: PAR_EQUIPO, plata: plata, color: color, fotoCancha: fotoCancha, hayStock: hayStock, coloresConStock: coloresConStock, colorConStock: colorConStock, comprar: comprar, hayFicha: !!ficha };
   document.dispatchEvent(new Event("lk:listo"));
 })();
 
-
-/* ==================== PORTADA (17/12) ==================== */
 (function () {
   "use strict";
   var caja = document.querySelector(".lk-portada");
@@ -986,13 +928,11 @@
   var LK = window.LK || {}, video = caja.querySelector(".lk-portada-video"), lienzo = caja.querySelector(".lk-portada-lienzo");
   var quieto = window.matchMedia("(prefers-reduced-motion: reduce)"), compu = window.matchMedia("(min-width: 700px)");
 
-  /* los montos salen de la misma cuenta que la ficha (el HTML trae los de hoy por si no hay JavaScript) */
   if (LK.plata && LK.PACKS) {
     var montos = { lista: LK.PACKS[1], par: LK.PACKS[2] / 2, pack: LK.PACKS[2] };
     Object.keys(montos).forEach(function (k) { var e = caja.querySelector('[data-lk-portada="' + k + '"]'); if (e) e.textContent = LK.plata(montos[k]); });
   }
 
-  /* el video se pide enseguida, salvo con ahorro de datos, una conexión muy lenta o movimiento reducido: ahí queda la foto */
   function conviene() { var c = navigator.connection || {}; return !quieto.matches && !c.saveData && !/(^|-)2g$/.test(c.effectiveType || ""); }
   var enPantalla = true;
   function poner() {
@@ -1000,7 +940,7 @@
     if (!conviene()) { video.pause(); caja.classList.remove("lk-portada-anda"); return; }
     var src = video.getAttribute(compu.matches ? "data-compu" : "data-celu");
     if (video.getAttribute("src") !== src) { caja.classList.remove("lk-portada-anda"); video.setAttribute("src", src); video.muted = true; }
-    if (enPantalla) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }      // con batería baja el iPhone no arranca: queda la foto
+    if (enPantalla) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   }
   if (video) {
     video.addEventListener("playing", function () { caja.classList.add("lk-portada-anda"); });
@@ -1009,12 +949,9 @@
     poner();
   }
 
-  /* en el celu el botón flotante de WhatsApp tapaba la punta de "Comprar": se esconde mientras ese bloque está en pantalla
-     (la regla ya existe en el CSS de la base: es la misma que usa el cuadro de compra de la ficha) */
   var compra = caja.querySelector(".lk-portada-compra");
   if (compra && "IntersectionObserver" in window && !document.querySelector(".lk-compra")) new IntersectionObserver(function (e) { document.documentElement.classList.toggle("lk-wa-espera", e[0].isIntersecting); }).observe(compra);
 
-  /* profundidad al deslizar: la cancha se queda un poco atrás */
   var pedido = null, ultimo = -1;
   function mover() {
     pedido = null;
@@ -1027,7 +964,6 @@
   mover();
 })();
 
-/* "Este se desata. Este no." entra en dos tiempos al llegar (17/12). Sin JavaScript o con movimiento reducido se ve todo de entrada. */
 (function () {
   "use strict";
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1043,16 +979,14 @@
   Array.prototype.forEach.call(lienzos, function (l) { l.classList.add("lk-desata-espera"); mira.observe(l); });
 })();
 
-/* "Se pone en 5 segundos." (17/12): el reloj ya viene adentro del video. Acá se enciende el paso que toca, se salta a un paso y se pausa.
-   El video lo carga y lo reproduce 10-tienda.js cuando aparece en pantalla; con movimiento reducido queda la foto y arranca solo si la persona lo pide. */
 (function () {
   "use strict";
-  var DESDE = [0, 1.6, 3.65], HASTA = [1.6, 3.65, 6.3];      // segundos del clip: ata / pasa la banda por abajo / la estira sobre el nudo (a los 6,3 el reloj frena en 4,7)
+  var DESDE = [0, 1.6, 3.65], HASTA = [1.6, 3.65, 6.3];
   Array.prototype.forEach.call(document.querySelectorAll(".lk-como"), function (caja) {
     var video = caja.querySelector("video"), pausa = caja.querySelector(".lk-como-pausa"), pasos = caja.querySelectorAll(".lk-como-paso");
     if (!video || !pausa) return;
-    var palabra = pausa.querySelector("[data-lk-pausa]"), frenado = false, pedido = null, ultimo = -1;        // frenado: lo paró la persona, y el "apareció en pantalla" no lo tiene que arrancar de nuevo
-    if (window.matchMedia && window.matchMedia("(min-width: 700px)").matches) video.setAttribute("data-src", video.getAttribute("data-compu"));      // el corte de la compu es más ancho
+    var palabra = pausa.querySelector("[data-lk-pausa]"), frenado = false, pedido = null, ultimo = -1;
+    if (window.matchMedia && window.matchMedia("(min-width: 700px)").matches) video.setAttribute("data-src", video.getAttribute("data-compu"));
 
     function pintar() {
       var t = video.currentTime || 0, n = t < DESDE[1] ? 0 : t < DESDE[2] ? 1 : 2, i;
@@ -1091,13 +1025,10 @@
   });
 })();
 
-
-/* ==================== "MIRÁ CÓMO QUEDA" Y LOS CIERRES (17/12) ==================== */
 (function () {
   "use strict";
   var LK = window.LK || {}, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- profundidad al deslizar: --lk-mov va de 1 (la sección entra por abajo) a -1 (se va por arriba); cada capa se corre distinto ---------- */
   var capas = [].slice.call(document.querySelectorAll(".lk-prob-escena, .lk-juego-escena, .lk-cierre-escena")), pedido = null;
   function mover() {
     pedido = null;
@@ -1111,17 +1042,13 @@
   function pedir() { if (!pedido) pedido = window.requestAnimationFrame(mover); }
   if (capas.length) { window.addEventListener("scroll", pedir, { passive: true }); window.addEventListener("resize", pedir); mover(); }
 
-  /* ---------- la ficha arranca en el color que se eligió en la portada (?color=azul) ---------- */
   var pide = /[?&]color=([a-z]+)/.exec(window.location.search);
   if (pide && LK.hayFicha) {
     var boton = function () { return document.querySelector('.lk-compra input[name="color-0"][value="' + pide[1] + '"]'); };
-    if (!boton()) { var grande = document.querySelector('.lk-compra input[name="talle-0"][value="Grande"]'); if (grande && LK.color && LK.color(pide[1])) grande.click(); }      // ese color no está en chico
+    if (!boton()) { var grande = document.querySelector('.lk-compra input[name="talle-0"][value="Grande"]'); if (grande && LK.color && LK.color(pide[1])) grande.click(); }
     if (boton() && !boton().checked) boton().click();
   }
 
-  /* ---------- "Mirá cómo queda" ----------
-     Tres capas: la foto de cancha, el nombre del color y, en la compu, la pierna y el botín de esa misma foto por delante del nombre.
-     Con la clase lk-probador-recorte en la sección, en vez de la foto va el botín sin fondo (color-<id>.webp): hoy está apagado. */
   var caja = document.querySelector('[data-lk-probador="real"]');
   if (!caja || !LK.color) return;
   var escena = caja.querySelector(".lk-prob-escena"), atras = caja.querySelector(".lk-prob-foto"), adelante = caja.querySelector(".lk-prob-adelante");
@@ -1129,9 +1056,8 @@
   var radios = [].slice.call(caja.querySelectorAll("[data-colores] input")), ids = radios.map(function (r) { return r.value; });
   var MEDIOS = atras.getAttribute("data-medios"), SIZES = caja.querySelector("[data-foto]").getAttribute("sizes"), ancha = window.matchMedia("(min-width: 641px)"), RECORTE = caja.classList.contains("lk-probador-recorte");
   var actual = caja.getAttribute("data-color"), turno = 0;
-  var PARTE = { naranja: 3, negra: 2, azul: 2, verde: 3, fucsia: 3, celeste: 4, roja: 2 };      // en la compu la pierna pasa por el medio del nombre: cuántas letras quedan de cada lado
+  var PARTE = { naranja: 3, negra: 2, azul: 2, verde: 3, fucsia: 3, celeste: 4, roja: 2 };
 
-  /* los montos salen de la misma cuenta que la ficha (el HTML trae los de hoy por si no hay JavaScript) */
   if (LK.plata && LK.PACKS) {
     var montos = { lista: LK.PACKS[1], par: LK.PACKS[2] / 2, pack: LK.PACKS[2] };
     Object.keys(montos).forEach(function (k) { var e = caja.querySelector('[data-monto="' + k + '"]'); if (e) e.textContent = LK.plata(montos[k]); });
@@ -1145,9 +1071,8 @@
     return im;
   }
   function toma(id, im) { var d = document.createElement("div"); d.className = "lk-prob-toma"; d.setAttribute("data-color", id); d.appendChild(im); return d; }
-  function lista(im) { return im.decode ? im.decode().then(null, function () { /* si no carga, se muestra igual */ }) : new Promise(function (r) { im.onload = im.onerror = r; }); }
+  function lista(im) { return im.decode ? im.decode().then(null, function () {   }) : new Promise(function (r) { im.onload = im.onerror = r; }); }
 
-  /* las otras seis se piden recién cuando la sección está por aparecer, de a una y empezando por las vecinas */
   var pedidas = !!(navigator.connection || {}).saveData;
   function precargar() {
     if (pedidas) return;
@@ -1158,7 +1083,6 @@
   }
   if ("IntersectionObserver" in window) { var cerca = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { cerca.disconnect(); delantera(); precargar(); } }, { rootMargin: "600px 0px" }); cerca.observe(caja); }
 
-  /* la capa de adelante existe solo de tablet para arriba */
   function conAdelante() { return ancha.matches && !RECORTE; }
   function delantera() {
     if (!conAdelante() || adelante.firstChild) return;
@@ -1168,7 +1092,6 @@
   if (ancha.addEventListener) ancha.addEventListener("change", delantera);
   if (RECORTE) cambiarFoto(actual);
 
-  /* fundido limpio: la foto nueva aparece arriba de la vieja, que se va cuando ya no se ve */
   function fundir(capa, nueva, dura) {
     var viejas = [].slice.call(capa.children); capa.appendChild(nueva);
     function sacar() { viejas.forEach(function (v) { if (v.parentNode === capa) capa.removeChild(v); }); }
@@ -1185,7 +1108,6 @@
     });
   }
 
-  /* el nombre viejo se hunde y el nuevo sale del mismo renglón */
   function cambiarPalabra(id) {
     [].forEach.call(escena.querySelectorAll(".lk-prob-palabra"), function (p) { if (p !== palabra) p.parentNode.removeChild(p); });
     var vieja = palabra, nueva = vieja.cloneNode(true);
@@ -1207,7 +1129,6 @@
   }
   caja.addEventListener("change", function (ev) { if (ev.target.name === "probador-banda") cambiar(ev.target.value); });
 
-  /* deslizar con el dedo (o arrastrar con el mouse) pasa de color; para arriba y para abajo la página se sigue moviendo */
   var desde = null;
   function soltar(ev) {
     var dx = desde && desde.mueve ? ev.clientX - desde.x : 0; desde = null;
@@ -1220,25 +1141,22 @@
       var dx = Math.abs(ev.clientX - desde.x);
       if (dx < 9 || dx < Math.abs(ev.clientY - desde.y)) return;
       desde.mueve = true;
-      try { escena.setPointerCapture(ev.pointerId); } catch (e) { /* el navegador ya la soltó */ }
+      try { escena.setPointerCapture(ev.pointerId); } catch (e) {   }
     });
     escena.addEventListener("pointerup", soltar); escena.addEventListener("pointercancel", soltar);
   }
 })();
 
-/* Ficha, de la mitad para abajo (17/12): el reloj del partido, la banda que se prende con el número y las preguntas que se abren suave.
-   Sin este archivo se ve todo igual: solo queda quieto. */
 (function () {
   "use strict";
   var quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  /* ---------- El partido de siempre: el reloj corre desde la jugada anterior ---------- */
   var jugadas = [].slice.call(document.querySelectorAll(".lk-jugada"));
   if (jugadas.length && !quieto && "IntersectionObserver" in window) {
     var minutos = jugadas.map(function (j) { return Number(j.querySelector("[data-lk-reloj]").textContent); });
     var correr = function (i) {
       var num = jugadas[i].querySelector("[data-lk-reloj]"), de = i ? minutos[i - 1] : 0, a = minutos[i], arranque = null;
-      var espera = window.matchMedia("(min-width: 900px)").matches ? i * 450 + 120 : 160, dura = 220 + (a - de) * 110;      // en la compu, una jugada detrás de la otra
+      var espera = window.matchMedia("(min-width: 900px)").matches ? i * 450 + 120 : 160, dura = 220 + (a - de) * 110;
       num.textContent = de;
       var paso = function (t) {
         if (arranque === null) arranque = t;
@@ -1254,7 +1172,6 @@
     jugadas.forEach(function (j) { mira.observe(j); });
   }
 
-  /* ---------- Guía de talles: la tienda escribe el resultado (10-tienda.js) y acá se prende la banda que va ---------- */
   var talles = document.getElementById("talles"), numeros = document.getElementById("lk-numeros"), resultado = document.getElementById("lk-resultado");
   if (talles && numeros && resultado) {
     numeros.addEventListener("click", function (ev) {
@@ -1265,7 +1182,6 @@
     });
   }
 
-  /* ---------- Preguntas: se abren y se cierran con la altura, en vez de saltar ---------- */
   if (!quieto && window.Element && Element.prototype.animate) {
     [].forEach.call(document.querySelectorAll(".lk-duda"), function (duda) {
       var boton = duda.querySelector("summary"), caja = duda.querySelector("div"), anda = null;
@@ -1282,7 +1198,6 @@
   }
 })();
 
-/* Unión de las partes (17/12): en el celu, el globo de WhatsApp se esconde mientras está encima de un botón (o del nombre de un color) y vuelve enseguida */
 (function () {
   var globo = document.querySelector(".btn-whatsapp"), raiz = document.documentElement, pedido = null;
   if (!globo || !window.requestAnimationFrame) return;
